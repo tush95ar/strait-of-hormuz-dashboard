@@ -1,0 +1,5 @@
+vessel_type,live_ais_count,sanctioned_count,as_of_utc,source_url
+tanker,79,15,2026-12-01T03:35:13Z,https://straits.live/api/v1/vessels
+cargo,243,1,2026-12-01T03:35:13Z,https://straits.live/api/v1/vessels
+military,0,0,2026-12-01T03:35:13Z,https://straits.live/api/v1/vessels
+other,863,2,2026-12-01T03:35:13Z,https://straits.live/api/v1/vessels

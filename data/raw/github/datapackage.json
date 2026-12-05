@@ -1,0 +1,218 @@
+{
+  "name": "strait-of-hormuz-crisis-data",
+  "title": "Strait of Hormuz Crisis Data",
+  "description": "Open, daily-refreshed time series behind straits.live, the real-time Strait of Hormuz crisis monitor: IMF PortWatch daily transit counts, the composite Hormuz Index (Crisis Pressure and Escalation Forecast), Brent and WTI futures prices, an indexed event log, and the live status snapshot.",
+  "homepage": "https://straits.live/data",
+  "created": "2026-06-12",
+  "keywords": [
+    "strait of hormuz",
+    "maritime chokepoint",
+    "shipping",
+    "oil",
+    "energy",
+    "geopolitics",
+    "imf portwatch",
+    "time series",
+    "osint"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "title": "CC0 1.0 Universal"
+    }
+  ],
+  "sources": [
+    { "title": "straits.live", "path": "https://straits.live" },
+    { "title": "IMF PortWatch", "path": "https://portwatch.imf.org" }
+  ],
+  "resources": [
+    {
+      "name": "transits",
+      "path": "data/transits.csv",
+      "title": "Daily transit counts",
+      "description": "Daily vessel-transit counts through the Strait of Hormuz from IMF PortWatch. The series the major prediction-market reopening contracts resolve on, via its 7-day moving average against a 60-transit threshold.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "licenses": [
+        {
+          "name": "other",
+          "path": "https://straits.live/data",
+          "title": "Free to use; underlying data (c) IMF PortWatch, cite IMF PortWatch when republishing"
+        }
+      ],
+      "schema": {
+        "fields": [
+          { "name": "date", "type": "date", "title": "Calendar date of the count (UTC)" },
+          { "name": "n_total", "type": "integer", "title": "Total vessel transits that day" },
+          { "name": "n_tanker", "type": "integer", "title": "Tanker transits that day" },
+          { "name": "n_cargo", "type": "integer", "title": "Cargo-vessel transits that day" }
+        ]
+      }
+    },
+    {
+      "name": "hormuz-index",
+      "path": "data/hormuz-index.csv",
+      "title": "Hormuz Index history (10-minute)",
+      "description": "The two composite 0-100 indices at 10-minute resolution (5-minute before 2026-11-03) for the last 7 days. Versioned methodology at https://straits.live/methodology.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          { "name": "timestamp_iso", "type": "datetime", "title": "ISO 8601 timestamp" },
+          { "name": "crisis_pressure", "type": "number", "title": "Crisis Pressure Index, 0 to 100" },
+          { "name": "crisis_band", "type": "string", "title": "Band label for Crisis Pressure" },
+          { "name": "escalation_forecast", "type": "number", "title": "Escalation Forecast Index, 0 to 100" },
+          { "name": "forecast_band", "type": "string", "title": "Band label for Escalation Forecast" },
+          { "name": "methodology_version", "type": "string", "title": "Methodology version the reading was computed under (see https://straits.live/methodology/changelog)" }
+        ]
+      }
+    },
+    {
+      "name": "hormuz-index-daily",
+      "path": "data/hormuz-index-daily.csv",
+      "title": "Hormuz Index daily rollup",
+      "description": "Daily open/high/low/close/mean rollup of both index composites, full history.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          { "name": "date", "type": "date", "title": "Calendar date (UTC)" },
+          { "name": "crisis_open", "type": "number", "title": "Crisis Pressure at day open" },
+          { "name": "crisis_close", "type": "number", "title": "Crisis Pressure at day close" },
+          { "name": "crisis_min", "type": "number", "title": "Crisis Pressure daily minimum" },
+          { "name": "crisis_max", "type": "number", "title": "Crisis Pressure daily maximum" },
+          { "name": "crisis_mean", "type": "number", "title": "Crisis Pressure daily mean" },
+          { "name": "crisis_band", "type": "string", "title": "Closing band label for Crisis Pressure" },
+          { "name": "forecast_open", "type": "number", "title": "Escalation Forecast at day open" },
+          { "name": "forecast_close", "type": "number", "title": "Escalation Forecast at day close" },
+          { "name": "forecast_min", "type": "number", "title": "Escalation Forecast daily minimum" },
+          { "name": "forecast_max", "type": "number", "title": "Escalation Forecast daily maximum" },
+          { "name": "forecast_mean", "type": "number", "title": "Escalation Forecast daily mean" },
+          { "name": "forecast_band", "type": "string", "title": "Closing band label for Escalation Forecast" },
+          { "name": "methodology_version", "type": "string", "title": "Methodology version the day ran under; a day that straddled a methodology change lists both versions, oldest first, e.g. 0.7.1>0.7.2" }
+        ]
+      }
+    },
+    {
+      "name": "oil",
+      "path": "data/oil.csv",
+      "title": "Brent and WTI futures prices",
+      "description": "Timestamped Brent and WTI front-month futures prices, sampled best-effort hourly since 2026-05-05, with gaps over weekends and whenever the collector is offline. Each row names its delivery-month contract in brent_symbol and wti_symbol.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "licenses": [
+        {
+          "name": "other",
+          "path": "https://straits.live/data",
+          "title": "Free to use; attribution requested"
+        }
+      ],
+      "schema": {
+        "fields": [
+          { "name": "timestamp_iso", "type": "datetime", "title": "ISO 8601 timestamp of the sample" },
+          { "name": "brent_usd", "type": "number", "title": "Brent crude front-month futures price, USD per barrel" },
+          { "name": "wti_usd", "type": "number", "title": "WTI crude front-month futures price, USD per barrel" },
+          { "name": "brent_symbol", "type": "string", "title": "Delivery-month contract the Brent price came from, e.g. BZU26.NYM; blank on rows older than the field. Compare consecutive rows to tell a contract roll from a market move" },
+          { "name": "wti_symbol", "type": "string", "title": "Delivery-month contract the WTI price came from, e.g. CLU26.NYM; blank on rows older than the field" }
+        ]
+      }
+    },
+    {
+      "name": "events",
+      "path": "data/events.csv",
+      "title": "Crisis event log",
+      "description": "Indexed strikes, ship incidents, closures, and diplomatic developments, each with a cited source URL.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "licenses": [
+        {
+          "name": "other",
+          "path": "https://straits.live/data",
+          "title": "Free to use; per-row sources cited inline"
+        }
+      ],
+      "schema": {
+        "fields": [
+          { "name": "occurred_at_iso", "type": "datetime", "title": "ISO 8601 time the event occurred" },
+          { "name": "type", "type": "string", "title": "Event class: strike, ship_incident, closure, or negotiation" },
+          { "name": "severity", "type": "string", "title": "Severity label where assigned" },
+          { "name": "title", "type": "string", "title": "Short event headline" },
+          { "name": "description", "type": "string", "title": "Event summary" },
+          { "name": "lat", "type": "number", "title": "Latitude where geolocated" },
+          { "name": "lng", "type": "number", "title": "Longitude where geolocated" },
+          { "name": "source_name", "type": "string", "title": "Publication cited" },
+          { "name": "source_url", "type": "string", "format": "uri", "title": "Link to the cited source" }
+        ]
+      }
+    },
+    {
+      "name": "status",
+      "path": "data/status.csv",
+      "title": "Live status snapshot",
+      "description": "One-row snapshot of the current dashboard state. Re-poll on a schedule to build your own history. Column order is a stable contract; new columns are appended. Brent and WTI here are front-month futures, except when the futures feed is down; brent_basis says which.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          { "name": "as_of", "type": "datetime" },
+          { "name": "days_since_closure", "type": "integer" },
+          { "name": "verdict_status", "type": "string" },
+          { "name": "verdict_short", "type": "string" },
+          { "name": "ais_status", "type": "string" },
+          { "name": "brent_usd", "type": "number", "title": "Brent front-month futures price, USD per barrel. While the futures feed has been stale for over 2 hours and the latest EIA observation is under 24 hours old (rare, as that series runs days behind) it carries the EIA daily spot close instead; brent_basis says which" },
+          { "name": "wti_usd", "type": "number", "title": "WTI front-month futures price, USD per barrel. Carries the EIA daily spot close in the same cases as brent_usd" },
+          { "name": "brent_change_24h_pct", "type": "number" },
+          { "name": "brent_change_source", "type": "string", "title": "How brent_change_24h_pct was measured: 'trailing-24h', 'prev-close' or 'frozen-weekend'. Only 'trailing-24h' is a literal 24 hours" },
+          { "name": "insurance_multiple", "type": "number" },
+          { "name": "transits_count", "type": "integer" },
+          { "name": "transits_baseline", "type": "integer" },
+          { "name": "transits_throughput_pct", "type": "number" },
+          { "name": "transits_basis", "type": "string" },
+          { "name": "transits_cadence", "type": "string" },
+          { "name": "transits_source", "type": "string" },
+          { "name": "transits_asof_date", "type": "date", "title": "Date of the newest IMF PortWatch row behind transits_count (UTC)" },
+          { "name": "transits_asof_age_days", "type": "integer", "title": "Age of transits_asof_date in days, relative to today" },
+          { "name": "transits_stale", "type": "boolean", "title": "True when transits_count comes from PortWatch and that data is older than the site's staleness limit" },
+          { "name": "ships_transiting", "type": "integer" },
+          { "name": "ships_anchored", "type": "integer" },
+          { "name": "ships_stopped", "type": "integer" },
+          { "name": "ships_stranded", "type": "integer", "title": "All-waters rollup of vessels held in the region: every vessel seen holding position in the strait window, including ships at berth at regional ports" },
+          { "name": "ais_dark_tankers", "type": "integer" },
+          { "name": "ais_dark_baseline_7d", "type": "number" },
+          { "name": "ais_dark_vessels_tracked", "type": "integer" },
+          { "name": "sanctioned_in_window", "type": "integer" },
+          { "name": "jwc_circular_date", "type": "string" },
+          { "name": "jwc_arabian_gulf_mentioned", "type": "boolean" },
+          { "name": "carriers_total", "type": "integer" },
+          { "name": "carriers_suspended", "type": "integer" },
+          { "name": "carriers_rerouting", "type": "integer" },
+          { "name": "tehran_toman_per_usd", "type": "number" },
+          { "name": "tehran_rial_delta_day_pct", "type": "number" },
+          { "name": "tehran_rial_delta_7d_pct", "type": "number" },
+          { "name": "events_recent_count", "type": "integer" },
+          { "name": "data_oil_source", "type": "string" },
+          { "name": "data_ships_source", "type": "string" },
+          { "name": "data_events_source", "type": "string" },
+          { "name": "ships_basis", "type": "string", "title": "Counting basis for the ships_* columns, e.g. 'tiled12-active30m-fix60': a vessel counts only if sighted in the last 30 minutes and its position fix is not stale. The basis changed on 2026-07-20, 2026-07-30 and 2026-09-26, so the ships_* series has breaks at those dates" },
+          { "name": "carriers_hormuz_stopped", "type": "integer", "title": "Count of carriers whose Hormuz posture is 'stopped', whatever the age of the advisory. carriers_suspended is always 0, so use this column instead" },
+          { "name": "carriers_hormuz_stopped_current", "type": "integer", "title": "Of carriers_hormuz_stopped, the carriers whose own advisory is 60 days old or less; the count the site's open/closed verdict uses" },
+          { "name": "tehran_rate_basis", "type": "string", "title": "How tehran_toman_per_usd was obtained: 'direct' is a quoted dollar rate, 'cross-aed' is implied from the UAE dirham rate at the 3.6725 peg because the source is not quoting the dollar" },
+          { "name": "transits_provisional", "type": "boolean", "title": "True while the newest PortWatch row is within 3 days of today and can still be revised on the next publish" },
+          { "name": "transits_ma7", "type": "number", "title": "7-day mean of daily transits ending on transits_asof_date; empty when those 7 days are not contiguous" },
+          { "name": "ships_stranded_offshore", "type": "integer", "title": "Subset of ships_stranded waiting offshore: leaves out vessels within 25 km of a working port. The figure the site's own text uses" },
+          { "name": "brent_basis", "type": "string", "title": "What brent_usd and wti_usd are: 'futures' (front-month futures) or 'eia-spot' (EIA daily spot close, used as a backstop when the futures feed is down; a different instrument that can sit $20 or more above futures). Empty when there is no Brent value" },
+          { "name": "events_recent_stories", "type": "integer", "title": "The rows counted in events_recent_count grouped into stories, since several outlets can report one incident. Appended 8 October 2026" },
+          { "name": "ais_dark_eligible_tankers", "type": "integer", "title": "The screened tankers ais_dark_tankers is drawn from: the population behind that count. Appended 16 October 2026" },
+          { "name": "ais_dark_ambient_rate", "type": "number", "title": "Share of eligible non-tankers that went dark on the same test. Appended 16 October 2026" },
+          { "name": "ais_dark_expected", "type": "number", "title": "Dark-tanker count that ais_dark_ambient_rate predicts for ais_dark_eligible_tankers. Appended 16 October 2026" },
+          { "name": "ais_dark_significant", "type": "boolean", "title": "True only when ais_dark_tankers clears ais_dark_expected. Appended 16 October 2026" },
+          { "name": "insurance_authored_at", "type": "datetime", "title": "When a person last changed the hand-authored insurance_multiple. Appended 16 October 2026" },
+          { "name": "insurance_figures_stale", "type": "boolean", "title": "True once the insurance figures pass the site's age limit, when insurance_multiple goes empty. Appended 16 October 2026" },
+          { "name": "tehran_rate_updated_at", "type": "datetime", "title": "When the last good Tehran open-market rate quote was taken" },
+          { "name": "ships_stranded_offshore_coverage_thin", "type": "boolean", "title": "True when ships_stranded_offshore reads low because receiver coverage is thin, not because ships left; empty when the AIS feed is not current. Appended 24 November 2026" }
+        ]
+      }
+    }
+  ]
+}

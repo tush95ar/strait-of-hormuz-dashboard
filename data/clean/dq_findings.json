@@ -1,0 +1,230 @@
+[
+ {
+  "table": "fact_transits_daily",
+  "check": "missing calendar days",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_transits_daily",
+  "check": "tanker+cargo != total",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_transits_daily",
+  "check": "reproduced pre-crisis baseline vs published",
+  "n": 0,
+  "detail": "reproduced median=85 over 365 days; published transits.baseline=85"
+ },
+ {
+  "table": "fact_transits_daily",
+  "check": "CSV vs /api/v1/transits history mismatches",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_chokepoint_daily",
+  "check": "Hormuz chokepoint history vs transits.csv mismatches",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_oil_prices",
+  "check": "rows only in /api/v1/oil (not yet in cached CSV), appended",
+  "n": 2,
+  "detail": ""
+ },
+ {
+  "table": "fact_oil_prices",
+  "check": "missing_price",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_oil_prices",
+  "check": "brent_contract_roll",
+  "n": 9,
+  "detail": ""
+ },
+ {
+  "table": "fact_oil_prices",
+  "check": "wti_contract_roll",
+  "n": 4,
+  "detail": ""
+ },
+ {
+  "table": "fact_oil_prices",
+  "check": "brent_jump_gt5pct",
+  "n": 3,
+  "detail": ""
+ },
+ {
+  "table": "fact_oil_prices",
+  "check": "sampling gaps > 72h",
+  "n": 1,
+  "detail": "2026-05-16\u21922026-05-26 (248h)"
+ },
+ {
+  "table": "fact_index_daily",
+  "check": "days straddling a methodology change",
+  "n": 31,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "duplicate snapshots (same as_of) removed",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "intraday snapshots collapsed to last-of-day",
+  "n": 4,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "isolated zero AIS counts flagged suspect (excluded from charts, kept in CSV)",
+  "n": 3,
+  "detail": "2026-06-22:ships_stranded; 2026-08-04:sanctioned_in_window; 2026-09-11:ais_dark_tankers"
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "calendar days with no snapshot",
+  "n": 14,
+  "detail": "2026-06-14,2026-06-16,2026-06-17,2026-06-20,2026-06-23,2026-06-27,2026-06-30,2026-07-01,2026-07-02,2026-07-04,2026-07-05,2026-07-06,2026-07-07,2026-11-04"
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "implied closure date (as_of - days_since_closure), modal",
+  "n": 0,
+  "detail": "2026-03-01; distribution={'2026-03-01': 151, '2026-02-28': 7}"
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "ships_basis_missing",
+  "n": 30,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "ships_basis_change",
+  "n": 2,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "tehran_basis_change",
+  "n": 1,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "tehran_rate_step",
+  "n": 3,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "brent_is_eia_spot",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_status_daily",
+  "check": "insurance_missing_or_stale",
+  "n": 40,
+  "detail": ""
+ },
+ {
+  "table": "fact_events",
+  "check": "mirror snapshots unioned",
+  "n": 162,
+  "detail": ""
+ },
+ {
+  "table": "fact_events",
+  "check": "unique event rows after exact-key dedup",
+  "n": 6359,
+  "detail": ""
+ },
+ {
+  "table": "fact_events",
+  "check": "story groups (derived, same day+type+title overlap)",
+  "n": 4164,
+  "detail": ""
+ },
+ {
+  "table": "fact_events",
+  "check": "rows not geolocated (lat/lng empty, as documented)",
+  "n": 6342,
+  "detail": ""
+ },
+ {
+  "table": "fact_events",
+  "check": "rows without severity",
+  "n": 759,
+  "detail": ""
+ },
+ {
+  "table": "fact_events",
+  "check": "headlines re-timestamped between snapshots (earliest kept)",
+  "n": 37,
+  "detail": ""
+ },
+ {
+  "table": "fact_ais_hourly",
+  "check": "hours missing in 720h window",
+  "n": 56,
+  "detail": ""
+ },
+ {
+  "table": "fact_ais_hourly",
+  "check": "hours flagged as spike by source",
+  "n": 23,
+  "detail": ""
+ },
+ {
+  "table": "snapshots",
+  "check": "retired feeds excluded from KPIs (site marks DO NOT READ AS CURRENT)",
+  "n": 2,
+  "detail": "hormuz-snapshot last 2026-08-28T13:22:02Z; cape-snapshot last 2026-08-28T08:11:00Z"
+ },
+ {
+  "table": "snapshots",
+  "check": "hand-authored figures flagged stale by source",
+  "n": 2,
+  "detail": "insurance (authored 2026-10-07), trade-impact"
+ },
+ {
+  "table": "snap_vessel_positions",
+  "check": "vessel positions parsed from /live",
+  "n": 1174,
+  "detail": ""
+ },
+ {
+  "table": "snap_vessel_positions",
+  "check": "vessels with no decodable flag (MID not in table / invalid MMSI)",
+  "n": 64,
+  "detail": ""
+ },
+ {
+  "table": "snap_vessel_positions",
+  "check": "positions with stale fix (\u226560 min)",
+  "n": 287,
+  "detail": ""
+ },
+ {
+  "table": "dim_port_particulars",
+  "check": "ports without coordinates",
+  "n": 0,
+  "detail": ""
+ },
+ {
+  "table": "fact_event_pages",
+  "check": "event pages whose headline is also in the events archive",
+  "n": 142,
+  "detail": "of 200 pages"
+ }
+]

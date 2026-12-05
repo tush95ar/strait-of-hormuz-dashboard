@@ -1,0 +1,843 @@
+<title>Strait of Hormuz Crisis Analytics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js@2.35.2/dist/plotly.min.js" charset="utf-8"></script>
+<script src="https://cdn.jsdelivr.net/npm/plotly.js@2.35.2/dist/plotly-geo-assets.js" charset="utf-8"></script>
+<style>
+:root{
+  color-scheme:light;
+  --page:#ffffff;--surface:#ffffff;--surface-2:#f4f5f7;--ink:#0b0b0b;--ink-2:#52514e;--muted:#898781;
+  --grid:#e1e0d9;--axis:#c3c2b7;--border:rgba(11,11,11,.10);
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;
+  --seq-250:#86b6ef;--seq-450:#2a78d6;--seq-650:#104281;
+  --good:#0ca30c;--warning:#fab219;--serious:#ec835a;--critical:#d03b3b;--up:#006300;
+  --focus:#2a78d6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--s1)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
+@media (max-width:900px),(max-height:700px){header{position:static}}
+.hrow,.filters,main{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.hrow{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-weight:650;font-size:16px}
+.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px}
+.spacer{flex:1}
+.btn{font:inherit;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+.btn:hover{background:var(--surface-2)}
+.chip{font:inherit;font-size:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:3px 9px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{background:var(--s1);color:#ffffff;border-color:var(--s1)}
+.chip[aria-pressed="true"] .sw{box-shadow:0 0 0 1.5px #ffffff}
+.chip .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
+.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-block:8px;border-top:1px solid var(--border);background:var(--surface)}
+.fgroup{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.fgroup>label,.flabel{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:2px}
+input[type=date],select,input[type=search],input[type=text]{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:3px 6px}
+nav{display:flex;gap:2px;padding:0 12px;overflow-x:auto;border-top:1px solid var(--border);background:var(--surface)}
+nav button{font:inherit;font-size:13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-2);padding:8px 10px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--s1);font-weight:600}
+main{padding-block:16px;max-width:1500px;margin:0 auto}
+.page{display:none}.page.active{display:block}
+h2{font-size:20px;margin:4px 0 2px}
+.lede{color:var(--ink-2);margin:0 0 14px;max-width:110ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-width:0}
+.card h3{font-size:14px;margin:0 0 2px;font-weight:600}
+.card .sub{font-size:12px;color:var(--ink-2);margin:0 0 6px}
+.c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
+@media (max-width:1100px){.c8,.c6,.c4{grid-column:span 12}.c3{grid-column:span 6}}
+@media (max-width:640px){.c3{grid-column:span 12}}
+.chart{width:100%;height:340px}.chart.tall{height:440px}.chart.short{height:240px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.kpi:hover{background:var(--surface-2)}
+.kpi .k{font-size:12px;color:var(--ink-2)}
+.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.kpi .u{font-size:12px;color:var(--ink-2);font-weight:400}
+.kpi .d{font-size:12px;color:var(--ink-2)}
+.kpi .spark{height:38px;margin-top:4px}
+.tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--border);color:var(--ink-2);margin-left:4px;vertical-align:1px}
+.tag.est{border-style:dashed}
+.status{display:inline-flex;gap:6px;align-items:center;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border)}
+.alert:last-child{border-bottom:0}
+.alert .ic{font-weight:700;width:18px;text-align:center}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--border);vertical-align:top}
+th{position:sticky;top:0;background:var(--surface-2);font-weight:600;cursor:pointer;user-select:none;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+.muted{color:var(--muted)}.ink2{color:var(--ink-2)}
+.pill{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.note{font-size:12px;color:var(--ink-2);margin-top:6px}
+details{margin:2px 0}summary{cursor:pointer}
+.tree ul{list-style:none;padding-left:16px;margin:2px 0}
+.brief{border-left:3px solid var(--s1);padding:4px 10px;margin:8px 0}
+.drill{background:var(--surface-2);border-radius:8px;padding:8px 10px;margin-top:8px;max-height:300px;overflow:auto}
+.sr{position:absolute;left:-9999px}
+.cmp td.up{color:var(--critical)}.cmp td.down{color:var(--up)}
+</style>
+<header>
+  <div class="hrow">
+    <div class="brand">Strait of Hormuz: Crisis Analytics
+      <small id="hdrSub">Data scraped from straits.live</small></div>
+    <span id="verdictBadge"></span>
+    <div class="spacer"></div>
+  </div>
+  <div class="filters" role="group" aria-label="Global filters (apply on every page)">
+    <div class="fgroup"><label for="fFrom">Dates</label>
+      <input type="date" id="fFrom" aria-label="Start date"> <span class="muted">→</span> <input type="date" id="fTo" aria-label="End date">
+      <button class="chip" data-preset="30">30d</button><button class="chip" data-preset="90">90d</button>
+      <button class="chip" data-preset="closure">Since closure</button><button class="chip" data-preset="all">All</button>
+    </div>
+    <div class="fgroup" id="fVessel"><span class="flabel">Vessel type</span></div>
+    <div class="fgroup" id="fEvent"><span class="flabel">Event type</span></div>
+    <div class="fgroup" id="fSev"><span class="flabel">Severity</span></div>
+    <div class="fgroup" id="fChoke"><span class="flabel">Chokepoint</span></div>
+    <div class="fgroup"><label for="fCountry">Country</label><select id="fCountry" aria-label="Country filter: importer profile, port country or vessel flag"></select></div>
+    <button class="btn" id="resetBtn">Reset filters</button>
+  </div>
+  <nav role="tablist" aria-label="Dashboard pages" id="nav"></nav>
+</header>
+<main id="main"><p class="muted">Loading the data…</p></main>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>window.__PUBLISHED = true;</script>
+<script>
+"use strict";
+fetch('data.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(B => {
+const obj = t => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i]])));
+const T = {};
+for (const k of ['transits','chokepoints','oil','oil_daily','index_daily','index_10min','status_daily','events','briefs','ais_hourly'])
+  T[k] = obj(B[k]);
+const SITE = 'https://straits.live';
+const CLOSURE = B.closure_date;
+const VTYPES = ['tanker','cargo','other','military'];
+const ETYPES = ['strike','ship_incident','negotiation','closure'];
+const SEVS = ['high','medium','low','unrated'];
+const CHOKES = B.dim_chokepoint.map(c => c.chokepoint_key);
+const CHOKE_LABEL = Object.fromEntries(B.dim_chokepoint.map(c => [c.chokepoint_key, c.chokepoint]));
+const allDates = [...T.transits.map(r=>r.date), ...T.oil_daily.map(r=>r.date), ...T.status_daily.map(r=>r.date), ...T.events.map(r=>r.date).filter(Boolean)].sort();
+const DMIN = allDates[0], DMAX = allDates[allDates.length-1];
+const fmt = (v, d=0) => v==null||v===''||isNaN(v) ? '–' : Number(v).toLocaleString(undefined,{maximumFractionDigits:d, minimumFractionDigits:d});
+const fmtC = v => { v=Number(v); if(!isFinite(v)) return '–'; const a=Math.abs(v);
+  return a>=1e9? (v/1e9).toFixed(1)+'B' : a>=1e6? (v/1e6).toFixed(1)+'M' : a>=1e3? (v/1e3).toFixed(1)+'k' : fmt(v,1); };
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const addDays = (d, n) => { const x = new Date(d+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()+n); return x.toISOString().slice(0,10); };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const S = i => css('--s'+i);
+const COLOR = {
+  vtype: {tanker:1, cargo:2, other:3, military:7},
+  etype: {strike:1, ship_incident:2, negotiation:3, closure:4},
+  choke: {hormuz:1, malacca:2, cape:3, suez:4, 'bab-el-mandeb':5},
+  venue: {polymarket:1, kalshi:2, manifold:3},
+};
+const sev = s => ({high:css('--seq-650'), medium:css('--seq-450'), low:css('--seq-250'), unrated:css('--muted')}[s]);
+
+// ---------- global state (persists across pages and reloads) ----------
+const DEFAULT = {from: addDays(CLOSURE,-30), to: DMAX, vtype: ['tanker','cargo','other','military'], etype: [...ETYPES],
+                 sev: [...SEVS], choke: [...CHOKES], country: '', page: 'overview', focusDate: null};
+const PUBLISHED = !!window.__PUBLISHED;
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+const isDark = () => false;   // single white theme
+let ST;
+try { ST = Object.assign({}, DEFAULT, JSON.parse(store.get('hormuzDash')||'{}')); } catch(e){ ST = {...DEFAULT}; }
+if (location.hash.length > 1) { const p = location.hash.slice(1); if (p) ST.page = p; }
+const save = () => { store.set('hormuzDash', JSON.stringify(ST)); try { if (location.hash !== '#'+ST.page) history.replaceState(null,'','#'+ST.page); } catch(e){ try { location.hash = ST.page; } catch(_){} } };
+const inRange = d => d && d >= ST.from && d <= ST.to;
+const evPass = e => inRange(e.date) && ST.etype.includes(e.type) && ST.sev.includes(e.severity || 'unrated');
+
+// ---------- Plotly helpers ----------
+const CFG = {responsive:true, displaylogo:false, modeBarButtonsToRemove:['lasso2d','select2d','autoScale2d', ...(PUBLISHED?['toImage']:[])], toImageButtonOptions:{format:'png',scale:2}};
+const narrow = () => window.innerWidth < 700;
+function L(extra={}) {
+  const ink2 = css('--ink-2'), grid = css('--grid'), axis = css('--axis');
+  const ax = {gridcolor:grid, linecolor:axis, zerolinecolor:axis, tickfont:{color:ink2,size:11}, title:{font:{color:ink2,size:12}}, automargin:true};
+  const base = {paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'system-ui,-apple-system,Segoe UI,sans-serif', color:css('--ink'), size:12},
+    margin:{l:52,r:16,t:10,b:36}, hovermode:'x unified', hoverlabel:{bgcolor:css('--surface'), bordercolor:css('--axis'), font:{color:css('--ink')}},
+    legend:{orientation:'h', y:1.12, x:0, font:{color:ink2, size:11}}, bargap:0.15, xaxis:{...ax}, yaxis:{...ax}};
+  for (const [k,v] of Object.entries(extra)) base[k] = (k.startsWith('xaxis')||k.startsWith('yaxis')) ? {...ax, ...v, title:{font:{color:ink2,size:12}, ...(v.title||{})}} : v;
+  if (ST.focusDate && !extra._nofocus && (extra.xaxis||{}).type !== 'category' && !extra._nofocus) {
+    base.shapes = [...(base.shapes||[]), {type:'line', xref:'x', yref:'paper', x0:ST.focusDate, x1:ST.focusDate, y0:0, y1:1, line:{color:css('--ink-2'), width:1, dash:'dot'}}];
+  }
+  delete base._nofocus;
+  return base;
+}
+const closureLine = () => ({type:'line', xref:'x', yref:'paper', x0:CLOSURE, x1:CLOSURE, y0:0, y1:1, line:{color:css('--critical'), width:1, dash:'dash'}});
+const closureAnn = () => ({x:CLOSURE, y:1, xref:'x', yref:'paper', text:'Closure '+CLOSURE, showarrow:false, xanchor:'left', yanchor:'top', font:{size:10, color:css('--ink-2')}});
+function plot(id, traces, layout, onClick) {
+  const el = document.getElementById(id); if (!el) return;
+  Plotly.react(el, traces, layout, CFG);
+  el.removeAllListeners && el.removeAllListeners('plotly_click');
+  el.removeAllListeners && el.removeAllListeners('plotly_relayout');
+  if (onClick) el.on('plotly_click', onClick);
+  if (layout.xaxis && layout.xaxis.type === 'date' && !layout._noZoomSync) {
+    el.on('plotly_relayout', ev => {   // cross-filter: zooming any timeline sets the global date range
+      if (ev['xaxis.range[0]']) setRange(String(ev['xaxis.range[0]']).slice(0,10), String(ev['xaxis.range[1]']).slice(0,10));
+      else if (ev['xaxis.autorange']) {/* double-click: keep global range */}
+    });
+  }
+}
+function empty(id, msg) { const el = document.getElementById(id); if (el) { Plotly.purge(el); el.innerHTML = `<div class="muted" style="padding:40px;text-align:center">${esc(msg)}</div>`; } }
+function setRange(a, b) {
+  a = a < DMIN ? DMIN : a; b = b > DMAX ? DMAX : b; if (a > b) return;
+  ST.from = a; ST.to = b; syncFilters(); renderAll(); announce(`Date range set to ${a} to ${b}`);
+}
+const announce = m => { document.getElementById('live').textContent = m; };
+
+// ---------- pages ----------
+const PAGES = [
+  ['overview','Executive Overview'], ['transits','Transits & Chokepoints'], ['vessels','Vessels & AIS Presence'],
+  ['markets','Oil & Markets'], ['risk','Risk Index & Insurance'], ['events','Incidents & Diplomacy'],
+  ['countries','Countries & Ports'], ['cross','Cross-Analysis'], ['map','Geospatial Map'], ['explorer','Data Explorer'], ['sources','Sources & Methodology']];
+const nav = document.getElementById('nav'), main = document.getElementById('main');
+PAGES.forEach(([id, label], i) => {
+  const b = document.createElement('button'); b.role = 'tab'; b.id = 'tab-'+id; b.textContent = label; b.setAttribute('aria-controls','page-'+id);
+  b.onclick = () => go(id);
+  b.onkeydown = e => { if (e.key==='ArrowRight'||e.key==='ArrowLeft') { const j=(i+(e.key==='ArrowRight'?1:-1)+PAGES.length)%PAGES.length; go(PAGES[j][0]); document.getElementById('tab-'+PAGES[j][0]).focus(); } };
+  nav.appendChild(b);
+  const s = document.createElement('section'); s.className = 'page'; s.id = 'page-'+id; s.role = 'tabpanel'; s.setAttribute('aria-labelledby','tab-'+id);
+  main.appendChild(s);
+});
+function go(id) {
+  if (!PAGES.find(p => p[0]===id)) id = 'overview';
+  ST.page = id; save();
+  PAGES.forEach(([p]) => { const on = p===id; document.getElementById('tab-'+p).setAttribute('aria-selected', on); document.getElementById('tab-'+p).tabIndex = on?0:-1;
+    document.getElementById('page-'+p).classList.toggle('active', on); });
+  render(id);
+}
+
+// ---------- filter bar ----------
+function chips(containerId, values, key, colorKey, labelFn=v=>v.replace(/_/g,' ')) {
+  const c = document.getElementById(containerId);
+  values.forEach(v => {
+    const b = document.createElement('button'); b.className = 'chip'; b.dataset.v = v; b.dataset.k = key;
+    const sw = colorKey ? `<span class="sw" data-sw="${colorKey}:${v}"></span>` : '';
+    b.innerHTML = sw + esc(labelFn(v));
+    b.onclick = e => { toggle(key, v, e.shiftKey||e.metaKey); };
+    c.appendChild(b);
+  });
+}
+function toggle(key, v, only=false) {
+  let s = new Set(ST[key]);
+  if (only) s = new Set([v]); else if (s.has(v)) s.delete(v); else s.add(v);
+  if (s.size === 0) s = new Set([v]);
+  ST[key] = [...s]; syncFilters(); renderAll(); announce(`${key} filter: ${ST[key].join(', ')}`);
+}
+function focusOnly(key, v) {   // cross-filter click: isolate one value; clicking again restores all
+  const all = {vtype:VTYPES, etype:ETYPES, sev:SEVS, choke:CHOKES}[key];
+  ST[key] = (ST[key].length===1 && ST[key][0]===v) ? [...all] : [v];
+  syncFilters(); renderAll(); announce(`${key} filter: ${ST[key].join(', ')}`);
+}
+chips('fVessel', VTYPES, 'vtype', 'vtype'); chips('fEvent', ETYPES, 'etype', 'etype'); chips('fSev', SEVS, 'sev', 'sev');
+chips('fChoke', CHOKES, 'choke', 'choke', v => CHOKE_LABEL[v].replace('Strait of ','').replace(' Canal',''));
+document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => {
+  const p = b.dataset.preset;
+  if (p==='all') setRange(DMIN, DMAX); else if (p==='closure') setRange(addDays(CLOSURE,-7), DMAX); else setRange(addDays(DMAX,-Number(p)), DMAX);
+});
+const fFrom = document.getElementById('fFrom'), fTo = document.getElementById('fTo');
+fFrom.min = fTo.min = DMIN; fFrom.max = fTo.max = DMAX;
+fFrom.onchange = () => setRange(fFrom.value, ST.to); fTo.onchange = () => setRange(ST.from, fTo.value);
+const countries = [...new Set([...(B.countries||[]).map(c=>c.country), ...(B.port_particulars||[]).map(p=>p.country), ...(B.vessels||[]).map(v=>v.flag_derived).filter(Boolean)])].sort();
+const fCountry = document.getElementById('fCountry');
+fCountry.innerHTML = '<option value="">All countries</option>' + countries.map(c=>`<option>${esc(c)}</option>`).join('');
+fCountry.onchange = () => { ST.country = fCountry.value; syncFilters(); renderAll(); };
+document.getElementById('resetBtn').onclick = () => { const p = ST.page; ST = {...DEFAULT, page:p}; syncFilters(); renderAll(); announce('Filters reset'); };
+function syncFilters() {
+  fFrom.value = ST.from; fTo.value = ST.to; fCountry.value = ST.country;
+  document.querySelectorAll('.chip[data-k]').forEach(b => b.setAttribute('aria-pressed', ST[b.dataset.k].includes(b.dataset.v)));
+  document.querySelectorAll('[data-sw]').forEach(s => { const [k,v] = s.dataset.sw.split(':'); s.style.background = k==='sev' ? sev(v) : S(COLOR[k][v]); });
+  save();
+}
+
+// ---------- daily joined metrics (shared by overview + cross-analysis) ----------
+function dailyMetrics() {
+  const m = {};
+  const g = d => (m[d] = m[d] || {date:d});
+  T.transits.forEach(r => { const x=g(r.date); x.transits_total=r.n_total; x.transits_tanker=r.n_tanker; x.transits_cargo=r.n_cargo; });
+  T.oil_daily.forEach(r => { const x=g(r.date); x.brent_close=r.brent_close_usd_bbl; x.wti_close=r.wti_close_usd_bbl; });
+  T.index_daily.forEach(r => { const x=g(r.date); x.crisis_pressure=r.crisis_close; x.escalation_forecast=r.forecast_close; });
+  T.status_daily.forEach(r => { const x=g(r.date); x.ships_stranded=r.ships_stranded; x.ships_stranded_offshore=r.ships_stranded_offshore;
+    x.ais_dark_tankers=r.ais_dark_tankers; x.sanctioned_in_window=r.sanctioned_in_window; x.carriers_stopped=r.carriers_hormuz_stopped_current;
+    x.tehran_toman_per_usd = r.date >= '2026-07-29' ? r.tehran_toman_per_usd : null; });
+  const evDays = {};
+  T.events.forEach(e => { if (!e.date) return; const x = evDays[e.date] = evDays[e.date] || {all:0, strike:0, ship_incident:0, negotiation:0, closure:0, high:0, stories:new Set()};
+    if (ST.etype.includes(e.type) && ST.sev.includes(e.severity||'unrated')) { x.all++; x.stories.add(e.story_group); }
+    x[e.type]++; if (e.severity==='high') x.high++; });
+  const evStart = T.events.filter(e=>e.date).map(e=>e.date).sort()[Math.floor(T.events.length*0.01)];   // dense coverage start
+  Object.keys(m).concat(Object.keys(evDays)).forEach(d => { if (d < evStart) return; const x=g(d), e=evDays[d];
+    x.events_filtered = e? e.all : 0; x.event_stories = e? e.stories.size : 0; x.strikes = e? e.strike:0; x.ship_incidents = e? e.ship_incident:0;
+    x.negotiations = e? e.negotiation:0; x.closures = e? e.closure:0; x.high_severity = e? e.high:0; });
+  return m;
+}
+const METRICS = {
+  transits_total:['Daily transits (PortWatch)','vessels/day'], transits_tanker:['Tanker transits','vessels/day'], transits_cargo:['Cargo transits','vessels/day'],
+  brent_close:['Brent close','USD/bbl'], wti_close:['WTI close','USD/bbl'], crisis_pressure:['Crisis Pressure (close)','index 0–100'],
+  escalation_forecast:['Escalation Forecast (close)','index 0–100'], ships_stranded:['Ships stranded (all waters)','vessels'],
+  ships_stranded_offshore:['Ships stranded offshore','vessels'], ais_dark_tankers:['AIS-dark tankers','vessels'],
+  sanctioned_in_window:['Sanctioned hulls in window','vessels'], carriers_stopped:['Carriers stopped (current)','carriers'],
+  tehran_toman_per_usd:['Tehran USD rate (from 29 Jul)','toman/USD'], events_filtered:['Event headlines (filtered)','headlines/day'],
+  event_stories:['Event stories (filtered, derived)','stories/day'], strikes:['Strike headlines','headlines/day'],
+  ship_incidents:['Ship-incident headlines','headlines/day'], negotiations:['Negotiation headlines','headlines/day'],
+  closures:['Closure headlines','headlines/day'], high_severity:['High-severity headlines','headlines/day'],
+};
+function pearson(a, b) {
+  const n = a.length; if (n < 8) return {r:null, n};
+  const ma = a.reduce((s,x)=>s+x,0)/n, mb = b.reduce((s,x)=>s+x,0)/n;
+  let sab=0, saa=0, sbb=0; for (let i=0;i<n;i++){ const x=a[i]-ma, y=b[i]-mb; sab+=x*y; saa+=x*x; sbb+=y*y; }
+  return {r: saa&&sbb ? sab/Math.sqrt(saa*sbb) : null, n};
+}
+
+// ============================== PAGE RENDERERS ==============================
+const R = {};
+
+R.overview = el => {
+  const k = Object.fromEntries(B.kpis.map(x => [x.metric, x]));
+  const dm = dailyMetrics(); const days = Object.keys(dm).sort().filter(inRange);
+  const spark = key => days.map(d => [d, dm[d][key]]).filter(p => p[1]!=null);
+  const end = ST.to, cur0 = addDays(end,-6), prv0 = addDays(end,-13), prv1 = addDays(end,-7);
+  const avg = (key, a, b) => { const v = Object.keys(dm).filter(d=>d>=a&&d<=b).map(d=>dm[d][key]).filter(x=>x!=null); return v.length? {v:v.reduce((s,x)=>s+x,0)/v.length, n:v.length} : {v:null,n:0}; };
+  const sum = (key, a, b) => { const v = Object.keys(dm).filter(d=>d>=a&&d<=b).map(d=>dm[d][key]).filter(x=>x!=null); return v.length? {v:v.reduce((s,x)=>s+x,0), n:v.length} : {v:null,n:0}; };
+  const lt = B.latest_transits;
+  const cards = [
+    ['transits','Daily transits (IMF PortWatch)', fmt(lt.nTotal), 'vessels', `7-day avg ${fmt(lt.ma7,1)} · baseline ${B.baseline}/day · ${fmt(100*lt.ma7/B.baseline,1)}% of normal · as of ${lt.date}`, 'transits_total', ''],
+    ['markets','Brent crude', '$'+fmt(k.brent.value,2), 'USD/bbl', `WTI $${fmt(k.wti.value,2)} · front-month futures`, 'brent_close', ''],
+    ['risk','Crisis Pressure index', fmt(k.crisis_pressure.value), '/100', `band: ${k.crisis_pressure.note} · computed by site`, 'crisis_pressure', ''],
+    ['risk','Escalation Forecast', fmt(k.escalation_forecast.value), '/100', `band: ${k.escalation_forecast.note} · from prediction markets & futures`, 'escalation_forecast', ''],
+    ['vessels','Ships stranded offshore', fmt(k.ships_stranded_offshore.value), 'vessels', `${fmt(k.ships_stranded.value)} incl. at berth · ${k.ships_stranded_offshore.note||''}`, 'ships_stranded_offshore', 'AIS-derived'],
+    ['vessels','AIS-dark tankers', fmt(k.ais_dark_tankers.value), 'vessels', `expected at ambient rate: ${fmt(B.ais_gaps.expectedDarkTankers,1)} → not significant`, 'ais_dark_tankers', 'floor'],
+    ['vessels','Sanctioned hulls in window', fmt(k.sanctioned_in_window.value), 'vessels', 'OFAC SDN list × AIS (last 12h)', 'sanctioned_in_window', ''],
+    ['events','Event headlines (filtered)', fmt(sum('events_filtered',cur0,end).v), 'last 7 days', `${fmt(sum('event_stories',cur0,end).v)} distinct stories (derived)`, 'events_filtered', ''],
+    ['risk','War-risk insurance', fmt(k.insurance_multiple.value)+'×', 'peacetime', `authored ${String(k.insurance_multiple.as_of).slice(0,10)} · ${k.insurance_multiple.note}`, null, 'estimate · stale'],
+    ['markets','Tehran open-market USD', fmt(k.tehran_usd_rate.value), 'toman', k.tehran_usd_rate.note, 'tehran_toman_per_usd', ''],
+  ];
+  const v = B.verdict;
+  el.innerHTML = `<h2>Executive Overview</h2>
+  <p class="lede"><span class="status"><span class="dot" style="background:var(--critical)"></span>✕ ${esc(v.status.toUpperCase())}</span> ·
+   Day ${fmt(k.days_since_closure.value)} since the ${CLOSURE} closure (counting from the site's <code>days_since_closure</code>). ${esc(v.long||'')}
+   <br><span class="muted">Window: ${ST.from} → ${ST.to}. Sparklines follow the global date filter. Click a card to open its page.</span></p>
+  <div class="kpis">${cards.map((c,i)=>`<button class="kpi" data-go="${c[0]}" aria-label="${esc(c[1])}: ${esc(c[2])} ${esc(c[3])}. Open ${c[0]} page">
+     <div class="k">${esc(c[1])}${c[6]?`<span class="tag est">${esc(c[6])}</span>`:''}</div>
+     <div class="v">${esc(c[2])} <span class="u">${esc(c[3])}</span></div><div class="d">${esc(c[4])}</div>
+     ${c[5]?`<div class="spark" id="spark${i}"></div>`:''}</button>`).join('')}</div>
+  <div class="grid">
+    <div class="card c6"><h3>Key alerts</h3><p class="sub">Computed from the scraped values at build time, plus the site's own health flags.</p><div id="alerts"></div></div>
+    <div class="card c6"><h3>Latest 7 days vs previous 7 days</h3><p class="sub">Windows end at the filter end date (${end}): ${cur0}→${end} vs ${prv0}→${prv1}. Daily means unless noted; n = days with data.</p>
+      <table class="cmp" id="cmpTable"></table></div>
+    <div class="card c12"><h3>Situation summary (site narrative, updated ${esc((B.narrative||{}).arcUpdated||'')})</h3>
+      <p class="ink2" style="margin:4px 0">${esc((B.narrative||{}).summary||'')}</p>
+      <p class="note">Source: <a href="${SITE}/status" target="_blank" rel="noopener">straits.live/status</a> → narrative.summary (CC0).</p></div>
+  </div>`;
+  el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  cards.forEach((c,i) => { if (!c[5]) return; const p = spark(c[5]); const id='spark'+i;
+    if (!p.length) return empty(id, 'no data in range');
+    plot(id, [{x:p.map(q=>q[0]), y:p.map(q=>q[1]), type:'scatter', mode:'lines', line:{color:S(1), width:1.5}, hovertemplate:'%{x}: %{y:,.1f}<extra></extra>'}],
+      {...L({margin:{l:0,r:0,t:0,b:0}, xaxis:{visible:false, type:'date'}, yaxis:{visible:false}, showlegend:false, _nofocus:true}), hovermode:'closest', _noZoomSync:true});
+  });
+  // alerts
+  const al = [];
+  const pct = 100*lt.ma7/B.baseline;
+  if (pct < 10) al.push(['critical','✕',`Transits at ${fmt(pct,1)}% of the pre-crisis baseline (7-day mean ${fmt(lt.ma7,2)} vs ${B.baseline}/day). PortWatch data lags: newest day ${lt.date}.`]);
+  if (k.escalation_forecast.value >= 50) al.push(['serious','▲',`Escalation Forecast ${k.escalation_forecast.value}/100 (${k.escalation_forecast.note}).`]);
+  const hi24 = T.events.filter(e => e.occurred_at_utc >= addDays(DMAX,-1) && e.severity==='high').length;
+  al.push(['warning','!',`${hi24} high-severity headlines indexed in the last ~24h of the scrape.`]);
+  if (/STALE/.test(k.insurance_multiple.note)) al.push(['warning','!',`War-risk insurance multiple (${k.insurance_multiple.value}×) is a hand-authored figure dated ${String(k.insurance_multiple.as_of).slice(0,10)}; the site marks it stale and has dropped it from the Crisis Pressure index.`]);
+  if (/coverage thin/.test(k.ships_stranded_offshore.note||'')) al.push(['warning','!','Offshore stranded count is flagged "coverage thin" by the site: it may read low because receivers are sparse, not because ships left.']);
+  B.retired_feeds.forEach(r => al.push(['info','i',`Feed "${r.feed}" is retired (last data ${r.as_of.slice(0,10)}); excluded from all figures.`]));
+  const colr = {critical:'--critical', serious:'--serious', warning:'--warning', info:'--muted'};
+  document.getElementById('alerts').innerHTML = al.map(a => `<div class="alert"><span class="ic" style="color:var(${colr[a[0]]})" aria-label="${a[0]}">${a[1]}</span><span><b>${a[0][0].toUpperCase()+a[0].slice(1)}:</b> ${esc(a[2])}</span></div>`).join('');
+  const rows = [['transits_total','avg'],['brent_close','avg'],['crisis_pressure','avg'],['escalation_forecast','avg'],['ships_stranded_offshore','avg'],
+                ['ais_dark_tankers','avg'],['events_filtered','sum'],['high_severity','sum']];
+  document.getElementById('cmpTable').innerHTML = '<tr><th>Metric</th><th class="num">Latest 7d</th><th class="num">Prev 7d</th><th class="num">Δ</th></tr>' +
+    rows.map(([key, how]) => { const f = how==='avg'?avg:sum; const a=f(key,cur0,end), b=f(key,prv0,prv1);
+      const d = a.v!=null&&b.v!=null&&b.v!==0 ? 100*(a.v/b.v-1) : null;
+      return `<tr><td>${METRICS[key][0]} <span class="muted">(${how==='sum'?'total':METRICS[key][1]})</span></td><td class="num">${fmt(a.v,1)} <span class="muted">n=${a.n}</span></td><td class="num">${fmt(b.v,1)} <span class="muted">n=${b.n}</span></td><td class="num">${d==null?'–':(d>0?'▲ ':'▼ ')+fmt(Math.abs(d),1)+'%'}</td></tr>`; }).join('');
+};
+
+R.transits = el => {
+  el.innerHTML = `<h2>Transits & Chokepoints</h2><p class="lede">IMF PortWatch daily crossing counts for the Strait of Hormuz (chokepoint6), plus the four other energy chokepoints the site tracks. PortWatch publishes weekly, so the newest row lags (latest ${B.latest_transits.date}). Drag across any chart to zoom: the global date range follows.</p>
+  <div class="grid">
+   <div class="card c12"><h3>Daily transits by vessel type, with 7-day mean and pre-crisis baseline</h3><p class="sub">vessels/day · stacked bars follow the vessel-type filter (tanker, cargo) · click a bar segment to isolate that type</p><div id="trDaily" class="chart tall"></div></div>
+   <div class="card c6"><h3>Throughput as % of pre-crisis baseline <span class="tag">derived</span></h3><p class="sub">n_total ÷ ${B.baseline} (median of 2025-02-28 → 2026-02-27, reproduced from transits.csv = published value)</p><div id="trPct" class="chart"></div></div>
+   <div class="card c6"><h3>Tanker share of transits <span class="tag">derived</span></h3><p class="sub">% of daily transits that are tankers · 7-day rolling, days with ≥1 transit</p><div id="trShare" class="chart"></div></div>
+   <div class="card c8"><h3>Five chokepoints: daily transits vs each one's 2025-26 median</h3><p class="sub">% of fixed-window median · 90 days available · for Cape, Suez and Bab el-Mandeb that window already carried diverted Red Sea traffic (site note) · click a line to isolate it</p><div id="cpLines" class="chart"></div></div>
+   <div class="card c4"><h3>Latest day by chokepoint</h3><p class="sub">vessels/day, ${B.chokepoints.rows.length?T.chokepoints[T.chokepoints.length-1].date:''} · bar = latest, marker = 2025-26 median</p><div id="cpBar" class="chart"></div></div>
+   <div class="card c6"><h3>Latest PortWatch day: cargo sub-types</h3><p class="sub">Breakdown only published for the newest record (${B.latest_transits.date})</p><div id="trBreak" class="chart short"></div></div>
+   <div class="card c6"><h3>Monthly mean transits <span class="tag">derived</span></h3><p class="sub">vessels/day, mean of each calendar month (all dates, ignores date filter for context) · click a month to zoom the global range to it</p><div id="trMonthly" class="chart short"></div></div>
+  </div>`;
+  const rows = T.transits.filter(r => inRange(r.date));
+  if (!rows.length) { ['trDaily','trPct','trShare'].forEach(i=>empty(i,'No PortWatch data in the selected date range')); }
+  else {
+    const tr = [];
+    if (ST.vtype.includes('tanker')) tr.push({x:rows.map(r=>r.date), y:rows.map(r=>r.n_tanker), type:'bar', name:'Tanker', marker:{color:S(1)}, customdata:rows.map(()=>'tanker'), hovertemplate:'%{y}'});
+    if (ST.vtype.includes('cargo')) tr.push({x:rows.map(r=>r.date), y:rows.map(r=>r.n_cargo), type:'bar', name:'Cargo', marker:{color:S(2)}, customdata:rows.map(()=>'cargo'), hovertemplate:'%{y}'});
+    tr.push({x:rows.map(r=>r.date), y:rows.map(r=>r.ma7_derived), type:'scatter', mode:'lines', name:'7-day mean (all types, derived)', line:{color:css('--ink'), width:2}});
+    plot('trDaily', tr, L({barmode:'stack', xaxis:{type:'date'}, yaxis:{title:{text:'vessels/day'}}, bargap:0.05,
+      shapes:[closureLine(), {type:'line', xref:'paper', x0:0, x1:1, y0:B.baseline, y1:B.baseline, line:{color:css('--muted'), dash:'dot', width:1}}],
+      annotations:[closureAnn(), {xref:'paper', x:1, y:B.baseline, text:`baseline ${B.baseline}/day`, showarrow:false, xanchor:'right', yanchor:'bottom', font:{size:10,color:css('--ink-2')}}]}),
+      ev => { const p = ev.points[0]; if (p.customdata) focusOnly('vtype', p.customdata); });
+    plot('trPct', [{x:rows.map(r=>r.date), y:rows.map(r=>r.pct_of_precrisis_baseline_derived), type:'scatter', mode:'lines', line:{color:S(1), width:2}, name:'% of baseline', hovertemplate:'%{y:.1f}%'}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'% of baseline'}, rangemode:'tozero'}, shapes:[closureLine()], showlegend:false}));
+    const sh = rows.map((r,i,a) => { const w=a.slice(Math.max(0,i-6),i+1); const t=w.reduce((s,x)=>s+x.n_total,0); return t? 100*w.reduce((s,x)=>s+x.n_tanker,0)/t : null; });
+    plot('trShare', [{x:rows.map(r=>r.date), y:sh, type:'scatter', mode:'lines', line:{color:S(1), width:2}, name:'tanker share', hovertemplate:'%{y:.0f}%'}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'% tankers (7-day)'}, range:[0,100]}, shapes:[closureLine()], showlegend:false}));
+  }
+  const cp = T.chokepoints.filter(r => inRange(r.date));
+  if (!cp.length) empty('cpLines','Chokepoint history covers only the latest 90 days; widen the date range.');
+  else plot('cpLines', CHOKES.filter(c=>ST.choke.includes(c)).map(c => { const r = cp.filter(x=>x.chokepoint_key===c);
+      return {x:r.map(x=>x.date), y:r.map(x=>x.pct_of_precrisis_baseline_derived), type:'scatter', mode:'lines', name:CHOKE_LABEL[c], line:{color:S(COLOR.choke[c]), width:2}, customdata:r.map(()=>c), hovertemplate:'%{y:.0f}%'}; }),
+    L({xaxis:{type:'date'}, yaxis:{title:{text:'% of 2025-26 median'}, rangemode:'tozero'}}), ev => focusOnly('choke', ev.points[0].customdata));
+  const last = B.dim_chokepoint.map(c => { const r = T.chokepoints.filter(x=>x.chokepoint_key===c.chokepoint_key); return {...c, latest:r[r.length-1]}; }).filter(c=>ST.choke.includes(c.chokepoint_key));
+  plot('cpBar', [{y:last.map(c=>c.chokepoint), x:last.map(c=>c.latest.n_total), type:'bar', orientation:'h', marker:{color:last.map(c=>S(COLOR.choke[c.chokepoint_key]))}, name:'latest day', customdata:last.map(c=>c.chokepoint_key), hovertemplate:'%{y}: %{x} vessels<extra></extra>'},
+                 {y:last.map(c=>c.chokepoint), x:last.map(c=>c.precrisis_baseline_median), type:'scatter', mode:'markers', marker:{symbol:'line-ns', size:16, line:{width:2, color:css('--ink')}}, name:'2025-26 median', hovertemplate:'median %{x}<extra></extra>'}],
+    {...L({xaxis:{title:{text:'vessels/day'}}, yaxis:{type:'category', autorange:'reversed'}, margin:{l:120,r:10,t:10,b:36}, _nofocus:true}), hovermode:'closest'}, ev => ev.points[0].customdata && focusOnly('choke', ev.points[0].customdata));
+  const lt = B.latest_transits; const sub = [['Container',lt.nContainer],['Dry bulk',lt.nDryBulk],['General cargo',lt.nGeneralCargo],['Ro-Ro',lt.nRoro],['Tanker',lt.nTanker]];
+  plot('trBreak', [{x:sub.map(s=>s[0]), y:sub.map(s=>s[1]), type:'bar', marker:{color:sub.map(s=>s[0]==='Tanker'?S(1):S(2))}, hovertemplate:'%{x}: %{y}<extra></extra>'}],
+    {...L({yaxis:{title:{text:'vessels'}, dtick:1}, xaxis:{type:'category'}, showlegend:false, _nofocus:true}), hovermode:'closest'});
+  const mo = {}; T.transits.forEach(r => { const m=r.date.slice(0,7); (mo[m]=mo[m]||[]).push(r.n_total); });
+  const ms = Object.keys(mo).sort();
+  plot('trMonthly', [{x:ms, y:ms.map(m=>mo[m].reduce((s,x)=>s+x,0)/mo[m].length), type:'bar', marker:{color:ms.map(m=>m>=CLOSURE.slice(0,7)?S(2):S(1))}, hovertemplate:'%{x}: %{y:.1f}/day<extra></extra>'}],
+    {...L({xaxis:{type:'category'}, yaxis:{title:{text:'vessels/day'}}, showlegend:false, _nofocus:true}), hovermode:'closest'},
+    ev => { const m = ev.points[0].x; const e = new Date(Date.UTC(+m.slice(0,4), +m.slice(5,7), 0)).toISOString().slice(0,10); setRange(m+'-01', e); });
+};
+
+R.vessels = el => {
+  const vs = (B.vessels||[]).filter(v => ST.vtype.includes(v.type) && (!ST.country || v.flag_derived===ST.country));
+  el.innerHTML = `<h2>Vessels & AIS Presence</h2><p class="lede">Live AIS-derived counts: vessels holding position ("stranded"), concurrently transiting, gone dark, and on sanctions lists. AIS presence counts are <b>not</b> crossings (PortWatch is the crossing count). The counting basis changed on 2026-07-20, 07-30 and 09-26, so the daily series has breaks at those dates (marked).</p>
+  <div class="grid">
+   <div class="card c12"><h3>Hourly AIS presence (last 30 days)</h3><p class="sub">vessels · stranded = anchored/holding within the last hour · stale fix = last report ≥60 min old, excluded from both · source-flagged spikes marked ✕ · ${T.ais_hourly.length} hourly rows, ${B.dq.find(d=>d.check.startsWith('hours missing'))?.n||0} hours missing</p><div id="aisH" class="chart"></div></div>
+   <div class="card c8"><h3>Concurrently transiting, by vessel type (hourly)</h3><p class="sub">vessels in motion in the window · follows vessel-type filter · click a series to isolate</p><div id="aisType" class="chart"></div></div>
+   <div class="card c4"><h3>Live snapshot: type × status</h3><p class="sub">${vs.length} vessel positions embedded in /live at scrape time${ST.country?' · flag '+esc(ST.country):''}</p><div id="vSnap" class="chart"></div></div>
+   <div class="card c12"><h3>Daily status history: stranded vessels</h3><p class="sub">vessels · last snapshot per UTC day from the GitHub mirror's 161 committed status.csv versions · dashed verticals = counting-basis changes</p><div id="stDaily" class="chart"></div></div>
+   <div class="card c6"><h3>AIS-dark tankers vs 7-day baseline</h3><p class="sub">vessels · a floor on hulls no longer received, not a count of evasions · live: ${B.ais_gaps.count} dark vs ${fmt(B.ais_gaps.expectedDarkTankers,1)} expected at the ambient rate (${fmt(100*B.ais_gaps.ambientDarkRate,1)}%)</p><div id="dark" class="chart"></div></div>
+   <div class="card c6"><h3>Sanctioned hulls in the Gulf window</h3><p class="sub">vessels on OFAC/UK lists heard on AIS in the last 12h · daily</p><div id="sanc" class="chart"></div></div>
+   <div class="card c6"><h3>Flag states in live snapshot <span class="tag est">derived</span></h3><p class="sub">Top 15 by vessel count · flag decoded from the MMSI MID prefix (ITU table, analyst-supplied reference) · click a bar to filter by that country</p><div id="flags" class="chart"></div></div>
+   <div class="card c6"><h3>Port congestion now</h3><p class="sub">vessels within 10–18 km of each port (AIS) · anchored vs moving · click → filter by port country</p><div id="ports" class="chart"></div></div>
+  </div>`;
+  const h = T.ais_hourly.filter(r => inRange(r.hour_utc.slice(0,10)));
+  if (!h.length) ['aisH','aisType'].forEach(i => empty(i, 'Hourly AIS covers only the last 30 days; widen the date range.'));
+  else {
+    const spk = h.filter(r => /spike/.test(r.dq_flag));
+    plot('aisH', [
+      {x:h.map(r=>r.hour_utc), y:h.map(r=>r.stranded), name:'Stranded (holding)', type:'scatter', mode:'lines', line:{color:S(1), width:2}},
+      {x:h.map(r=>r.hour_utc), y:h.map(r=>r.transiting), name:'Transiting', type:'scatter', mode:'lines', line:{color:S(2), width:2}},
+      {x:h.map(r=>r.hour_utc), y:h.map(r=>r.stale_fix), name:'Stale fix (excluded)', type:'scatter', mode:'lines', line:{color:S(3), width:1.5, dash:'dot'}},
+      {x:spk.map(r=>r.hour_utc), y:spk.map(r=>r.stranded), name:'Source-flagged spike', type:'scatter', mode:'markers', marker:{symbol:'x', size:8, color:css('--ink')}}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'vessels'}}}));
+    const types = ['tanker','cargo','other','military'].filter(t=>ST.vtype.includes(t));
+    plot('aisType', types.map(t => ({x:h.map(r=>r.hour_utc), y:h.map(r=>r['transiting_'+t]), name:t, type:'scatter', mode:'lines', stackgroup:'a', line:{color:S(COLOR.vtype[t]), width:1}, customdata:h.map(()=>t)})),
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'vessels transiting'}}}), ev => focusOnly('vtype', ev.points[0].customdata));
+  }
+  const stx = ['anchored','transit'];
+  plot('vSnap', stx.map((s,i) => ({x:VTYPES.filter(t=>ST.vtype.includes(t)), y:VTYPES.filter(t=>ST.vtype.includes(t)).map(t=>vs.filter(v=>v.type===t&&v.status===s).length),
+      type:'bar', name:s, marker:{color: i? S(2):S(1)}, hovertemplate:`${s}: %{y}<extra>%{x}</extra>`})),
+    {...L({barmode:'stack', xaxis:{type:'category'}, yaxis:{title:{text:'vessels'}}, _nofocus:true}), hovermode:'closest'}, ev => focusOnly('vtype', ev.points[0].x));
+  const sd = T.status_daily.filter(r => inRange(r.date));
+  const basisShapes = ['2026-07-20','2026-07-30','2026-09-26'].filter(inRange).map(d => ({type:'line', xref:'x', yref:'paper', x0:d, x1:d, y0:0, y1:1, line:{color:css('--muted'), dash:'dash', width:1}}));
+  const basisAnn = ['2026-07-20','2026-07-30','2026-09-26'].filter(inRange).map(d => ({x:d, y:1, xref:'x', yref:'paper', text:'basis', showarrow:false, yanchor:'top', xanchor:'left', font:{size:9,color:css('--muted')}}));
+  if (!sd.length) ['stDaily','dark','sanc'].forEach(i => empty(i, 'Status history starts 2026-06-13; widen the date range.'));
+  else {
+    plot('stDaily', [{x:sd.map(r=>r.date), y:sd.map(r=>r.ships_stranded), name:'Stranded, all waters (incl. at berth)', type:'scatter', mode:'lines+markers', marker:{size:4}, line:{color:S(1), width:2}},
+                     {x:sd.map(r=>r.date), y:sd.map(r=>r.ships_stranded_offshore), name:'Stranded offshore (>25 km from port; from 7 Oct)', type:'scatter', mode:'lines+markers', marker:{size:4}, line:{color:S(2), width:2}},
+                     {x:sd.map(r=>r.date), y:sd.map(r=>r.ships_transiting), name:'Transiting (AIS)', type:'scatter', mode:'lines', line:{color:S(3), width:1.5}}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'vessels'}}, shapes:basisShapes, annotations:basisAnn}));
+    plot('dark', [{x:sd.map(r=>r.date), y:sd.map(r=>r.ais_dark_tankers), name:'Dark tankers', type:'scatter', mode:'lines', line:{color:S(1), width:2}},
+                  {x:sd.map(r=>r.date), y:sd.map(r=>r.ais_dark_baseline_7d), name:'7-day baseline', type:'scatter', mode:'lines', line:{color:S(2), width:1.5, dash:'dot'}},
+                  {x:sd.map(r=>r.date), y:sd.map(r=>r.ais_dark_expected), name:'Expected at ambient rate (from 16 Oct)', type:'scatter', mode:'lines', line:{color:S(3), width:1.5}}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'tankers'}}}));
+    plot('sanc', [{x:sd.map(r=>r.date), y:sd.map(r=>r.sanctioned_in_window), type:'bar', marker:{color:S(1)}, name:'sanctioned', hovertemplate:'%{y}'}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'vessels'}}, showlegend:false}));
+  }
+  const fc = {}; (B.vessels||[]).filter(v=>ST.vtype.includes(v.type)).forEach(v => { const f=v.flag_derived||'Unknown MID'; fc[f]=(fc[f]||0)+1; });
+  const top = Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,15).reverse();
+  plot('flags', [{y:top.map(t=>t[0]), x:top.map(t=>t[1]), type:'bar', orientation:'h', marker:{color:top.map(t=>t[0]===ST.country?S(2):S(1))}, hovertemplate:'%{y}: %{x} vessels<extra></extra>'}],
+    {...L({xaxis:{title:{text:'vessels in snapshot'}}, yaxis:{type:'category'}, margin:{l:150,r:10,t:10,b:36}, showlegend:false, _nofocus:true}), hovermode:'closest'},
+    ev => { const c = ev.points[0].y; ST.country = ST.country===c ? '' : c; syncFilters(); renderAll(); });
+  const P = B.ports.map(p => ({...p, country:(B.port_particulars||[]).find(q=>q.port_id===p.port_id)?.country||''})).filter(p=>!ST.country||p.country===ST.country);
+  plot('ports', [{y:P.map(p=>p.port), x:P.map(p=>p.anchored), name:'anchored', type:'bar', orientation:'h', marker:{color:S(1)}, customdata:P.map(p=>p.country)},
+                 {y:P.map(p=>p.port), x:P.map(p=>p.transit), name:'moving', type:'bar', orientation:'h', marker:{color:S(2)}, customdata:P.map(p=>p.country)}],
+    {...L({barmode:'stack', xaxis:{title:{text:'vessels'}}, yaxis:{type:'category'}, margin:{l:110,r:10,t:10,b:36}, _nofocus:true}), hovermode:'closest'},
+    ev => { const c = ev.points[0].customdata; if (c) { ST.country = ST.country===c?'':c; syncFilters(); renderAll(); } });
+};
+
+R.markets = el => {
+  const oil = T.oil.filter(r => inRange(r.timestamp_utc.slice(0,10)));
+  el.innerHTML = `<h2>Oil & Markets</h2><p class="lede">Brent/WTI front-month futures (best-effort hourly since 2026-05-05), prediction-market odds on the crisis, the Tehran open-market dollar rate, and US downstream indicators (gas, SPR, Cushing). Contract rolls can step the price with no market move; they are marked.</p>
+  <div class="kpis" id="mkKpi"></div>
+  <div class="grid">
+   <div class="card c12"><h3>Brent and WTI front-month futures</h3><p class="sub">USD/bbl · ${fmt(oil.length)} samples in range · ◆ = contract roll (step is not a market move) · gap 2026-05-16 → 05-26 has no rows (removed by source)</p><div id="oilH" class="chart tall"></div></div>
+   <div class="card c6"><h3>Brent daily range <span class="tag">derived</span></h3><p class="sub">USD/bbl · band = intraday min–max of samples, line = last sample of the UTC day</p><div id="oilD" class="chart"></div></div>
+   <div class="card c6"><h3>Tehran open-market USD rate</h3><p class="sub">toman per USD (sell), daily snapshot · ⚠ series breaks: levels before 29 Jul (~720–900k) are ~4× later levels; treated as a suspected unit/basis change, not a move</p><div id="irr" class="chart"></div></div>
+   <div class="card c12"><h3>Prediction markets: implied probability</h3><p class="sub">${B.markets.length} contracts at scrape time · bar = probability · colour = venue (click legend to toggle) · Manifold is play-money; Kalshi volume is a contract count</p><div id="mkts" class="chart" style="height:${Math.max(360, B.markets.length*22)}px"></div></div>
+   <div class="card c12"><h3>US regular gasoline by state</h3><p class="sub">USD/gallon · AAA state averages via straits.live · national figure is the site's unweighted mean of 50 states + DC</p><div id="gas" class="chart tall"></div></div>
+  </div>`;
+  const k = Object.fromEntries(B.kpis.map(x=>[x.metric,x]));
+  document.getElementById('mkKpi').innerHTML = ['us_spr','cushing_stocks','us_gas_avg'].map(m => `<div class="kpi" style="cursor:default"><div class="k">${{us_spr:'US Strategic Petroleum Reserve',cushing_stocks:'Cushing crude stocks',us_gas_avg:'US gas, unweighted mean'}[m]}</div>
+    <div class="v">${fmt(k[m].value,2)} <span class="u">${esc(k[m].unit)}</span></div><div class="d">${esc(k[m].note||'')} · as of ${esc(String(k[m].as_of).slice(0,10))} · ${esc(k[m].provenance)}</div></div>`).join('');
+  if (!oil.length) { empty('oilH','No oil samples in range (series starts 2026-05-05).'); }
+  else {
+    const rolls = oil.filter(r => /roll/.test(r.dq_flag));
+    plot('oilH', [{x:oil.map(r=>r.timestamp_utc), y:oil.map(r=>r.brent_usd_bbl), name:'Brent', type:'scattergl', mode:'lines', line:{color:S(1), width:1.5}, connectgaps:false},
+                  {x:oil.map(r=>r.timestamp_utc), y:oil.map(r=>r.wti_usd_bbl), name:'WTI', type:'scattergl', mode:'lines', line:{color:S(2), width:1.5}},
+                  {x:rolls.map(r=>r.timestamp_utc), y:rolls.map(r=>r.brent_usd_bbl), name:'Contract roll', type:'scatter', mode:'markers', marker:{symbol:'diamond', size:9, color:css('--ink')}, text:rolls.map(r=>`${r.brent_symbol||''} / ${r.wti_symbol||''}`), hovertemplate:'roll → %{text}<extra></extra>'}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'USD/bbl'}}}));
+  }
+  const od = T.oil_daily.filter(r => inRange(r.date));
+  if (!od.length) empty('oilD','No oil data in range');
+  else plot('oilD', [{x:od.map(r=>r.date), y:od.map(r=>r.brent_max), type:'scatter', mode:'lines', line:{width:0}, showlegend:false, hoverinfo:'skip'},
+                {x:od.map(r=>r.date), y:od.map(r=>r.brent_min), type:'scatter', mode:'lines', line:{width:0}, fill:'tonexty', fillcolor:'rgba(42,120,214,0.18)', name:'intraday range', hovertemplate:'min %{y:.2f}'},
+                {x:od.map(r=>r.date), y:od.map(r=>r.brent_close_usd_bbl), type:'scatter', mode:'lines', line:{color:S(1), width:2}, name:'Brent close', hovertemplate:'close %{y:.2f}'}],
+    L({xaxis:{type:'date'}, yaxis:{title:{text:'USD/bbl'}}}));
+  const ir = T.status_daily.filter(r => inRange(r.date) && r.tehran_toman_per_usd);
+  if (!ir.length) empty('irr','No Tehran rate snapshots in range');
+  else { const post = ir.filter(r=>r.date>='2026-07-29'), pre = ir.filter(r=>r.date<'2026-07-29');
+    plot('irr', [{x:pre.map(r=>r.date), y:pre.map(r=>r.tehran_toman_per_usd), name:'before 29 Jul (suspect basis)', type:'scatter', mode:'markers', marker:{color:S(2), size:6}},
+                 {x:post.map(r=>r.date), y:post.map(r=>r.tehran_toman_per_usd), name:'from 29 Jul', type:'scatter', mode:'lines+markers', marker:{size:4}, line:{color:S(1), width:2}}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'toman / USD'}, type: pre.length&&post.length?'log':'linear'}})); }
+  const M = [...B.markets].sort((a,b)=>(+a.probability)-(+b.probability));
+  const shortT = t => { const n = narrow() ? 32 : 78; return t.length > n + 2 ? t.slice(0, n) + '…' : t; };
+  plot('mkts', ['polymarket','kalshi','manifold'].map(v => { const r = M.filter(m=>m.venue===v);
+      return {y:r.map(m=>shortT(m.title)), x:r.map(m=>100*m.probability), text:r.map(m=>m.title), type:'bar', orientation:'h', name:v, marker:{color:S(COLOR.venue[v])},
+        customdata:r.map(m=>[m.volume, m.volume_unit, (m.close_at_utc||'').slice(0,10)]), hovertemplate:'%{text}<br>%{x:.1f}% · vol %{customdata[0]:,.0f} %{customdata[1]} · closes %{customdata[2]}<extra>%{fullData.name}</extra>'}; }),
+    {...L({xaxis:{title:{text:'implied probability (%)'}, range:[0,100]}, yaxis:{type:'category', categoryorder:'array', categoryarray:M.map(m=>shortT(m.title)), tickfont:{size:narrow()?8:10}}, margin:{l:narrow()?Math.round(window.innerWidth*0.45):430,r:10,t:10,b:36}, _nofocus:true}), hovermode:'closest'});
+  const G = B.gas_states;
+  plot('gas', [{type:'choropleth', locationmode:'USA-states', locations:G.map(g=>g.state_code), z:G.map(g=>+g.avg_price_usd_gal), text:G.map(g=>g.state),
+     colorscale:[[0,'#cde2fb'],[0.5,'#3987e5'],[1,'#0d366b']], marker:{line:{color:css('--surface'), width:0.5}}, colorbar:{title:{text:'USD/gal', font:{color:css('--ink-2')}}, tickfont:{color:css('--ink-2')}},
+     hovertemplate:'%{text}: $%{z:.2f}/gal<extra></extra>'}],
+    {...L({_nofocus:true}), geo:{scope:'usa', bgcolor:'rgba(0,0,0,0)', lakecolor:css('--surface'), showlakes:false, landcolor:css('--surface-2')}, margin:{l:0,r:0,t:0,b:0}});
+};
+
+R.risk = el => {
+  const idx = T.index_daily.filter(r => inRange(r.date));
+  el.innerHTML = `<h2>Risk Index & Insurance</h2><p class="lede">The site's composite <b>Hormuz Index</b> (two 0–100 composites, computed by straits.live; versioned methodology), war-risk insurance, the Lloyd's JWC listed areas, container-carrier postures and pipeline bypass capacity. Hand-authored figures are labelled <span class="tag est">estimate</span> with their authored dates.</p>
+  <div class="kpis" id="rkKpi"></div>
+  <div class="grid">
+   <div class="card c8"><h3>Hormuz Index: daily close with intraday range</h3><p class="sub">index 0–100 · daily history from 2026-06-03 · ▲ = day straddled a methodology change (values may step) · click a point to set the focus date</p><div id="idxD" class="chart"></div></div>
+   <div class="card c4"><h3>Current component contributions</h3><p class="sub">score × weight (renormalised after stale components stood down) · Crisis Pressure has an override active: max(component)×0.9</p><div id="idxC" class="chart"></div></div>
+   <div class="card c12"><h3>Last 7 days at 10-minute resolution</h3><p class="sub">index 0–100 · 1,008 ticks</p><div id="idx10" class="chart short"></div></div>
+   <div class="card c6"><h3>Pipeline bypass routes</h3><p class="sub">barrels/day · capacity vs implied flow (capacity × reported utilisation, <span class="tag">derived</span>)</p><div id="pipes" class="chart short"></div></div>
+   <div class="card c6"><h3>Top container carriers: Hormuz posture</h3><p class="sub">hand-authored from carrier advisories · authored ${esc(B.carriers[0]?.authored_at?.slice(0,10)||'')}</p><div class="tablewrap" style="max-height:260px"><table id="carT"></table></div></div>
+  </div>`;
+  const ins = B.insurance, ti = B.trade_impact, k = Object.fromEntries(B.kpis.map(x=>[x.metric,x]));
+  document.getElementById('rkKpi').innerHTML = [
+    ['War-risk insurance multiple', `${ins.multiple}×`, `peacetime rate · VLCC premium $${fmtC(ins.vlccPremiumLow)}–$${fmtC(ins.vlccPremiumHigh)}/voyage · authored ${String(ins.authoredAt).slice(0,10)} · P&I clubs withdrawn: ${(ins.withdrawnClubs||[]).length}`, 'estimate · stale'],
+    ['JWC listed-area circular', k.jwc_circular.value, `dated ${k.jwc_circular.as_of} · ${k.jwc_circular.note}`, ''],
+    ['World oil at risk', ti.worldOilAtRiskPct+'%', `of seaborne/world supply · authored ${ti.fieldAuthoredAt.worldOilAtRiskPct}`, 'estimate · stale'],
+    ['World LNG at risk', ti.worldLngAtRiskPct+'%', `authored ${ti.fieldAuthoredAt.worldLngAtRiskPct}`, 'estimate · stale'],
+    ['Daily economic cost', '$'+fmtC(ti.dailyEconomicCostUsd), `per day · authored ${ti.fieldAuthoredAt.dailyEconomicCostUsd}`, 'estimate · stale'],
+    ['Cape reroute penalty', ti.alternativeRouteExtraDays+' days', 'extra voyage days via Cape of Good Hope', 'estimate'],
+  ].map(c => `<div class="kpi" style="cursor:default"><div class="k">${esc(c[0])}${c[3]?`<span class="tag est">${esc(c[3])}</span>`:''}</div><div class="v">${esc(c[1])}</div><div class="d">${esc(c[2])}</div></div>`).join('');
+  if (!idx.length) empty('idxD','Index daily history starts 2026-06-03; widen the range.');
+  else { const mc = idx.filter(r => String(r.methodology_version).includes('>'));
+    plot('idxD', [
+      {x:idx.map(r=>r.date), y:idx.map(r=>r.crisis_max), type:'scatter', mode:'lines', line:{width:0}, showlegend:false, hoverinfo:'skip'},
+      {x:idx.map(r=>r.date), y:idx.map(r=>r.crisis_min), type:'scatter', mode:'lines', line:{width:0}, fill:'tonexty', fillcolor:'rgba(42,120,214,0.15)', name:'Crisis range', hoverinfo:'skip'},
+      {x:idx.map(r=>r.date), y:idx.map(r=>r.crisis_close), type:'scatter', mode:'lines', name:'Crisis Pressure', line:{color:S(1), width:2}, text:idx.map(r=>r.crisis_band), hovertemplate:'%{y} (%{text})'},
+      {x:idx.map(r=>r.date), y:idx.map(r=>r.forecast_max), type:'scatter', mode:'lines', line:{width:0}, showlegend:false, hoverinfo:'skip'},
+      {x:idx.map(r=>r.date), y:idx.map(r=>r.forecast_min), type:'scatter', mode:'lines', line:{width:0}, fill:'tonexty', fillcolor:'rgba(235,104,52,0.15)', name:'Forecast range', hoverinfo:'skip'},
+      {x:idx.map(r=>r.date), y:idx.map(r=>r.forecast_close), type:'scatter', mode:'lines', name:'Escalation Forecast', line:{color:S(2), width:2}, text:idx.map(r=>r.forecast_band), hovertemplate:'%{y} (%{text})'},
+      {x:mc.map(r=>r.date), y:mc.map(()=>2), type:'scatter', mode:'markers', name:'Methodology change', marker:{symbol:'triangle-up', size:7, color:css('--muted')}, text:mc.map(r=>r.methodology_version), hovertemplate:'v%{text}'}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text:'index (0–100)'}, range:[0,100]}}), ev => { ST.focusDate = ev.points[0].x.slice(0,10); renderAll(); announce('Focus date '+ST.focusDate); }); }
+  const comps = B.index_components;
+  const ci = ['crisisPressure','escalationProbability'];
+  const names = [...new Set(comps.map(c=>c.component))];
+  plot('idxC', names.map((n,i) => ({y:ci.map(x=>x==='crisisPressure'?'Crisis Pressure':'Escalation Forecast'), x:ci.map(x=>{const c=comps.find(c=>c.index===x&&c.component===n); return c?c.contribution:0;}),
+      type:'bar', orientation:'h', name:n.replace(/([A-Z])/g,' $1').toLowerCase(), marker:{color:S(i+1), line:{color:css('--surface'), width:2}},
+      customdata:ci.map(x=>{const c=comps.find(c=>c.index===x&&c.component===n); return c?[c.score, c.weight, c.health]:[null,null,'n/a'];}),
+      hovertemplate:'%{fullData.name}: %{x:.1f} pts (score %{customdata[0]:.0f} × weight %{customdata[1]:.2f}, %{customdata[2]})<extra></extra>'})),
+    {...L({barmode:'stack', xaxis:{title:{text:'points contributed'}}, yaxis:{type:'category'}, margin:{l:120,r:10,t:10,b:36}, legend:{orientation:'h', y:-0.25}, _nofocus:true}), hovermode:'closest'});
+  const t10 = T.index_10min;
+  plot('idx10', [{x:t10.map(r=>r.timestamp_utc), y:t10.map(r=>r.crisis_pressure), name:'Crisis Pressure', type:'scatter', mode:'lines', line:{color:S(1), width:1.5, shape:'hv'}},
+                 {x:t10.map(r=>r.timestamp_utc), y:t10.map(r=>r.escalation_forecast), name:'Escalation Forecast', type:'scatter', mode:'lines', line:{color:S(2), width:1.5, shape:'hv'}}],
+    {...L({xaxis:{type:'date'}, yaxis:{title:{text:'index'}, range:[0,100]}, _nofocus:true}), _noZoomSync:true});
+  const PL = B.pipelines;
+  plot('pipes', [{y:PL.map(p=>p.pipeline), x:PL.map(p=>+p.capacity_bpd), name:'capacity', type:'bar', orientation:'h', marker:{color:S(3)}},
+                 {y:PL.map(p=>p.pipeline), x:PL.map(p=>+p.implied_flow_bpd_derived||0), name:'implied flow (derived)', type:'bar', orientation:'h', marker:{color:S(1)}, customdata:PL.map(p=>[p.utilization_pct, p.utilization_as_of, p.status]), hovertemplate:'%{x:,.0f} b/d · %{customdata[0]}% util. as of %{customdata[1]} · %{customdata[2]}<extra></extra>'}],
+    {...L({barmode:'group', xaxis:{title:{text:'barrels/day'}}, yaxis:{type:'category'}, margin:{l:200,r:10,t:10,b:36}, _nofocus:true}), hovermode:'closest'});
+  document.getElementById('carT').innerHTML = '<tr><th>#</th><th>Carrier</th><th>Status</th><th>Hormuz posture</th><th>Since</th><th>Source</th></tr>' +
+    B.carriers.map(c => `<tr><td class="num">${esc(c.rank)}</td><td>${esc(c.carrier)}</td><td>${esc(c.status)}</td><td><span class="status">${c.hormuz_posture==='stopped'?'<span class="dot" style="background:var(--critical)"></span>✕':'<span class="dot" style="background:var(--warning)"></span>!'} ${esc(c.hormuz_posture)}</span></td><td>${esc((c.since||'').slice(0,10))}</td><td><a href="${esc(c.cited_url)}" target="_blank" rel="noopener">advisory</a></td></tr>`).join('');
+};
+
+R.events = el => {
+  const ev = T.events.filter(evPass);
+  const span = (new Date(ST.to) - new Date(ST.from)) / 864e5;
+  const byWeek = span > 120;
+  el.innerHTML = `<h2>Incidents & Diplomacy</h2><p class="lede">${fmt(T.events.length)} indexed war-and-diplomacy headlines reconstructed from 162 daily snapshots of the site's 60-row events feed (GitHub mirror) plus the live feed. Several outlets often report one incident, so stories are grouped (<span class="tag">derived</span>: same day, same type, ≥60% title-word overlap). Events are not geolocated by the source. Dense coverage starts mid-June 2026.</p>
+  <div class="grid">
+   <div class="card c12"><h3>Headlines per ${byWeek?'week':'day'} by type</h3><p class="sub">${fmt(ev.length)} headlines · ${fmt(new Set(ev.map(e=>e.story_group)).size)} stories in filter · <b>click a bar to drill into that ${byWeek?'week':'day'}</b> · click a legend item to hide a type locally; use the Event type chips to filter globally</p><div id="evT" class="chart tall"></div><div id="evDrill"></div></div>
+   <div class="card c6"><h3>Severity by event type</h3><p class="sub">headlines · click a segment to isolate that severity</p><div id="evSev" class="chart"></div></div>
+   <div class="card c6"><h3>Most-cited outlets</h3><p class="sub">top 15 source names in filter</p><div id="evSrc" class="chart"></div></div>
+   <div class="card c12"><h3>Daily brief</h3><p class="sub">AI-assisted daily brief published by the site (${B.briefs.rows.length} days, ${T.briefs[0].date} → ${T.briefs[T.briefs.length-1].date}) · <label>Date <select id="briefSel"></select></label></p><div id="briefBox"></div></div>
+  </div>`;
+  const key = e => byWeek ? isoWeekStart(e.date) : e.date;
+  const types = ETYPES.filter(t=>ST.etype.includes(t));
+  const buckets = [...new Set(ev.map(key))].sort();
+  if (!ev.length) empty('evT','No events match the filters.');
+  else plot('evT', types.map(t => { const c = {}; ev.filter(e=>e.type===t).forEach(e => c[key(e)]=(c[key(e)]||0)+1);
+      return {x:buckets, y:buckets.map(b=>c[b]||0), type:'bar', name:t.replace('_',' '), marker:{color:S(COLOR.etype[t]), line:{color:css('--surface'), width:byWeek?1:0}}, hovertemplate:'%{y}'}; }),
+    L({barmode:'stack', xaxis:{type:'date'}, yaxis:{title:{text:`headlines / ${byWeek?'week':'day'}`}}, shapes:[closureLine()]}),
+    e => drill(e.points[0].x.slice(0,10)));
+  function drill(d) {
+    const d1 = byWeek ? addDays(d, 6) : d;
+    const L2 = ev.filter(e => e.date>=d && e.date<=d1).sort((a,b)=>b.occurred_at_utc.localeCompare(a.occurred_at_utc));
+    const groups = {}; L2.forEach(e => (groups[e.story_group]=groups[e.story_group]||[]).push(e));
+    ST.focusDate = d;
+    document.getElementById('evDrill').innerHTML = `<div class="drill"><div class="row"><b>${d}${byWeek?' → '+d1:''}</b><span class="pill">${L2.length} headlines</span><span class="pill">${Object.keys(groups).length} stories</span>
+      ${byWeek?`<button class="btn" id="drillZoom">Zoom global range to this week</button>`:''}<button class="btn" id="drillClose">Close</button></div>
+      ${Object.values(groups).slice(0,120).map(g => `<div style="margin:5px 0"><span class="pill" style="border-color:${S(COLOR.etype[g[0].type])}">${esc(g[0].type.replace('_',' '))}</span> <span class="pill">${esc(g[0].severity||'unrated')}</span>
+        <b>${esc(g[0].title)}</b> <span class="muted">${esc(g[0].occurred_at_utc.slice(0,16).replace('T',' '))}Z</span>
+        ${g.map(e=>`<a href="${esc(e.source_url)}" target="_blank" rel="noopener">${esc(e.source_name||'source')}</a>`).join(' · ')}</div>`).join('')}</div>`;
+    const z = document.getElementById('drillZoom'); if (z) z.onclick = () => setRange(d, d1);
+    document.getElementById('drillClose').onclick = () => { document.getElementById('evDrill').innerHTML=''; ST.focusDate=null; save(); };
+    const b = T.briefs.find(x => x.date === d); if (b) { document.getElementById('briefSel').value = d; showBrief(d); }
+    save();
+  }
+  const sevs = SEVS.filter(s=>ST.sev.includes(s));
+  plot('evSev', sevs.map(s => ({x:types.map(t=>t.replace('_',' ')), y:types.map(t=>ev.filter(e=>e.type===t&&(e.severity||'unrated')===s).length), name:s, type:'bar', marker:{color:sev(s), line:{color:css('--surface'), width:2}}, customdata:types.map(()=>s), hovertemplate:`${s}: %{y}<extra>%{x}</extra>`})),
+    {...L({barmode:'stack', xaxis:{type:'category'}, yaxis:{title:{text:'headlines'}}, _nofocus:true}), hovermode:'closest'}, e => focusOnly('sev', e.points[0].customdata));
+  const sc = {}; ev.forEach(e => { const s=e.source_name||'(none)'; sc[s]=(sc[s]||0)+1; });
+  const top = Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,15).reverse();
+  plot('evSrc', [{y:top.map(t=>t[0]), x:top.map(t=>t[1]), type:'bar', orientation:'h', marker:{color:S(1)}, hovertemplate:'%{y}: %{x}<extra></extra>'}],
+    {...L({xaxis:{title:{text:'headlines'}}, yaxis:{type:'category'}, margin:{l:170,r:10,t:10,b:36}, showlegend:false, _nofocus:true}), hovermode:'closest'});
+  const bs = document.getElementById('briefSel');
+  const bd = T.briefs.filter(b=>inRange(b.date)).map(b=>b.date).reverse();
+  bs.innerHTML = (bd.length?bd:T.briefs.map(b=>b.date).reverse()).map(d=>`<option>${d}</option>`).join('');
+  bs.onchange = () => showBrief(bs.value);
+  function showBrief(d) { const b = T.briefs.find(x=>x.date===d); if (!b) return;
+    document.getElementById('briefBox').innerHTML = `<div class="brief"><p>${esc(b.summary)}</p><ul>${String(b.bullets).split(' || ').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="note">Brent at brief time: $${fmt(b.brent_usd_bbl,2)} · transits reported: ${esc(b.transits_reported)} (PortWatch day ${esc(b.transits_asof_date)}) · <a href="${SITE}/api/v1/briefs?date=${d}" target="_blank" rel="noopener">source</a> · AI-assisted by the site</p></div>`; }
+  showBrief(bs.value);
+  if (ST.focusDate && inRange(ST.focusDate) && !byWeek) drill(ST.focusDate);
+};
+function isoWeekStart(d) { const x = new Date(d+'T00:00:00Z'); const wd = (x.getUTCDay()+6)%7; x.setUTCDate(x.getUTCDate()-wd); return x.toISOString().slice(0,10); }
+
+R.countries = el => {
+  const C = (B.countries||[]);
+  const P = (B.port_particulars||[]);
+  el.innerHTML = `<h2>Countries & Ports</h2><p class="lede">Importer exposure profiles from the site's ${C.length} region pages, and reference particulars for ${P.length} ports scraped from its port pages. Profile figures are the site's reference values (not live); daily import value is recomputed by the site at the current Brent price. Click a country to filter globally (also filters the map and vessel flags).</p>
+  <div class="grid">
+   <div class="card c6"><h3>Share of crude imports sourced from the Gulf</h3><p class="sub">% of crude imports · per region page</p><div id="cShare" class="chart"></div></div>
+   <div class="card c6"><h3>Strategic reserve cover</h3><p class="sub">days of net imports</p><div id="cRes" class="chart"></div></div>
+   <div class="card c6"><h3>Crude imports vs oil consumption</h3><p class="sub">million barrels/day</p><div id="cImp" class="chart"></div></div>
+   <div class="card c6"><h3>Country profile</h3><div id="cCard" class="ink2">Click a country in any chart, or pick one in the Country filter.</div></div>
+   <div class="card c12"><h3>Port particulars</h3><p class="sub">from straits.live/ports/* (particulars sourced by the site from World Port Source) · live counts at scrape time</p><div class="tablewrap"><table id="portT"></table></div></div>
+  </div>`;
+  const pick = ev => { const c = ev.points[0].y || ev.points[0].x; ST.country = ST.country===c ? '' : c; syncFilters(); renderAll(); };
+  const bar = (id, field, unit, digits=0) => { const r = C.filter(c=>c[field]!=null).sort((a,b)=>a[field]-b[field]);
+    plot(id, [{y:r.map(c=>c.country), x:r.map(c=>c[field]), type:'bar', orientation:'h', marker:{color:r.map(c=>c.country===ST.country?S(2):S(1))}, hovertemplate:`%{y}: %{x:.${digits}f} ${unit}<extra></extra>`}],
+      {...L({xaxis:{title:{text:unit}}, yaxis:{type:'category'}, margin:{l:130,r:10,t:10,b:36}, showlegend:false, _nofocus:true}), hovermode:'closest'}, pick); };
+  bar('cShare','gulf_crude_share_pct','% of crude imports'); bar('cRes','reserve_days','days');
+  const r = C.filter(c=>c.crude_imports_mbpd!=null||c.oil_consumption_mbpd!=null);
+  plot('cImp', [{y:r.map(c=>c.country), x:r.map(c=>c.oil_consumption_mbpd), name:'oil consumption', type:'bar', orientation:'h', marker:{color:S(3)}},
+                {y:r.map(c=>c.country), x:r.map(c=>c.crude_imports_mbpd), name:'crude imports', type:'bar', orientation:'h', marker:{color:S(1)}}],
+    {...L({barmode:'group', xaxis:{title:{text:'mb/d'}}, yaxis:{type:'category'}, margin:{l:130,r:10,t:10,b:36}, _nofocus:true}), hovermode:'closest'}, pick);
+  const sel = C.find(c=>c.country===ST.country);
+  if (sel) document.getElementById('cCard').innerHTML = `<h3 style="font-size:18px">${esc(sel.country)}</h3><table>${[
+      ['Gulf-sourced crude share', sel.gulf_crude_share_pct!=null?sel.gulf_crude_share_pct+'%':'–'], ['Hormuz LNG dependency', sel.hormuz_lng_dependency_pct!=null?sel.hormuz_lng_dependency_pct+'%':'–'],
+      ['Oil consumption', fmt(sel.oil_consumption_mbpd,1)+' mb/d'], ['Crude imports', fmt(sel.crude_imports_mbpd,1)+' mb/d'], ['Reserve cover', fmt(sel.reserve_days)+' days'],
+      ['Reserve volume', sel.reserve_volume_mbbl!=null?fmt(sel.reserve_volume_mbbl)+' mbbl':'–'], ['Daily import value tied to Gulf (site, at scrape-time Brent)', sel.daily_gulf_import_value||'–'],
+      ['Top suppliers', sel.top_suppliers||'–']].map(x=>`<tr><td>${x[0]}</td><td><b>${esc(x[1])}</b></td></tr>`).join('')}</table><p class="note"><a href="${esc(sel.source_url)}" target="_blank" rel="noopener">${esc(sel.source_url)}</a></p>`;
+  const cols = ['port','country','lat','lng','port_type','max_draft','distance_from_hormuz_km','pipeline_terminus','anchored_now','transit_now'];
+  document.getElementById('portT').innerHTML = '<tr>'+cols.map(c=>`<th>${c.replace(/_/g,' ')}</th>`).join('')+'</tr>' +
+    P.filter(p=>!ST.country||p.country===ST.country).map(p=>'<tr>'+cols.map(c=>`<td>${c==='port'?`<a href="${esc(p.source_url)}" target="_blank" rel="noopener">${esc(p[c])}</a>`:esc(p[c]??'–')}</td>`).join('')+'</tr>').join('');
+};
+
+R.cross = el => {
+  const dm = dailyMetrics();
+  const keys = Object.keys(METRICS);
+  ST.xa = ST.xa || 'transits_total'; ST.xb = ST.xb || 'strikes';
+  el.innerHTML = `<h2>Cross-Analysis</h2><p class="lede">All domains joined on the shared date dimension (UTC day). Pick any two daily metrics for the dual-axis timeline and scatter, or click a cell in the correlation matrix to load that pair. Correlations are Pearson on days where both series exist inside the global date range: they describe co-movement, not causation, and series with structural breaks (AIS basis changes, Tehran rate) can distort them.</p>
+  <div class="grid">
+   <div class="card c12"><div class="row"><label>Left axis <select id="xa">${keys.map(k=>`<option value="${k}" ${k===ST.xa?'selected':''}>${METRICS[k][0]}</option>`).join('')}</select></label>
+     <label>Right axis <select id="xb">${keys.map(k=>`<option value="${k}" ${k===ST.xb?'selected':''}>${METRICS[k][0]}</option>`).join('')}</select></label>
+     <label><input type="checkbox" id="idx100" ${ST.idx100?'checked':''}> Index both to 100 on one axis (avoids dual-scale misreading)</label>
+     <label>Smoothing <select id="smooth"><option value="1">none</option><option value="7" ${ST.smooth==7?'selected':''}>7-day mean</option></select></label></div>
+     <h3>Dual-axis timeline</h3><p class="sub" id="dualSub"></p><div id="dual" class="chart tall"></div></div>
+   <div class="card c6"><h3>Correlation matrix (Pearson r)</h3><p class="sub">diverging blue (−1) ↔ grey (0) ↔ red (+1) · hover shows n days · click a cell to load the pair · events follow the type/severity filters</p><div id="heat" class="chart" style="height:560px"></div></div>
+   <div class="card c6"><h3>Scatter of the selected pair</h3><p class="sub" id="scSub"></p><div id="scat" class="chart" style="height:520px"></div></div>
+  </div>`;
+  const sm = (arr, w) => w<=1 ? arr : arr.map((_,i)=>{ const s=arr.slice(Math.max(0,i-w+1), i+1).filter(v=>v!=null); return s.length>=Math.ceil(w/2)? s.reduce((a,b)=>a+b,0)/s.length : null; });
+  const draw = () => {
+    const a = ST.xa, b = ST.xb, w = +(ST.smooth||1);
+    const days = Object.keys(dm).sort().filter(inRange);
+    let ya = sm(days.map(d=>dm[d][a]??null), w), yb = sm(days.map(d=>dm[d][b]??null), w);
+    const both = days.map((d,i)=>[d, dm[d][a], dm[d][b]]).filter(p=>p[1]!=null&&p[2]!=null);
+    const r = pearson(both.map(p=>p[1]), both.map(p=>p[2]));
+    document.getElementById('dualSub').textContent = `${METRICS[a][0]} (${METRICS[a][1]}) vs ${METRICS[b][0]} (${METRICS[b][1]}) · ${both.length} overlapping days · r = ${r.r==null?'n/a (<8 days)':r.r.toFixed(2)}${w>1?' · 7-day smoothed':''}`;
+    if (ST.idx100) { const base = arr => { const f = arr.find(v=>v!=null&&v!==0); return arr.map(v=>v==null||!f?null:100*v/f); }; ya = base(ya); yb = base(yb); }
+    plot('dual', [{x:days, y:ya, name:METRICS[a][0], type:'scatter', mode:'lines', line:{color:S(1), width:2}, connectgaps:false},
+                  {x:days, y:yb, name:METRICS[b][0], type:'scatter', mode:'lines', line:{color:S(2), width:2}, yaxis:ST.idx100?'y':'y2', connectgaps:false}],
+      L({xaxis:{type:'date'}, yaxis:{title:{text: ST.idx100 ? 'index (first value = 100)' : `${METRICS[a][0]} (${METRICS[a][1]})`, font:{color:S(1)}}, tickfont:{color:S(1)}},
+         ...(ST.idx100 ? {} : {yaxis2:{title:{text:`${METRICS[b][0]} (${METRICS[b][1]})`, font:{color:S(2)}}, overlaying:'y', side:'right', tickfont:{color:S(2)}, showgrid:false}}),
+         shapes:[closureLine()], margin:{l:60,r:70,t:10,b:36}}));
+    plot('scat', [{x:both.map(p=>p[1]), y:both.map(p=>p[2]), text:both.map(p=>p[0]), type:'scatter', mode:'markers', marker:{size:8, color:S(1), opacity:0.75, line:{color:css('--surface'), width:1}}, hovertemplate:'%{text}<br>x %{x}<br>y %{y}<extra></extra>'}],
+      {...L({xaxis:{title:{text:`${METRICS[a][0]} (${METRICS[a][1]})`}}, yaxis:{title:{text:`${METRICS[b][0]} (${METRICS[b][1]})`}}, showlegend:false, _nofocus:true}), hovermode:'closest'},
+      ev => { ST.focusDate = ev.points[0].text; save(); renderAll(); announce('Focus date '+ST.focusDate); });
+    document.getElementById('scSub').textContent = `each dot = one day · n = ${both.length} · r = ${r.r==null?'n/a':r.r.toFixed(2)} · click a dot to set the focus date (dotted line on every timeline)`;
+  };
+  const allDays = Object.keys(dm).filter(inRange);
+  const Z = keys.map(a => keys.map(b => pearson(...(p => [p.map(x=>x[0]), p.map(x=>x[1])])(allDays.map(d=>[dm[d][a], dm[d][b]]).filter(p=>p[0]!=null&&p[1]!=null)))));
+  const lab = keys.map(k=>METRICS[k][0]);
+  plot('heat', [{type:'heatmap', z:Z.map(r=>r.map(c=>c.r)), x:lab, y:lab, zmin:-1, zmax:1, customdata:Z.map(r=>r.map(c=>c.n)),
+     colorscale:[[0,'#104281'],[0.25,'#5598e7'],[0.5, isDark()?'#383835':'#f0efec'],[0.75,'#e66767'],[1,'#a52a2a']],
+     xgap:2, ygap:2, hovertemplate:'%{y} × %{x}<br>r = %{z:.2f} (n = %{customdata} days)<extra></extra>', colorbar:{tickfont:{color:css('--ink-2')}, title:{text:'r', font:{color:css('--ink-2')}}}}],
+    {...L({xaxis:{type:'category', tickangle:-45, tickfont:{size:9}}, yaxis:{type:'category', autorange:'reversed', tickfont:{size:9}}, margin:{l:190,r:10,t:10,b:170}, _nofocus:true}), hovermode:'closest'},
+    ev => { const p = ev.points[0]; ST.xa = keys[lab.indexOf(p.y)]; ST.xb = keys[lab.indexOf(p.x)]; document.getElementById('xa').value=ST.xa; document.getElementById('xb').value=ST.xb; save(); draw(); });
+  document.getElementById('xa').onchange = e => { ST.xa = e.target.value; save(); draw(); };
+  document.getElementById('xb').onchange = e => { ST.xb = e.target.value; save(); draw(); };
+  document.getElementById('idx100').onchange = e => { ST.idx100 = e.target.checked; save(); draw(); };
+  document.getElementById('smooth').onchange = e => { ST.smooth = e.target.value; save(); draw(); };
+  draw();
+};
+
+R.map = el => {
+  const days = Object.keys(dailyMetrics()).sort().filter(d => d >= CLOSURE && inRange(d) && (T.status_daily.some(r=>r.date===d) || T.transits.some(r=>r.date===d)));
+  ST.layers = ST.layers || {vessels:true, ports:true, particulars:true, strait:true, events:true};
+  el.innerHTML = `<h2>Geospatial Map</h2><p class="lede">Every coordinate here was scraped: live AIS vessel positions embedded in <a href="${SITE}/live" target="_blank" rel="noopener">/live</a> (one snapshot at scrape time), AIS port counts (/api/v1/ports), port particulars (/ports/*), the strait reference point (JSON-LD on /strait-of-hormuz) and the few events the source geolocated. The <b>time slider</b> replays the daily strait state: the strait marker's size tracks PortWatch transits as a % of the pre-crisis baseline, and the label shows stranded vessels and the day's headline count. Vessel positions are a single snapshot and do not move with the slider.</p>
+  <div class="card"><div class="row" role="group" aria-label="Map layers">${[['vessels','Vessel positions (snapshot)'],['ports','AIS port counts'],['particulars','Port particulars'],['strait','Strait state (time slider)'],['events','Geolocated events']].map(([k,l])=>`<label><input type="checkbox" data-layer="${k}" ${ST.layers[k]?'checked':''}> ${l}</label>`).join(' ')}</div>
+   <div class="row"><button class="btn" id="extent" aria-label="Toggle map extent">⤢ ${ST.wide?'Gulf view':'Wide view (incl. Red Sea / Yanbu)'}</button><button class="btn" id="play" aria-label="Play or pause the time slider">▶ Play</button><input type="range" id="slider" min="0" max="${Math.max(0,days.length-1)}" value="${Math.max(0,days.length-1)}" style="flex:1" aria-label="Day"><b id="sliderLbl"></b></div>
+   <div id="geo" class="chart" style="height:620px"></div>
+   <p class="note">Vessel colour = type (follows vessel-type filter), symbol = status (● anchored, ▲ moving). Flag (country filter) is <span class="tag est">derived</span> from the MMSI MID prefix. Base map: Plotly Natural Earth (loaded from cdn.plot.ly).</p></div>`;
+  const vs = (B.vessels||[]).filter(v => ST.vtype.includes(v.type) && (!ST.country || v.flag_derived===ST.country));
+  const sd = Object.fromEntries(T.status_daily.map(r=>[r.date,r])), tr = Object.fromEntries(T.transits.map(r=>[r.date,r]));
+  const geoEv = T.events.filter(e => e.lat!=null && e.lng!=null);
+  const strait = B.strait_point || {lat:26.566, lng:56.25};
+  const drawAt = i => {
+    const d = days[i]; document.getElementById('sliderLbl').textContent = d || '–';
+    const tr0 = d ? Object.keys(tr).filter(x=>x<=d).sort().pop() : null; const t = tr0 ? tr[tr0] : null;
+    const s0 = d ? Object.keys(sd).filter(x=>x<=d).sort().pop() : null; const s = s0 ? sd[s0] : null;
+    const evN = d ? T.events.filter(e=>e.date===d && evPass(e)).length : 0;
+    const traces = [];
+    if (ST.layers.vessels) VTYPES.filter(t=>ST.vtype.includes(t)).forEach(ty => { const v = vs.filter(x=>x.type===ty);
+      traces.push({type:'scattergeo', lon:v.map(x=>x.lng), lat:v.map(x=>x.lat), mode:'markers', name:`${ty} (${v.length})`,
+        marker:{size:5, color:S(COLOR.vtype[ty]), symbol:v.map(x=>x.status==='transit'?'triangle-up':'circle'), opacity:0.8, line:{width:0}},
+        text:v.map(x=>`${x.name||'(no name)'} · MMSI ${x.mmsi}<br>${x.type}, ${x.status} · flag ${x.flag_derived||'?'} (derived)<br>fix age ${x.fix_age_min} min`), hovertemplate:'%{text}<extra></extra>'}); });
+    if (ST.layers.ports) traces.push({type:'scattergeo', lon:B.ports.map(p=>p.lng), lat:B.ports.map(p=>p.lat), mode:'markers+text', name:'AIS port counts',
+        marker:{size:B.ports.map(p=>8+Math.sqrt(+p.anchored||0)*2), color:'rgba(0,0,0,0)', line:{color:css('--ink'), width:2}}, text:B.ports.map(p=>p.port), textposition:'bottom center', textfont:{size:10, color:css('--ink-2')},
+        customdata:B.ports.map(p=>[p.anchored,p.transit,p.congestion]), hovertemplate:'%{text}<br>anchored %{customdata[0]} · moving %{customdata[1]}<extra>AIS port count</extra>'});
+    const PP = (B.port_particulars||[]).filter(p=>p.lat!=null && (!ST.country||p.country===ST.country));
+    if (ST.layers.particulars) traces.push({type:'scattergeo', lon:PP.map(p=>p.lng), lat:PP.map(p=>p.lat), mode:'markers', name:'Port particulars',
+        marker:{size:9, symbol:'square', color:S(5), line:{color:css('--surface'), width:1}}, text:PP.map(p=>`${p.port} (${p.country})<br>${p.port_type||''} · max draft ${p.max_draft||'?'}<br>${p.distance_from_hormuz_km??'?'} km from Hormuz${p.pipeline_terminus?'<br>pipeline: '+p.pipeline_terminus:''}`), hovertemplate:'%{text}<extra></extra>'});
+    if (ST.layers.strait && d) { const pct = t ? 100*t.n_total/B.baseline : null;
+      traces.push({type:'scattergeo', lon:[strait.lng], lat:[strait.lat], mode:'markers+text', name:'Strait state',
+        marker:{size: pct==null? 14 : 10 + Math.min(60, pct*0.6), color: pct==null? css('--muted') : pct < 25 ? css('--critical') : pct < 75 ? css('--serious') : css('--good'), opacity:0.55, line:{color:css('--ink'), width:1}},
+        text:[`${d}: ${t?t.n_total:'?'} transits (${pct==null?'?':pct.toFixed(0)}% · PortWatch ${tr0||'n/a'}) · ${s?s.ships_stranded:'?'} stranded · ${evN} headlines`], textposition:'top center', textfont:{size:11, color:css('--ink')}, hovertemplate:'%{text}<extra></extra>'}); }
+    if (ST.layers.events) { const g = geoEv.filter(e => evPass(e) && (!d || e.date <= d));
+      traces.push({type:'scattergeo', lon:g.map(e=>e.lng), lat:g.map(e=>e.lat), mode:'markers', name:`Geolocated events (${g.length})`, marker:{size:11, symbol:'x', color:S(8)}, text:g.map(e=>`${e.date} · ${e.type}<br>${e.title}`), hovertemplate:'%{text}<extra></extra>'}); }
+    Plotly.react('geo', traces, {...L({_nofocus:true}), hovermode:'closest', margin:{l:0,r:0,t:0,b:0}, legend:{orientation:'h', y:1.0, x:0, bgcolor:'rgba(0,0,0,0)', font:{color:css('--ink-2')}},
+      geo:{projection:{type:'mercator'}, lonaxis:{range:ST.wide?[35,63]:[48,60.5]}, lataxis:{range:ST.wide?[20,31.5]:[22.5,30.5]}, showland:true, landcolor:css('--surface-2'), showocean:true, oceancolor:css('--surface'),
+           showcountries:true, countrycolor:css('--axis'), coastlinecolor:css('--axis'), bgcolor:'rgba(0,0,0,0)', showframe:false, resolution:50}}, CFG);
+  };
+  const sl = document.getElementById('slider'); sl.oninput = () => drawAt(+sl.value);
+  document.getElementById('extent').onclick = e => { ST.wide = !ST.wide; save(); e.target.textContent = '⤢ ' + (ST.wide?'Gulf view':'Wide view (incl. Red Sea / Yanbu)'); drawAt(+sl.value); };
+  el.querySelectorAll('[data-layer]').forEach(c => c.onchange = () => { ST.layers[c.dataset.layer] = c.checked; save(); drawAt(+sl.value); });
+  let timer = null; const pb = document.getElementById('play');
+  pb.onclick = () => { if (timer) { clearInterval(timer); timer=null; pb.textContent='▶ Play'; return; }
+    pb.textContent = '❚❚ Pause'; if (+sl.value >= days.length-1) sl.value = 0;
+    timer = setInterval(() => { if (+sl.value >= days.length-1 || ST.page!=='map') { clearInterval(timer); timer=null; pb.textContent='▶ Play'; return; } sl.value = +sl.value+1; drawAt(+sl.value); }, 350); };
+  drawAt(+sl.value);
+};
+
+const DATASETS = () => ({
+  'Daily transits (PortWatch)': [T.transits, 'date'], 'Chokepoints daily': [T.chokepoints, 'date'], 'Oil prices (hourly)': [T.oil, 'timestamp_utc'],
+  'Oil daily (derived)': [T.oil_daily, 'date'], 'Hormuz Index daily': [T.index_daily, 'date'], 'Hormuz Index 10-min (7d)': [T.index_10min, 'timestamp_utc'],
+  'Status history (daily)': [T.status_daily, 'date'], 'Events': [T.events, 'date', evPass], 'Daily briefs': [T.briefs, 'date'], 'AIS hourly': [T.ais_hourly, 'hour_utc'],
+  'Vessel positions (snapshot)': [(B.vessels||[]), null, v => ST.vtype.includes(v.type) && (!ST.country||v.flag_derived===ST.country)],
+  'Ports (AIS counts)': [B.ports, null], 'Port particulars': [(B.port_particulars||[]), null, p => !ST.country||p.country===ST.country],
+  'Country profiles': [(B.countries||[]), null, c => !ST.country||c.country===ST.country],
+  'Carriers': [B.carriers, null], 'Pipelines': [B.pipelines, null], 'Prediction markets': [B.markets, null], 'US gas by state': [B.gas_states, null],
+  'Index components (current)': [B.index_components, null], 'KPI snapshot': [B.kpis, null],
+});
+R.explorer = el => {
+  ST.ds = ST.ds && DATASETS()[ST.ds] ? ST.ds : 'Events';
+  el.innerHTML = `<h2>Data Explorer</h2><p class="lede">Every clean table behind the dashboard. Global filters apply (date range on dated tables; event type/severity on events; vessel type/country on vessels, ports and countries). Search matches any column; click a header to sort; the ${PUBLISHED?'copy button puts':'export downloads'} exactly the filtered, sorted view${PUBLISHED?' on your clipboard as CSV':''}.</p>
+   <div class="card"><div class="row"><label>Dataset <select id="dsSel">${Object.keys(DATASETS()).map(k=>`<option ${k===ST.ds?'selected':''}>${k}</option>`).join('')}</select></label>
+   <input type="search" id="q" placeholder="Search…" aria-label="Search rows" value="${esc(ST.q||'')}"> <button class="btn" id="csv">${PUBLISHED?'⧉ Copy CSV (filtered view)':'⬇ Export CSV (filtered view)'}</button> <span id="cnt" class="muted"></span></div>
+   <textarea id="csvBox" hidden readonly aria-label="CSV of the filtered view" style="width:100%;height:160px;font:12px ui-monospace,monospace;margin-bottom:8px"></textarea>
+   <div class="tablewrap" style="max-height:640px"><table id="xt"></table></div><p class="note" id="pg"></p></div>`;
+  let sortK = null, sortD = 1;
+  const rowsNow = () => { const [rows, dk, extra] = DATASETS()[ST.ds]; const q = (ST.q||'').toLowerCase();
+    let r = rows.filter(x => (!dk || inRange(String(x[dk]).slice(0,10))) && (!extra || extra(x)) && (!q || Object.values(x).some(v => String(v??'').toLowerCase().includes(q))));
+    if (sortK) r = [...r].sort((a,b) => { const x=a[sortK], y=b[sortK]; const nx=+x, ny=+y; return (x!==''&&y!==''&&!isNaN(nx)&&!isNaN(ny) ? nx-ny : String(x??'').localeCompare(String(y??''))) * sortD; });
+    return r; };
+  const draw = () => { const r = rowsNow(); const rows = DATASETS()[ST.ds][0]; const cols = rows.length ? Object.keys(rows[0]) : [];
+    document.getElementById('cnt').textContent = `${fmt(r.length)} of ${fmt(rows.length)} rows`;
+    document.getElementById('xt').innerHTML = '<thead><tr>'+cols.map(c=>`<th tabindex="0" data-c="${c}" aria-sort="${sortK===c?(sortD>0?'ascending':'descending'):'none'}">${esc(c)}${sortK===c?(sortD>0?' ▲':' ▼'):''}</th>`).join('')+'</tr></thead><tbody>'+
+      r.slice(0,500).map(x=>'<tr>'+cols.map(c=>{ const v=x[c]; const isUrl = typeof v==='string' && /^https?:\/\//.test(v);
+        return `<td class="${typeof v==='number'?'num':''}">${isUrl?`<a href="${esc(v)}" target="_blank" rel="noopener">link</a>`:esc(typeof v==='string'&&v.length>160?v.slice(0,157)+'…':v??'')}</td>`; }).join('')+'</tr>').join('')+'</tbody>';
+    document.getElementById('pg').textContent = r.length>500 ? `Showing first 500 rows on screen; the CSV export contains all ${fmt(r.length)}.` : '';
+    document.querySelectorAll('#xt th').forEach(th => { const f = () => { const c=th.dataset.c; if (sortK===c) sortD=-sortD; else { sortK=c; sortD=1; } draw(); };
+      th.onclick = f; th.onkeydown = e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); f(); } }; }); };
+  document.getElementById('dsSel').onchange = e => { ST.ds = e.target.value; sortK=null; save(); draw(); };
+  document.getElementById('q').oninput = e => { ST.q = e.target.value; save(); draw(); };
+  document.getElementById('csv').onclick = () => { const r = rowsNow(); const rows = DATASETS()[ST.ds][0]; const cols = rows.length?Object.keys(rows[0]):[];
+    const q = v => { v = v==null?'':String(v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+    const csv = [cols.join(','), ...r.map(x=>cols.map(c=>q(x[c])).join(','))].join('\n');
+    if (PUBLISHED) {   // the published viewer blocks downloads: copy to clipboard, fall back to a selectable box
+      const box = document.getElementById('csvBox'); const btn = document.getElementById('csv');
+      const fallback = () => { box.value = csv; box.hidden = false; box.focus(); box.select(); btn.textContent = '⧉ Select-all and copy from the box below'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(csv).then(() => { btn.textContent = `✓ Copied ${r.length} rows`; announce(`Copied ${r.length} rows as CSV`); }, fallback);
+      else fallback();
+      return;
+    }
+     };
+  draw();
+};
+
+R.sources = el => {
+  const man = B.manifest, pages = B.pages;
+  const blocked = man.filter(m => /skipped|not fetched|paywall/.test(m.note||''));
+  const ok = man.filter(m => String(m.status)==='200');
+  // link tree by path segments
+  const tree = {}; pages.forEach(p => { const path = p.url.replace(SITE,'') || '/'; const seg = path.split('/').filter(Boolean); let n = tree;
+    (seg.length?seg:['(home)']).forEach((s,i) => { n[s] = n[s] || {_c:{}, _p:null}; if (i===seg.length-1 || !seg.length) n[s]._p = p; n = n[s]._c; }); });
+  const renderTree = (n, depth=0) => '<ul>' + Object.entries(n).sort().map(([k,v]) => { const kids = Object.keys(v._c).length;
+    const lab = v._p ? `<a href="${esc(v._p.url)}" target="_blank" rel="noopener">${esc(k)}</a> <span class="muted">${esc((v._p.title||'').slice(0,70))}</span>` : esc(k);
+    return kids ? `<li><details ${depth<1&&kids<15?'open':''}><summary>${lab} <span class="pill">${kids}</span></summary>${renderTree(v._c, depth+1)}</details></li>` : `<li>${lab}</li>`; }).join('') + '</ul>';
+  const dq = B.dq;
+  el.innerHTML = `<h2>Sources & Methodology</h2>
+  <p class="lede">Scraped ${esc(B.scraped_at_utc)} (site status as-of) · bundle built ${esc(B.generated_at_utc)} · ${fmt(ok.length)} successful fetches, ${fmt(blocked.length)} skipped/blocked, ${fmt(pages.length)} HTML pages parsed. Crawler identifies as <code>Claude-User</code> and follows that group in robots.txt; ~1 req/s with backoff. Paid <code>/api/premium/*</code> endpoints (x402/USDC) were not fetched.</p>
+  <div class="grid">
+   <div class="card c6"><h3>Data-quality findings</h3><p class="sub">From the cleaning pipeline (data/clean/dq_findings.json)</p><div class="tablewrap" style="max-height:420px"><table>
+     <tr><th>Table</th><th>Check</th><th class="num">n</th><th>Detail</th></tr>${dq.map(d=>`<tr><td>${esc(d.table)}</td><td>${esc(d.check)}</td><td class="num">${esc(d.n)}</td><td class="ink2">${esc(String(d.detail).slice(0,220))}</td></tr>`).join('')}</table></div></div>
+   <div class="card c6"><h3>Methodology notes</h3><ul class="ink2">
+     <li><b>Derived</b> fields carry a <code>_derived</code> suffix and a <span class="tag">derived</span> tag; <b>estimates</b> (hand-authored by the site) carry <span class="tag est">estimate</span>.</li>
+     <li>Pre-crisis transit baseline reproduced as the median of 2025-02-28 → 2026-02-27 = <b>${B.baseline}</b> (site publishes ${B.published_baseline}).</li>
+     <li>Closure date ${CLOSURE} implied by <code>as_of − days_since_closure</code> (modal across 158 daily snapshots).</li>
+     <li>Daily status history = last snapshot per UTC day across the GitHub mirror's commit history of status.csv; 14 calendar days have no snapshot (gaps, not zeros).</li>
+     <li>Events = union of 162 mirrored copies of the 60-row events feed, deduplicated on (normalised title, source URL); re-timestamped headlines keep the earliest time.</li>
+     <li>Story grouping, flag-from-MMSI, oil daily rollups, % of baseline and pipeline implied flow are analyst-derived.</li>
+     <li>Retired feeds (hormuz-snapshot, cape-snapshot) are kept in raw only.</li></ul></div>
+   <div class="card c12"><h3>Crawl manifest</h3><p class="sub"><input type="search" id="mq" placeholder="Filter manifest…" aria-label="Filter manifest"> · full file: data/raw/crawl_manifest.csv</p><div class="tablewrap" style="max-height:380px"><table id="manT"></table></div></div>
+   <div class="card c6"><h3>Link tree (${fmt(pages.length)} pages)</h3><div class="tree tablewrap" style="max-height:480px;padding:6px">${renderTree(tree)}</div></div>
+   <div class="card c6"><h3>Data dictionary</h3><p class="sub"><input type="search" id="dq2" placeholder="Filter fields…" aria-label="Filter dictionary"></p><div class="tablewrap" style="max-height:440px"><table id="dicT"></table></div></div>
+   <div class="card c12"><h3>External links found (${fmt(B.external.length)})</h3><p class="sub">Logged, not crawled, except the GitHub data mirror (a declared data source). Top 40 by linking pages.</p><div class="tablewrap" style="max-height:300px"><table>
+     <tr><th>URL</th><th class="num">pages</th></tr>${B.external.slice(0,40).map(x=>`<tr><td>${esc(x.url)}</td><td class="num">${esc(x.n_linking_pages)}</td></tr>`).join('')}</table></div></div>
+  </div>`;
+  const mt = () => { const q = (document.getElementById('mq').value||'').toLowerCase(); const cols = ['url','status','content_type','rows_extracted','kind','fetched_at_utc','note'];
+    document.getElementById('manT').innerHTML = '<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>' + man.filter(m=>!q||Object.values(m).join(' ').toLowerCase().includes(q)).slice(0,800)
+      .map(m=>'<tr>'+cols.map(c=>`<td>${c==='url'?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.url.replace(SITE,''))}</a>`:esc(m[c])}</td>`).join('')+'</tr>').join(''); };
+  const dt = () => { const q = (document.getElementById('dq2').value||'').toLowerCase(); const cols = ['table','field','description','source_url','refresh_cadence'];
+    document.getElementById('dicT').innerHTML = '<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>' + B.dictionary.filter(m=>!q||Object.values(m).join(' ').toLowerCase().includes(q))
+      .map(m=>'<tr>'+cols.map(c=>`<td>${esc(m[c])}</td>`).join('')+'</tr>').join(''); };
+  document.getElementById('mq').oninput = mt; document.getElementById('dq2').oninput = dt; mt(); dt();
+};
+
+// ---------- orchestration ----------
+const rendered = {};
+function render(id) {
+  const el = document.getElementById('page-'+id);
+  try { R[id](el); rendered[id] = JSON.stringify([ST.from, ST.to, ST.vtype, ST.etype, ST.sev, ST.choke, ST.country, document.documentElement.dataset.theme]); }
+  catch (e) { console.error(e); el.innerHTML = `<div class="card"><b>This page failed to render:</b> ${esc(e.message)}</div>`; }
+}
+function renderAll() { render(ST.page); }
+document.getElementById('hdrSub').textContent = `Data scraped from straits.live · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`;
+document.getElementById('verdictBadge').innerHTML = `<span class="status" title="Site verdict"><span class="dot" style="background:var(--critical)"></span>✕ Strait: ${esc(B.verdict.short)} (${esc(B.verdict.status)})</span>`;
+syncFilters();
+go(ST.page);
+window.addEventListener('hashchange', () => { const p = location.hash.slice(1); if (p && p !== ST.page) go(p); });
+}).catch(e => { document.getElementById('main').innerHTML = '<p>Could not load the dashboard data (' + String(e.message).replace(/</g,'&lt;') + '). Reload the page to try again.</p>'; });
+</script>
+

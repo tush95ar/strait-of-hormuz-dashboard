@@ -1,0 +1,5 @@
+port_id,port,context,lat,lng,total,anchored,transit,tankers,cargo,congestion,stale_fix,degraded,as_of_utc,source_url
+jebel-ali,Jebel Ali,Dubai · largest container port in MENA,25.01,55.06,51,42,4,2,12,42,5,False,2026-12-01T03:30:38Z,https://straits.live/api/v1/ports
+fujairah,Fujairah,UAE · Indian Ocean side · ADCOP terminus,25.13,56.34,68,31,2,9,10,31,35,False,2026-12-01T03:30:38Z,https://straits.live/api/v1/ports
+bandar-abbas,Bandar Abbas,Iran · primary port at the strait,27.107,56.076,0,0,0,0,0,,0,True,2026-12-01T03:30:38Z,https://straits.live/api/v1/ports
+sohar,Sohar,Oman · Indian Ocean side · alt berthing,24.5057,56.6206,1,0,0,0,1,,1,True,2026-12-01T03:30:38Z,https://straits.live/api/v1/ports

@@ -1,0 +1,54 @@
+[data] 200 /data/transits.csv rows=633
+[data] 200 /data/hormuz-index.csv rows=1008
+[data] 200 /data/hormuz-index.csv?granularity=daily rows=181
+[data] 200 /data/oil.csv rows=3561
+[data] 200 /data/status.csv rows=1
+[data] 200 /data/events.csv rows=50
+[data] 200 /status rows=10
+[data] 200 /api/index?history=30d rows=1
+[data] 200 /api/index?history=7d rows=1
+[data] 200 /api/v1/transits?history=1&limit=365 rows=365
+[data] 200 /api/v1/chokepoints?history=1 rows=5
+[data] 200 /api/v1/hormuz-snapshot rows=1
+[data] 200 /api/v1/cape-snapshot rows=1
+[data] 200 /api/v1/ports rows=4
+[data] 200 /api/v1/stranded?limit=720 rows=720
+[data] 200 /api/v1/transits-by-type?limit=720 rows=720
+[data] 200 /api/v1/ais-gaps rows=1
+[data] 200 /api/v1/sanctioned-vessels rows=1
+[data] 200 /api/v1/vessels rows=1
+[data] 200 /api/v1/vessels?flagged=1 rows=1
+[data] 200 /api/v1/insurance rows=1
+[data] 200 /api/v1/trade-impact rows=1
+[data] 200 /api/v1/jwc rows=1
+[data] 200 /api/v1/carriers rows=9
+[data] 200 /api/v1/pipelines rows=3
+[data] 200 /api/v1/iran-rate rows=1
+[data] 200 /api/v1/briefs?limit=120 rows=120
+[data] 200 /api/v1/tick rows=1
+[data] 200 /api/v1/spr rows=1
+[data] 200 /api/v1/cushing rows=1
+[data] 200 /api/v1/events?limit=200 rows=50
+[data] 200 /api/v1/oil?limit=2000 rows=2000
+[data] 200 /api/v1/markets?limit=50 rows=43
+[data] 200 /api/v1/gas?states=1 rows=51
+[data] 200 /openapi.json rows=1
+[html] 25 pages, queue 404
+[html] 50 pages, queue 379
+[html] 75 pages, queue 379
+[html] 100 pages, queue 354
+[html] 125 pages, queue 329
+[html] 150 pages, queue 304
+[html] 175 pages, queue 279
+[html] 200 pages, queue 254
+[html] 225 pages, queue 229
+[html] 250 pages, queue 204
+[html] 275 pages, queue 179
+[html] 300 pages, queue 154
+[html] 325 pages, queue 129
+[html] 350 pages, queue 104
+[html] 375 pages, queue 79
+[html] 400 pages, queue 54
+[html] 425 pages, queue 15
+[html] 450 pages, queue 2
+done 508 manifest rows

@@ -1,0 +1,455 @@
+url,title,depth,parent,last_updated,n_tables,table_rows,n_jsonld,file
+https://straits.live/data,Strait of Hormuz data downloads: CSV and JSON time series | Straits,0,seed,,0,0,3,pages/data.html
+https://straits.live/,"Strait of Hormuz Closed, Day 275 | Live Tracker & Monitor",0,sitemap,2026-12-01T03:18:00.000Z,0,0,3,pages/index.html
+https://straits.live/is-the-strait-of-hormuz-open,"Is the Strait of Hormuz Open? Effectively no, Day 275",0,sitemap,,0,0,3,pages/is-the-strait-of-hormuz-open.html
+https://straits.live/is-the-strait-of-hormuz-closed,"Is the Strait of Hormuz Closed? Yes, Day 275: Who Can Still Pass",0,sitemap,,0,0,3,pages/is-the-strait-of-hormuz-closed.html
+https://straits.live/when-will-the-strait-of-hormuz-reopen,When Will the Strait of Hormuz Reopen? Markets Give 2% by Dec 31,0,sitemap,,0,0,3,pages/when-will-the-strait-of-hormuz-reopen.html
+https://straits.live/is-oil-flowing-through-the-strait-of-hormuz,Is Oil Flowing Through the Strait of Hormuz? Live Answer | Straits,0,sitemap,,0,0,3,pages/is-oil-flowing-through-the-strait-of-hormuz.html
+https://straits.live/how-many-ships-passed-through-the-strait-of-hormuz-today,How Many Ships Passed Through the Strait of Hormuz Today? | Straits,0,sitemap,,1,69,3,pages/how-many-ships-passed-through-the-strait-of-hormuz-today.html
+https://straits.live/strait-of-hormuz-war-risk-insurance-rate,Strait of Hormuz War-Risk Insurance Rate | Straits,0,sitemap,,0,0,3,pages/strait-of-hormuz-war-risk-insurance-rate.html
+https://straits.live/hormuz-index,Hormuz Index: Live Crisis Pressure & Escalation Forecast | Straits,0,sitemap,,0,0,3,pages/hormuz-index.html
+https://straits.live/today,How many ships passed through the Strait of Hormuz today? | Straits,0,sitemap,,0,0,6,pages/today.html
+https://straits.live/news,News archive · Strait of Hormuz incidents and developments | Straits,0,sitemap,2026-12-01T03:18:00.000Z,0,0,3,pages/news.html
+https://straits.live/blog,Strait of Hormuz Analysis & Briefings | Straits | Straits,0,sitemap,,0,0,2,pages/blog.html
+https://straits.live/briefs,Daily briefs · Straits | Straits,0,sitemap,,0,0,2,pages/briefs.html
+https://straits.live/regions,Regions: who depends on the Strait of Hormuz | Straits,0,sitemap,,0,0,2,pages/regions.html
+https://straits.live/strategic-petroleum-reserves,"Strategic Petroleum Reserves: global stockpiles, Hormuz drawdown math | Straits",0,sitemap,,0,0,2,pages/strategic-petroleum-reserves.html
+https://straits.live/gas-prices,US gas prices: pump impact of a Strait of Hormuz disruption | Straits,0,sitemap,2026-12-01T03:00:36.119Z,0,0,2,pages/gas-prices.html
+https://straits.live/pipelines,Pipelines that bypass the Strait of Hormuz | Straits,0,sitemap,,0,0,2,pages/pipelines.html
+https://straits.live/ports,Persian Gulf ports · reference for the Hormuz crisis | Straits,0,sitemap,,0,0,2,pages/ports.html
+https://straits.live/peace-talks,Peace talks · Strait of Hormuz crisis | Straits,0,sitemap,,0,0,1,pages/peace-talks.html
+https://straits.live/strait-of-hormuz,"Strait of Hormuz: Where It Is, Oil Share and Live Status | Straits",0,sitemap,2026-11-06T00:00:00Z,0,0,5,pages/strait-of-hormuz.html
+https://straits.live/why-is-the-strait-of-hormuz-important,Why Is the Strait of Hormuz Important? | Straits,0,sitemap,2026-11-06T00:00:00Z,0,0,4,pages/why-is-the-strait-of-hormuz-important.html
+https://straits.live/what-countries-border-the-strait-of-hormuz,What Countries Border the Strait of Hormuz? | Straits,0,sitemap,2026-07-08T00:00:00Z,0,0,4,pages/what-countries-border-the-strait-of-hormuz.html
+https://straits.live/how-much-oil-goes-through-the-strait-of-hormuz,How Much Oil Goes Through the Strait of Hormuz? | Straits,0,sitemap,2026-11-19T00:00:00Z,0,0,4,pages/how-much-oil-goes-through-the-strait-of-hormuz.html
+https://straits.live/where-is-the-strait-of-hormuz,Where Is the Strait of Hormuz? | Straits,0,sitemap,2026-11-09T00:00:00Z,0,0,4,pages/where-is-the-strait-of-hormuz.html
+https://straits.live/how-wide-is-the-strait-of-hormuz,How Wide Is the Strait of Hormuz? | Straits,0,sitemap,2026-11-09T00:00:00Z,0,0,4,pages/how-wide-is-the-strait-of-hormuz.html
+https://straits.live/who-controls-the-strait-of-hormuz,Who Controls the Strait of Hormuz? | Straits,0,sitemap,2026-11-30T00:00:00Z,0,0,4,pages/who-controls-the-strait-of-hormuz.html
+https://straits.live/can-iran-close-the-strait-of-hormuz,Can Iran Close the Strait of Hormuz? | Straits,0,sitemap,2026-11-30T00:00:00Z,0,0,4,pages/can-iran-close-the-strait-of-hormuz.html
+https://straits.live/what-percentage-of-world-oil-passes-through-the-strait-of-hormuz,What Percentage of World Oil Passes Through the Strait of Hormuz? | Straits,0,sitemap,2026-11-06T00:00:00Z,0,0,4,pages/what-percentage-of-world-oil-passes-through-the-strait-of-hormuz.html
+https://straits.live/cape-of-good-hope-reroute,"Cape of Good Hope Route: +14 Days, and What It Cannot Replace | Straits",0,sitemap,2026-11-18T00:00:00Z,0,0,3,pages/cape-of-good-hope-reroute.html
+https://straits.live/lng-supply-at-risk,LNG supply at risk: Hormuz and the Qatari export economy | Straits,0,sitemap,2026-11-30T00:00:00Z,0,0,3,pages/lng-supply-at-risk.html
+https://straits.live/war-risk-insurance-explained,"War-risk insurance, explained: how Hormuz gets priced | Straits",0,sitemap,2026-11-08T00:00:00Z,0,0,3,pages/war-risk-insurance-explained.html
+https://straits.live/oil-price-impact-explained,"Oil price impact, explained: what a Hormuz closure does to Brent | Straits",0,sitemap,2026-11-20T00:00:00Z,0,0,3,pages/oil-price-impact-explained.html
+https://straits.live/world-shipping-chokepoints,World Shipping Chokepoints: Hormuz vs Suez vs Malacca vs Bab el-Mandeb | Straits,0,sitemap,2026-11-19T00:00:00Z,0,0,3,pages/world-shipping-chokepoints.html
+https://straits.live/oil-settlement-and-digital-payments,Oil settlement and digital payments: what a Hormuz closure does to the money | Straits,0,sitemap,,0,0,3,pages/oil-settlement-and-digital-payments.html
+https://straits.live/strait-of-hormuz-transit-fee,"Strait of Hormuz Transit Fee: Iran’s Hormuz Toll, Explained | Straits",0,sitemap,2026-11-30T00:00:00Z,0,0,3,pages/strait-of-hormuz-transit-fee.html
+https://straits.live/vessels,Strait of Hormuz Live Vessel Map & AIS Manifest | Straits,0,sitemap,2026-12-01T03:24:39.135Z,0,0,2,pages/vessels.html
+https://straits.live/live,Strait of Hormuz Live Ship Tracker: Real-Time Tanker Map | Straits,0,sitemap,,0,0,3,pages/live.html
+https://straits.live/imagery,The Strait from space: Strait of Hormuz daily satellite view | Straits,0,sitemap,,0,0,1,pages/imagery.html
+https://straits.live/faq,FAQ · Strait of Hormuz tracker | Straits,0,sitemap,2026-12-01T03:44:12.060Z,0,0,3,pages/faq.html
+https://straits.live/about,About · Straits | Straits,0,sitemap,,0,0,4,pages/about.html
+https://straits.live/methodology,Methodology: how Straits sources and verifies data | Straits,0,sitemap,2026-11-30T00:00:00Z,0,0,3,pages/methodology.html
+https://straits.live/methodology/changelog,Hormuz Index methodology changelog | Straits,0,sitemap,,0,0,2,pages/methodology_changelog.html
+https://straits.live/methodology/v0.1,Hormuz Index methodology · v0.1 (archived) | Straits,0,sitemap,,0,0,1,pages/methodology_v0.1.html
+https://straits.live/glossary,Glossary · Strait of Hormuz crisis terms | Straits,0,sitemap,,0,0,3,pages/glossary.html
+https://straits.live/press,Press kit · Straits | Straits,0,sitemap,,0,0,2,pages/press.html
+https://straits.live/sponsor,Sponsor · Straits | Straits,0,sitemap,,0,0,2,pages/sponsor.html
+https://straits.live/report,Hormuz Situation Report · Straits | Straits,0,sitemap,,0,0,1,pages/report.html
+https://straits.live/key-actors,Key Actors in the Strait of Hormuz Crisis | Who Controls It | Straits,0,sitemap,,0,0,2,pages/key-actors.html
+https://straits.live/ko,호르무즈 해협은 열려 있는가? · Straits | Straits,0,sitemap,,0,0,3,pages/ko.html
+https://straits.live/ja,ホルムズ海峡は通航可能か? · Straits | Straits,0,sitemap,,0,0,3,pages/ja.html
+https://straits.live/embed,Embed: Strait of Hormuz live widgets | Straits,0,sitemap,,0,0,1,pages/embed.html
+https://straits.live/api,API: JSON endpoints for the Hormuz live monitor | Straits,0,sitemap,2026-12-01T03:00:00.000Z,1,8,3,pages/api.html
+https://straits.live/tip,Tip jar · Support Straits | Straits,0,sitemap,,0,0,2,pages/tip.html
+https://straits.live/privacy,Privacy | Straits | Straits,0,sitemap,,0,0,2,pages/privacy.html
+https://straits.live/regions/japan,"Japan & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_japan.html
+https://straits.live/regions/south-korea,"South Korea & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_south-korea.html
+https://straits.live/regions/india,"India & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_india.html
+https://straits.live/regions/china,"China & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_china.html
+https://straits.live/regions/european-union,"European Union & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_european-union.html
+https://straits.live/regions/southeast-asia,"Southeast Asia & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_southeast-asia.html
+https://straits.live/regions/united-states,"United States & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_united-states.html
+https://straits.live/regions/australia,"Australia & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_australia.html
+https://straits.live/regions/middle-east,"Middle East & the Strait of Hormuz: exposure, suppliers, reserves | Straits",0,sitemap,,0,0,3,pages/regions_middle-east.html
+https://straits.live/blog/what-the-jwc-actually-does,What the Joint War Committee actually does · Straits | Straits,0,sitemap,2026-10-10T08:00:00.000Z,0,0,3,pages/blog_what-the-jwc-actually-does.html
+https://straits.live/blog/why-all-nine-carriers-move-together,Why all nine carriers move together · Straits | Straits,0,sitemap,2026-05-07T22:30:00.000Z,0,0,3,pages/blog_why-all-nine-carriers-move-together.html
+https://straits.live/blog/the-cape-routes-hidden-cost,The Cape route’s hidden cost · Straits | Straits,0,sitemap,2026-05-07T21:00:00.000Z,0,0,3,pages/blog_the-cape-routes-hidden-cost.html
+https://straits.live/blog/what-effectively-closed-actually-means,What “effectively closed” actually means · Straits | Straits,0,sitemap,2026-10-10T08:00:00.000Z,0,0,3,pages/blog_what-effectively-closed-actually-means.html
+https://straits.live/blog/the-spr-is-smaller-than-you-think,The SPR is smaller than you think · Straits | Straits,0,sitemap,2026-10-10T08:00:00.000Z,0,0,3,pages/blog_the-spr-is-smaller-than-you-think.html
+https://straits.live/blog/when-the-prediction-markets-disagree,When the prediction markets disagree · Straits | Straits,0,sitemap,2026-06-10T15:00:00.000Z,0,0,3,pages/blog_when-the-prediction-markets-disagree.html
+https://straits.live/blog/what-brent-actually-prices-in,What Brent actually prices in · Straits | Straits,0,sitemap,2026-05-07T13:00:00.000Z,0,0,3,pages/blog_what-brent-actually-prices-in.html
+https://straits.live/blog/why-ais-goes-dark,"Why AIS goes dark, and why we don’t always know why · Straits | Straits",0,sitemap,2026-05-07T11:00:00.000Z,0,0,3,pages/blog_why-ais-goes-dark.html
+https://straits.live/blog/the-shadow-fleet-and-hormuz,"The shadow fleet, quietly expanding · Straits | Straits",0,sitemap,2026-05-07T09:00:00.000Z,0,0,3,pages/blog_the-shadow-fleet-and-hormuz.html
+https://straits.live/blog/the-ceasefire-that-keeps-collapsing,The ceasefire that keeps collapsing · Straits | Straits,0,sitemap,2026-05-02T08:00:00.000Z,0,0,3,pages/blog_the-ceasefire-that-keeps-collapsing.html
+https://straits.live/blog/why-lng-is-the-crisis-no-one-is-pricing-in,Why LNG is the crisis no one is pricing in · Straits | Straits,0,sitemap,2026-04-29T08:00:00.000Z,0,0,3,pages/blog_why-lng-is-the-crisis-no-one-is-pricing-in.html
+https://straits.live/blog/the-mine-threat-outlasts-any-deal,The mine threat outlasts any deal · Straits | Straits,0,sitemap,2026-04-25T08:00:00.000Z,0,0,3,pages/blog_the-mine-threat-outlasts-any-deal.html
+https://straits.live/blog/countries-most-dependent-on-hormuz-oil,Countries most dependent on Hormuz oil · Straits | Straits,0,sitemap,2026-04-22T08:00:00.000Z,0,0,3,pages/blog_countries-most-dependent-on-hormuz-oil.html
+https://straits.live/blog/inside-the-northwood-coalition,Inside the Northwood coalition · Straits | Straits,0,sitemap,2026-05-06T00:00:00.000Z,0,0,3,pages/blog_inside-the-northwood-coalition.html
+https://straits.live/blog/hormuz-vs-suez,Hormuz vs Suez: the chokepoints compared · Straits | Straits,0,sitemap,2026-09-15T08:00:00.000Z,0,0,3,pages/blog_hormuz-vs-suez.html
+https://straits.live/blog/what-happens-if-hormuz-is-blocked,What happens if the Strait of Hormuz is blocked · Straits | Straits,0,sitemap,2026-10-10T08:00:00.000Z,0,0,3,pages/blog_what-happens-if-hormuz-is-blocked.html
+https://straits.live/briefs/2026-12-01,"Strait of Hormuz News, December 1, 2026: Straits Daily Brief",0,sitemap,2026-12-01T03:01:05.019Z,0,0,3,pages/briefs_2026-12-01.html
+https://straits.live/briefs/2026-11-30,"Strait of Hormuz News, November 30, 2026: Straits Daily Brief",0,sitemap,2026-11-30T15:40:13.040Z,0,0,3,pages/briefs_2026-11-30.html
+https://straits.live/briefs/2026-11-29,"Strait of Hormuz News, November 29, 2026: Straits Daily Brief",0,sitemap,2026-11-30T15:42:16.695Z,0,0,3,pages/briefs_2026-11-29.html
+https://straits.live/briefs/2026-11-28,"Strait of Hormuz News, November 28, 2026: Straits Daily Brief",0,sitemap,2026-11-28T12:01:04.254Z,0,0,3,pages/briefs_2026-11-28.html
+https://straits.live/briefs/2026-11-27,"Strait of Hormuz News, November 27, 2026: Straits Daily Brief",0,sitemap,2026-11-27T06:00:39.480Z,0,0,3,pages/briefs_2026-11-27.html
+https://straits.live/briefs/2026-11-26,"Strait of Hormuz News, November 26, 2026: Straits Daily Brief",0,sitemap,2026-11-26T18:00:37.324Z,0,0,3,pages/briefs_2026-11-26.html
+https://straits.live/briefs/2026-11-25,"Strait of Hormuz News, November 25, 2026: Straits Daily Brief",0,sitemap,2026-11-25T21:01:12.525Z,0,0,3,pages/briefs_2026-11-25.html
+https://straits.live/briefs/2026-11-24,"Strait of Hormuz News, November 24, 2026: Straits Daily Brief",0,sitemap,2026-11-24T21:01:01.941Z,0,0,3,pages/briefs_2026-11-24.html
+https://straits.live/briefs/2026-11-23,"Strait of Hormuz News, November 23, 2026: Straits Daily Brief",0,sitemap,2026-11-23T21:01:07.082Z,0,0,3,pages/briefs_2026-11-23.html
+https://straits.live/briefs/2026-11-22,"Strait of Hormuz News, November 22, 2026: Straits Daily Brief",0,sitemap,2026-11-22T16:53:23.511Z,0,0,3,pages/briefs_2026-11-22.html
+https://straits.live/briefs/2026-11-21,"Strait of Hormuz News, November 21, 2026: Straits Daily Brief",0,sitemap,2026-11-21T15:25:28.909Z,0,0,3,pages/briefs_2026-11-21.html
+https://straits.live/briefs/2026-11-20,"Strait of Hormuz News, November 20, 2026: Straits Daily Brief",0,sitemap,2026-11-21T15:32:30.936Z,0,0,3,pages/briefs_2026-11-20.html
+https://straits.live/briefs/2026-11-19,"Strait of Hormuz News, November 19, 2026: Straits Daily Brief",0,sitemap,2026-11-19T06:01:01.364Z,0,0,3,pages/briefs_2026-11-19.html
+https://straits.live/briefs/2026-11-18,"Strait of Hormuz News, November 18, 2026: Straits Daily Brief",0,sitemap,2026-11-19T14:00:45.651Z,0,0,3,pages/briefs_2026-11-18.html
+https://straits.live/briefs/2026-11-17,"Strait of Hormuz News, November 17, 2026: Straits Daily Brief",0,sitemap,2026-11-18T13:30:00.000Z,0,0,3,pages/briefs_2026-11-17.html
+https://straits.live/briefs/2026-11-16,"Strait of Hormuz News, November 16, 2026: Straits Daily Brief",0,sitemap,2026-11-17T18:33:18.022Z,0,0,3,pages/briefs_2026-11-16.html
+https://straits.live/briefs/2026-11-15,"Strait of Hormuz News, November 15, 2026: Straits Daily Brief",0,sitemap,2026-11-17T17:37:32.672Z,0,0,3,pages/briefs_2026-11-15.html
+https://straits.live/briefs/2026-11-14,"Strait of Hormuz News, November 14, 2026: Straits Daily Brief",0,sitemap,2026-11-17T17:37:32.301Z,0,0,3,pages/briefs_2026-11-14.html
+https://straits.live/briefs/2026-11-13,"Strait of Hormuz News, November 13, 2026: Straits Daily Brief",0,sitemap,2026-11-13T21:01:02.174Z,0,0,3,pages/briefs_2026-11-13.html
+https://straits.live/briefs/2026-11-12,"Strait of Hormuz News, November 12, 2026: Straits Daily Brief",0,sitemap,2026-11-12T21:00:41.491Z,0,0,3,pages/briefs_2026-11-12.html
+https://straits.live/briefs/2026-11-11,"Strait of Hormuz News, November 11, 2026: Straits Daily Brief",0,sitemap,2026-11-11T21:01:07.762Z,0,0,3,pages/briefs_2026-11-11.html
+https://straits.live/briefs/2026-11-10,"Strait of Hormuz News, November 10, 2026: Straits Daily Brief",0,sitemap,2026-11-10T18:01:28.653Z,0,0,3,pages/briefs_2026-11-10.html
+https://straits.live/briefs/2026-11-09,"Strait of Hormuz News, November 9, 2026: Straits Daily Brief",0,sitemap,2026-11-09T09:00:59.092Z,0,0,3,pages/briefs_2026-11-09.html
+https://straits.live/briefs/2026-11-08,"Strait of Hormuz News, November 8, 2026: Straits Daily Brief",0,sitemap,2026-11-08T15:00:58.619Z,0,0,3,pages/briefs_2026-11-08.html
+https://straits.live/briefs/2026-11-07,"Strait of Hormuz News, November 7, 2026: Straits Daily Brief",0,sitemap,2026-11-07T21:00:46.933Z,0,0,3,pages/briefs_2026-11-07.html
+https://straits.live/briefs/2026-11-06,"Strait of Hormuz News, November 6, 2026: Straits Daily Brief",0,sitemap,2026-11-06T21:00:26.951Z,0,0,3,pages/briefs_2026-11-06.html
+https://straits.live/briefs/2026-11-05,"Strait of Hormuz News, November 5, 2026: Straits Daily Brief",0,sitemap,2026-11-06T11:14:34.416Z,0,0,3,pages/briefs_2026-11-05.html
+https://straits.live/briefs/2026-11-04,"Strait of Hormuz News, November 4, 2026: Straits Daily Brief",0,sitemap,2026-11-04T21:00:43.721Z,0,0,3,pages/briefs_2026-11-04.html
+https://straits.live/briefs/2026-11-03,"Strait of Hormuz News, November 3, 2026: Straits Daily Brief",0,sitemap,2026-11-04T18:53:46.235Z,0,0,3,pages/briefs_2026-11-03.html
+https://straits.live/briefs/2026-11-02,"Strait of Hormuz News, November 2, 2026: Straits Daily Brief",0,sitemap,2026-11-02T16:59:15.967Z,0,0,3,pages/briefs_2026-11-02.html
+https://straits.live/briefs/2026-11-01,"Strait of Hormuz News, November 1, 2026: Straits Daily Brief",0,sitemap,2026-11-01T18:28:34.387Z,0,0,3,pages/briefs_2026-11-01.html
+https://straits.live/briefs/2026-10-31,"Strait of Hormuz News, October 31, 2026: Straits Daily Brief",0,sitemap,2026-11-01T21:48:17.175Z,0,0,3,pages/briefs_2026-10-31.html
+https://straits.live/briefs/2026-10-30,"Strait of Hormuz News, October 30, 2026: Straits Daily Brief",0,sitemap,2026-11-01T21:48:17.175Z,0,0,3,pages/briefs_2026-10-30.html
+https://straits.live/briefs/2026-10-29,"Strait of Hormuz News, October 29, 2026: Straits Daily Brief",0,sitemap,2026-10-31T12:37:56.949Z,0,0,3,pages/briefs_2026-10-29.html
+https://straits.live/briefs/2026-10-28,"Strait of Hormuz News, October 28, 2026: Straits Daily Brief",0,sitemap,2026-10-28T03:28:38.559Z,0,0,3,pages/briefs_2026-10-28.html
+https://straits.live/briefs/2026-10-27,"Strait of Hormuz News, October 27, 2026: Straits Daily Brief",0,sitemap,2026-10-27T18:28:25.037Z,0,0,3,pages/briefs_2026-10-27.html
+https://straits.live/briefs/2026-10-26,"Strait of Hormuz News, October 26, 2026: Straits Daily Brief",0,sitemap,2026-10-26T21:28:34.756Z,0,0,3,pages/briefs_2026-10-26.html
+https://straits.live/briefs/2026-10-25,"Strait of Hormuz News, October 25, 2026: Straits Daily Brief",0,sitemap,2026-10-25T18:28:34.427Z,0,0,3,pages/briefs_2026-10-25.html
+https://straits.live/briefs/2026-10-24,"Strait of Hormuz News, October 24, 2026: Straits Daily Brief",0,sitemap,2026-10-24T12:28:25.440Z,0,0,3,pages/briefs_2026-10-24.html
+https://straits.live/briefs/2026-10-23,"Strait of Hormuz News, October 23, 2026: Straits Daily Brief",0,sitemap,2026-10-23T03:28:30.986Z,0,0,3,pages/briefs_2026-10-23.html
+https://straits.live/briefs/2026-10-22,"Strait of Hormuz News, October 22, 2026: Straits Daily Brief",0,sitemap,2026-10-22T18:28:37.719Z,0,0,3,pages/briefs_2026-10-22.html
+https://straits.live/briefs/2026-10-21,"Strait of Hormuz News, October 21, 2026: Straits Daily Brief",0,sitemap,2026-10-21T03:28:40.182Z,0,0,3,pages/briefs_2026-10-21.html
+https://straits.live/briefs/2026-10-20,"Strait of Hormuz News, October 20, 2026: Straits Daily Brief",0,sitemap,2026-10-20T15:28:26.019Z,0,0,3,pages/briefs_2026-10-20.html
+https://straits.live/briefs/2026-10-19,"Strait of Hormuz News, October 19, 2026: Straits Daily Brief",0,sitemap,2026-10-19T21:28:24.218Z,0,0,3,pages/briefs_2026-10-19.html
+https://straits.live/briefs/2026-10-18,"Strait of Hormuz News, October 18, 2026: Straits Daily Brief",0,sitemap,2026-10-20T14:00:24.519Z,0,0,3,pages/briefs_2026-10-18.html
+https://straits.live/briefs/2026-10-17,"Strait of Hormuz News, October 17, 2026: Straits Daily Brief",0,sitemap,2026-10-17T21:28:21.450Z,0,0,3,pages/briefs_2026-10-17.html
+https://straits.live/briefs/2026-10-16,"Strait of Hormuz News, October 16, 2026: Straits Daily Brief",0,sitemap,2026-11-01T21:48:17.175Z,0,0,3,pages/briefs_2026-10-16.html
+https://straits.live/briefs/2026-10-15,"Strait of Hormuz News, October 15, 2026: Straits Daily Brief",0,sitemap,2026-10-15T21:28:47.565Z,0,0,3,pages/briefs_2026-10-15.html
+https://straits.live/briefs/2026-10-14,"Strait of Hormuz News, October 14, 2026: Straits Daily Brief",0,sitemap,2026-10-14T21:28:36.123Z,0,0,3,pages/briefs_2026-10-14.html
+https://straits.live/briefs/2026-10-13,"Strait of Hormuz News, October 13, 2026: Straits Daily Brief",0,sitemap,2026-10-13T21:28:31.858Z,0,0,3,pages/briefs_2026-10-13.html
+https://straits.live/briefs/2026-10-12,"Strait of Hormuz News, October 12, 2026: Straits Daily Brief",0,sitemap,2026-10-12T21:28:38.374Z,0,0,3,pages/briefs_2026-10-12.html
+https://straits.live/briefs/2026-10-11,"Strait of Hormuz News, October 11, 2026: Straits Daily Brief",0,sitemap,2026-10-11T21:28:36.091Z,0,0,3,pages/briefs_2026-10-11.html
+https://straits.live/briefs/2026-10-10,"Strait of Hormuz News, October 10, 2026: Straits Daily Brief",0,sitemap,2026-10-10T21:28:36.507Z,0,0,3,pages/briefs_2026-10-10.html
+https://straits.live/briefs/2026-10-09,"Strait of Hormuz News, October 9, 2026: Straits Daily Brief",0,sitemap,2026-10-09T21:28:34.887Z,0,0,3,pages/briefs_2026-10-09.html
+https://straits.live/briefs/2026-10-08,"Strait of Hormuz News, October 8, 2026: Straits Daily Brief",0,sitemap,2026-10-08T21:28:40.351Z,0,0,3,pages/briefs_2026-10-08.html
+https://straits.live/briefs/2026-10-07,"Strait of Hormuz News, October 7, 2026: Straits Daily Brief",0,sitemap,2026-10-07T23:58:31.595Z,0,0,3,pages/briefs_2026-10-07.html
+https://straits.live/briefs/2026-10-06,"Strait of Hormuz News, October 6, 2026: Straits Daily Brief",0,sitemap,2026-10-06T23:58:35.369Z,0,0,3,pages/briefs_2026-10-06.html
+https://straits.live/briefs/2026-10-05,"Strait of Hormuz News, October 5, 2026: Straits Daily Brief",0,sitemap,2026-10-05T23:58:35.701Z,0,0,3,pages/briefs_2026-10-05.html
+https://straits.live/briefs/2026-10-04,"Strait of Hormuz News, October 4, 2026: Straits Daily Brief",0,sitemap,2026-10-04T23:58:35.470Z,0,0,3,pages/briefs_2026-10-04.html
+https://straits.live/briefs/2026-10-03,"Strait of Hormuz News, October 3, 2026: Straits Daily Brief",0,sitemap,2026-10-03T23:58:34.416Z,0,0,3,pages/briefs_2026-10-03.html
+https://straits.live/briefs/2026-10-02,"Strait of Hormuz News, October 2, 2026: Straits Daily Brief",0,sitemap,2026-10-02T23:58:32.835Z,0,0,3,pages/briefs_2026-10-02.html
+https://straits.live/briefs/2026-10-01,"Strait of Hormuz News, October 1, 2026: Straits Daily Brief",0,sitemap,2026-10-01T23:58:30.931Z,0,0,3,pages/briefs_2026-10-01.html
+https://straits.live/briefs/2026-09-30,"Strait of Hormuz News, September 30, 2026: Straits Daily Brief",0,sitemap,2026-09-30T23:58:35.889Z,0,0,3,pages/briefs_2026-09-30.html
+https://straits.live/briefs/2026-09-29,"Strait of Hormuz News, September 29, 2026: Straits Daily Brief",0,sitemap,2026-09-29T23:58:33.770Z,0,0,3,pages/briefs_2026-09-29.html
+https://straits.live/briefs/2026-09-28,"Strait of Hormuz News, September 28, 2026: Straits Daily Brief",0,sitemap,2026-09-28T23:58:10.000Z,0,0,3,pages/briefs_2026-09-28.html
+https://straits.live/briefs/2026-09-27,"Strait of Hormuz News, September 27, 2026: Straits Daily Brief",0,sitemap,2026-09-27T23:58:31.046Z,0,0,3,pages/briefs_2026-09-27.html
+https://straits.live/briefs/2026-09-26,"Strait of Hormuz News, September 26, 2026: Straits Daily Brief",0,sitemap,2026-09-26T23:58:21.235Z,0,0,3,pages/briefs_2026-09-26.html
+https://straits.live/briefs/2026-09-25,"Strait of Hormuz News, September 25, 2026: Straits Daily Brief",0,sitemap,2026-09-25T23:58:40.207Z,0,0,3,pages/briefs_2026-09-25.html
+https://straits.live/briefs/2026-09-24,"Strait of Hormuz News, September 24, 2026: Straits Daily Brief",0,sitemap,2026-09-24T23:56:44.837Z,0,0,3,pages/briefs_2026-09-24.html
+https://straits.live/briefs/2026-09-23,"Strait of Hormuz News, September 23, 2026: Straits Daily Brief",0,sitemap,2026-09-23T23:56:36.751Z,0,0,3,pages/briefs_2026-09-23.html
+https://straits.live/briefs/2026-09-22,"Strait of Hormuz News, September 22, 2026: Straits Daily Brief",0,sitemap,2026-09-22T23:56:38.097Z,0,0,3,pages/briefs_2026-09-22.html
+https://straits.live/briefs/2026-09-21,"Strait of Hormuz News, September 21, 2026: Straits Daily Brief",0,sitemap,2026-09-21T23:56:31.768Z,0,0,3,pages/briefs_2026-09-21.html
+https://straits.live/briefs/2026-09-20,"Strait of Hormuz News, September 20, 2026: Straits Daily Brief",0,sitemap,2026-09-20T23:56:31.558Z,0,0,3,pages/briefs_2026-09-20.html
+https://straits.live/briefs/2026-09-19,"Strait of Hormuz News, September 19, 2026: Straits Daily Brief",0,sitemap,2026-09-19T23:56:24.152Z,0,0,3,pages/briefs_2026-09-19.html
+https://straits.live/briefs/2026-09-18,"Strait of Hormuz News, September 18, 2026: Straits Daily Brief",0,sitemap,2026-09-18T23:56:31.896Z,0,0,3,pages/briefs_2026-09-18.html
+https://straits.live/briefs/2026-09-17,"Strait of Hormuz News, September 17, 2026: Straits Daily Brief",0,sitemap,2026-09-17T23:56:30.617Z,0,0,3,pages/briefs_2026-09-17.html
+https://straits.live/briefs/2026-09-16,"Strait of Hormuz News, September 16, 2026: Straits Daily Brief",0,sitemap,2026-09-16T23:56:22.147Z,0,0,3,pages/briefs_2026-09-16.html
+https://straits.live/briefs/2026-09-15,"Strait of Hormuz News, September 15, 2026: Straits Daily Brief",0,sitemap,2026-09-15T23:56:36.284Z,0,0,3,pages/briefs_2026-09-15.html
+https://straits.live/briefs/2026-09-14,"Strait of Hormuz News, September 14, 2026: Straits Daily Brief",0,sitemap,2026-09-14T23:56:22.713Z,0,0,3,pages/briefs_2026-09-14.html
+https://straits.live/briefs/2026-09-13,"Strait of Hormuz News, September 13, 2026: Straits Daily Brief",0,sitemap,2026-09-13T23:56:38.466Z,0,0,3,pages/briefs_2026-09-13.html
+https://straits.live/briefs/2026-09-12,"Strait of Hormuz News, September 12, 2026: Straits Daily Brief",0,sitemap,2026-09-12T23:56:20.574Z,0,0,3,pages/briefs_2026-09-12.html
+https://straits.live/briefs/2026-09-11,"Strait of Hormuz News, September 11, 2026: Straits Daily Brief",0,sitemap,2026-09-11T23:56:27.338Z,0,0,3,pages/briefs_2026-09-11.html
+https://straits.live/briefs/2026-09-10,"Strait of Hormuz News, September 10, 2026: Straits Daily Brief",0,sitemap,2026-09-10T23:56:22.111Z,0,0,3,pages/briefs_2026-09-10.html
+https://straits.live/briefs/2026-09-09,"Strait of Hormuz News, September 9, 2026: Straits Daily Brief",0,sitemap,2026-09-09T23:56:26.036Z,0,0,3,pages/briefs_2026-09-09.html
+https://straits.live/briefs/2026-09-08,"Strait of Hormuz News, September 8, 2026: Straits Daily Brief",0,sitemap,2026-09-08T23:56:26.512Z,0,0,3,pages/briefs_2026-09-08.html
+https://straits.live/briefs/2026-09-07,"Strait of Hormuz News, September 7, 2026: Straits Daily Brief",0,sitemap,2026-09-07T23:56:22.948Z,0,0,3,pages/briefs_2026-09-07.html
+https://straits.live/briefs/2026-09-06,"Strait of Hormuz News, September 6, 2026: Straits Daily Brief",0,sitemap,2026-09-06T23:56:22.468Z,0,0,3,pages/briefs_2026-09-06.html
+https://straits.live/briefs/2026-09-05,"Strait of Hormuz News, September 5, 2026: Straits Daily Brief",0,sitemap,2026-09-05T23:56:25.430Z,0,0,3,pages/briefs_2026-09-05.html
+https://straits.live/briefs/2026-09-04,"Strait of Hormuz News, September 4, 2026: Straits Daily Brief",0,sitemap,2026-09-04T23:56:20.424Z,0,0,3,pages/briefs_2026-09-04.html
+https://straits.live/briefs/2026-09-03,"Strait of Hormuz News, September 3, 2026: Straits Daily Brief",0,sitemap,2026-09-03T23:56:30.995Z,0,0,3,pages/briefs_2026-09-03.html
+https://straits.live/briefs/2026-09-02,"Strait of Hormuz News, September 2, 2026: Straits Daily Brief",0,sitemap,2026-09-02T23:56:27.551Z,0,0,3,pages/briefs_2026-09-02.html
+https://straits.live/briefs/2026-09-01,"Strait of Hormuz News, September 1, 2026: Straits Daily Brief",0,sitemap,2026-09-01T23:56:25.020Z,0,0,3,pages/briefs_2026-09-01.html
+https://straits.live/briefs/2026-08-31,"Strait of Hormuz News, August 31, 2026: Straits Daily Brief",0,sitemap,2026-08-31T23:53:27.493Z,0,0,3,pages/briefs_2026-08-31.html
+https://straits.live/briefs/2026-08-30,"Strait of Hormuz News, August 30, 2026: Straits Daily Brief",0,sitemap,2026-08-30T23:53:23.183Z,0,0,3,pages/briefs_2026-08-30.html
+https://straits.live/briefs/2026-08-29,"Strait of Hormuz News, August 29, 2026: Straits Daily Brief",0,sitemap,2026-08-29T23:53:30.111Z,0,0,3,pages/briefs_2026-08-29.html
+https://straits.live/briefs/2026-08-28,"Strait of Hormuz News, August 28, 2026: Straits Daily Brief",0,sitemap,2026-08-28T23:53:25.060Z,0,0,3,pages/briefs_2026-08-28.html
+https://straits.live/briefs/2026-08-27,"Strait of Hormuz News, August 27, 2026: Straits Daily Brief",0,sitemap,2026-08-27T23:53:26.755Z,0,0,3,pages/briefs_2026-08-27.html
+https://straits.live/briefs/2026-08-26,"Strait of Hormuz News, August 26, 2026: Straits Daily Brief",0,sitemap,2026-08-26T23:53:31.351Z,0,0,3,pages/briefs_2026-08-26.html
+https://straits.live/briefs/2026-08-25,"Strait of Hormuz News, August 25, 2026: Straits Daily Brief",0,sitemap,2026-08-25T23:53:22.723Z,0,0,3,pages/briefs_2026-08-25.html
+https://straits.live/briefs/2026-08-24,"Strait of Hormuz News, August 24, 2026: Straits Daily Brief",0,sitemap,2026-08-24T23:53:25.300Z,0,0,3,pages/briefs_2026-08-24.html
+https://straits.live/briefs/2026-08-23,"Strait of Hormuz News, August 23, 2026: Straits Daily Brief",0,sitemap,2026-08-23T23:53:22.606Z,0,0,3,pages/briefs_2026-08-23.html
+https://straits.live/briefs/2026-08-22,"Strait of Hormuz News, August 22, 2026: Straits Daily Brief",0,sitemap,2026-08-22T23:53:25.084Z,0,0,3,pages/briefs_2026-08-22.html
+https://straits.live/briefs/2026-08-21,"Strait of Hormuz News, August 21, 2026: Straits Daily Brief",0,sitemap,2026-08-21T23:53:29.083Z,0,0,3,pages/briefs_2026-08-21.html
+https://straits.live/briefs/2026-08-20,"Strait of Hormuz News, August 20, 2026: Straits Daily Brief",0,sitemap,2026-08-20T23:53:24.228Z,0,0,3,pages/briefs_2026-08-20.html
+https://straits.live/briefs/2026-08-19,"Strait of Hormuz News, August 19, 2026: Straits Daily Brief",0,sitemap,2026-08-19T23:53:33.532Z,0,0,3,pages/briefs_2026-08-19.html
+https://straits.live/briefs/2026-08-18,"Strait of Hormuz News, August 18, 2026: Straits Daily Brief",0,sitemap,2026-08-18T23:53:23.375Z,0,0,3,pages/briefs_2026-08-18.html
+https://straits.live/briefs/2026-08-17,"Strait of Hormuz News, August 17, 2026: Straits Daily Brief",0,sitemap,2026-08-17T23:53:27.975Z,0,0,3,pages/briefs_2026-08-17.html
+https://straits.live/briefs/2026-08-16,"Strait of Hormuz News, August 16, 2026: Straits Daily Brief",0,sitemap,2026-08-16T23:53:40.328Z,0,0,3,pages/briefs_2026-08-16.html
+https://straits.live/briefs/2026-08-15,"Strait of Hormuz News, August 15, 2026: Straits Daily Brief",0,sitemap,2026-08-15T23:53:21.499Z,0,0,3,pages/briefs_2026-08-15.html
+https://straits.live/briefs/2026-08-14,"Strait of Hormuz News, August 14, 2026: Straits Daily Brief",0,sitemap,2026-08-14T23:53:24.500Z,0,0,3,pages/briefs_2026-08-14.html
+https://straits.live/briefs/2026-08-13,"Strait of Hormuz News, August 13, 2026: Straits Daily Brief",0,sitemap,2026-08-13T23:53:31.345Z,0,0,3,pages/briefs_2026-08-13.html
+https://straits.live/briefs/2026-08-12,"Strait of Hormuz News, August 12, 2026: Straits Daily Brief",0,sitemap,2026-08-12T23:53:25.459Z,0,0,3,pages/briefs_2026-08-12.html
+https://straits.live/briefs/2026-08-11,"Strait of Hormuz News, August 11, 2026: Straits Daily Brief",0,sitemap,2026-08-11T23:53:33.837Z,0,0,3,pages/briefs_2026-08-11.html
+https://straits.live/briefs/2026-08-10,"Strait of Hormuz News, August 10, 2026: Straits Daily Brief",0,sitemap,2026-08-10T23:53:29.895Z,0,0,3,pages/briefs_2026-08-10.html
+https://straits.live/briefs/2026-08-09,"Strait of Hormuz News, August 9, 2026: Straits Daily Brief",0,sitemap,2026-08-09T23:53:34.358Z,0,0,3,pages/briefs_2026-08-09.html
+https://straits.live/briefs/2026-08-08,"Strait of Hormuz News, August 8, 2026: Straits Daily Brief",0,sitemap,2026-08-08T23:53:22.515Z,0,0,3,pages/briefs_2026-08-08.html
+https://straits.live/briefs/2026-08-07,"Strait of Hormuz News, August 7, 2026: Straits Daily Brief",0,sitemap,2026-08-07T23:53:49.222Z,0,0,3,pages/briefs_2026-08-07.html
+https://straits.live/briefs/2026-08-06,"Strait of Hormuz News, August 6, 2026: Straits Daily Brief",0,sitemap,2026-08-06T23:53:41.501Z,0,0,3,pages/briefs_2026-08-06.html
+https://straits.live/briefs/2026-08-05,"Strait of Hormuz News, August 5, 2026: Straits Daily Brief",0,sitemap,2026-08-05T23:52:34.549Z,0,0,3,pages/briefs_2026-08-05.html
+https://straits.live/briefs/2026-08-04,"Strait of Hormuz News, August 4, 2026: Straits Daily Brief",0,sitemap,2026-08-04T23:52:30.256Z,0,0,3,pages/briefs_2026-08-04.html
+https://straits.live/ports/bandar-abbas,"Bandar Abbas port, Iran · Straits | Straits",0,sitemap,,0,0,3,pages/ports_bandar-abbas.html
+https://straits.live/ports/fujairah,"Fujairah port, United Arab Emirates · Straits | Straits",0,sitemap,,0,0,3,pages/ports_fujairah.html
+https://straits.live/ports/jebel-ali,"Jebel Ali port, United Arab Emirates · Straits | Straits",0,sitemap,,0,0,3,pages/ports_jebel-ali.html
+https://straits.live/ports/sohar,"Sohar port, Oman · Straits | Straits",0,sitemap,,0,0,3,pages/ports_sohar.html
+https://straits.live/ports/ras-laffan,"Ras Laffan port, Qatar · Straits | Straits",0,sitemap,,0,0,3,pages/ports_ras-laffan.html
+https://straits.live/ports/yanbu,"Yanbu port, Saudi Arabia · Straits | Straits",0,sitemap,,0,0,3,pages/ports_yanbu.html
+https://straits.live/ports/jask,"Jask port, Iran · Straits | Straits",0,sitemap,,0,0,3,pages/ports_jask.html
+https://straits.live/ports/khor-fakkan,"Khor Fakkan port, United Arab Emirates · Straits | Straits",0,sitemap,,0,0,3,pages/ports_khor-fakkan.html
+https://straits.live/events/rss_122vita,US forces destroy Iranian unmanned vessel in Strait of Hormuz | Straits,0,sitemap,2026-12-01T03:18:00.000Z,0,0,2,pages/events_rss_122vita.html
+https://straits.live/events/rss_1hnypgf,US Says It Destroyed Iranian Drone In Strait Of Hormuz | Straits,0,sitemap,2026-12-01T01:30:05.000Z,0,0,2,pages/events_rss_1hnypgf.html
+https://straits.live/events/rss_ztj5m,US military destroys Iranian sea drone in Strait of Hormuz | Straits,0,sitemap,2026-12-01T01:04:00.000Z,0,0,2,pages/events_rss_ztj5m.html
+https://straits.live/events/rss_1dx075d,US Central Command obliterates Iranian vessel planting mines in the Hormuz Strait | Straits,0,sitemap,2026-12-01T00:40:12.000Z,0,0,2,pages/events_rss_1dx075d.html
+https://straits.live/events/rss_21z2bu,"'Unknown Projectile' Hits Tugboat Near UAE Coast, Attack Sparks Fresh Alarm In Strait Of Hormuz | Straits",0,sitemap,2026-11-30T22:28:30.000Z,0,0,2,pages/events_rss_21z2bu.html
+https://straits.live/events/rss_1k7h0xx,US destroys Iranian sea drone as Strait of Hormuz tensions escalate | Straits,0,sitemap,2026-11-30T21:15:58.000Z,0,0,2,pages/events_rss_1k7h0xx.html
+https://straits.live/events/rss_1tubljm,Strait of Hormuz oil tanker explosion raises concerns over marine war risks | Straits,0,sitemap,2026-11-30T21:05:44.000Z,0,0,2,pages/events_rss_1tubljm.html
+https://straits.live/events/rss_15st0s,U.S. Central Command says it destroyed Iranian mine-laying drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T20:51:46.000Z,0,0,2,pages/events_rss_15st0s.html
+https://straits.live/events/rss_1gf8blt,US military says it destroyed Iranian sea drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T19:24:19.000Z,0,0,2,pages/events_rss_1gf8blt.html
+https://straits.live/events/rss_1rzjcx3,US says it destroyed Iranian sea drone before it could lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T18:14:23.000Z,0,0,2,pages/events_rss_1rzjcx3.html
+https://straits.live/events/rss_tfd48q,Projectiles Strike Saudi VLCC Dorra and Tug in Strait of Hormuz | Straits,0,sitemap,2026-11-30T17:56:29.000Z,0,0,2,pages/events_rss_tfd48q.html
+https://straits.live/events/rss_t9kv5h,US military aircraft destroys Revolutionary Guard sea drone attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T17:49:00.000Z,0,0,2,pages/events_rss_t9kv5h.html
+https://straits.live/events/rss_s7ndjo,US destroys Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T17:35:06.000Z,0,0,2,pages/events_rss_s7ndjo.html
+https://straits.live/events/rss_1q6exmx,Iran Claims Attacks on Four Tankers in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T16:55:22.000Z,0,0,2,pages/events_rss_1q6exmx.html
+https://straits.live/events/rss_2ih0a9,Centcom Forces Destroy Iranian Sea Drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T16:45:54.000Z,0,0,2,pages/events_rss_2ih0a9.html
+https://straits.live/events/rss_1cu5zxe,U.S. Strike Reveals Iran Is Still Trying to Mine Strait of Hormuz | Straits,0,sitemap,2026-11-30T16:42:32.000Z,0,0,2,pages/events_rss_1cu5zxe.html
+https://straits.live/events/rss_8s5gsh,US bombs ship in Strait of Hormuz | Straits,0,sitemap,2026-11-30T16:30:00.000Z,0,0,2,pages/events_rss_8s5gsh.html
+https://straits.live/events/rss_1i35ql7,US targets Iranian vessel in Strait of Hormuz | Straits,0,sitemap,2026-11-30T16:15:28.000Z,0,0,2,pages/events_rss_1i35ql7.html
+https://straits.live/events/rss_1y3y7vt,"U.S. strikes Iranian vessel attempting to lay sea mines in Strait of Hormuz, CENTCOM says | Straits",0,sitemap,2026-11-30T16:10:00.000Z,0,0,2,pages/events_rss_1y3y7vt.html
+https://straits.live/events/rss_16qfuec,U.S. Strikes Unmanned Vessel Laying Mines in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T15:50:25.000Z,0,0,2,pages/events_rss_16qfuec.html
+https://straits.live/events/rss_11rvitm,US targets Iranian vessel in Strait of Hormuz | Straits,0,sitemap,2026-11-30T15:40:24.000Z,0,0,2,pages/events_rss_11rvitm.html
+https://straits.live/events/rss_nmgxf9,Unidentified Projectile Strikes Oil Tanker as it Exits the Strait of Hormuz | Straits,0,sitemap,2026-11-30T15:33:39.000Z,0,0,2,pages/events_rss_nmgxf9.html
+https://straits.live/events/rss_1661wa,U.S. forces destroy Iranian mine-laying vessel in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T15:26:00.000Z,0,0,2,pages/events_rss_1661wa.html
+https://straits.live/events/rss_pbhmf4,US destroys Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T15:22:30.000Z,0,0,2,pages/events_rss_pbhmf4.html
+https://straits.live/events/rss_13ram4,A US warplane blew up an Iranian naval drone trying to lay mines in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T15:10:00.000Z,0,0,2,pages/events_rss_13ram4.html
+https://straits.live/events/rss_11s69hg,Iranian sea drone tries to lay mines in Strait of Hormuz; US takes it out | Straits,0,sitemap,2026-11-30T15:01:59.000Z,0,0,2,pages/events_rss_11s69hg.html
+https://straits.live/events/rss_1pngj54,US destroys Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:55:40.000Z,0,0,2,pages/events_rss_1pngj54.html
+https://straits.live/events/rss_145ndg,US destroys Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:52:15.000Z,0,0,2,pages/events_rss_145ndg.html
+https://straits.live/events/rss_1jpdpkc,US destroys Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:51:09.000Z,0,0,2,pages/events_rss_1jpdpkc.html
+https://straits.live/events/rss_1df8jnb,US destroys Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:47:16.000Z,0,0,2,pages/events_rss_1df8jnb.html
+https://straits.live/events/rss_lpa1g7,US strikes Iranian sea drone during mine-laying attempt in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:26:08.000Z,0,0,2,pages/events_rss_lpa1g7.html
+https://straits.live/events/rss_1rtnmsy,U.S. forces destroy Iranian sea drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:20:54.000Z,0,0,2,pages/events_rss_1rtnmsy.html
+https://straits.live/events/rss_1kek100,U.S. strikes unmanned vessel in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:16:00.000Z,0,0,2,pages/events_rss_1kek100.html
+https://straits.live/events/rss_y0jsk7,US says Iranian sea drone destroyed as it was trying to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T13:09:35.000Z,0,0,2,pages/events_rss_y0jsk7.html
+https://straits.live/events/rss_kuisfv,U.S. Destroys Iranian Drone Boat Over Strait of Hormuz: How the Blockade Got Here | Straits,0,sitemap,2026-11-30T12:40:55.000Z,0,0,2,pages/events_rss_kuisfv.html
+https://straits.live/events/rss_k1lyn7,Iran strikes Bahri VLCC and tug in Strait of Hormuz | Straits,0,sitemap,2026-11-30T12:29:30.000Z,0,0,2,pages/events_rss_k1lyn7.html
+https://straits.live/events/rss_cxxkdq,Iran strikes tanker and tug in Strait of Hormuz | Straits,0,sitemap,2026-11-30T12:29:30.000Z,0,0,2,pages/events_rss_cxxkdq.html
+https://straits.live/events/rss_ubw1i4,"Tanker, tug struck by unidentified projectiles in Strait of Hormuz, UKMTO says | Straits",0,sitemap,2026-11-30T12:22:26.000Z,0,0,2,pages/events_rss_ubw1i4.html
+https://straits.live/events/rss_wqu9qr,US forces destroy Iranian drone targeting mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T12:11:00.000Z,0,0,2,pages/events_rss_wqu9qr.html
+https://straits.live/events/rss_6fwj9p,Video shows US military destroying an Iranian sea drone in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T11:44:00.000Z,0,0,2,pages/events_rss_6fwj9p.html
+https://straits.live/events/rss_18v0z33,US Aircraft Destroys Iranian Sea Drone Attempting To Lay Mines In Strait Of Hormuz | Straits,0,sitemap,2026-11-30T11:37:41.000Z,0,0,2,pages/events_rss_18v0z33.html
+https://straits.live/events/rss_1sv2wbb,Video US targets Iranian vessel in Strait of Hormuz - ABC News | Straits,0,sitemap,2026-11-30T11:34:13.000Z,0,0,2,pages/events_rss_1sv2wbb.html
+https://straits.live/events/rss_g1ja4v,Iran to reopen Strait of Hormuz within two days if US meets its conditions | Straits,0,sitemap,2026-11-30T11:10:00.000Z,0,0,2,pages/events_rss_g1ja4v.html
+https://straits.live/events/rss_pqknmv,US destroys Iranian sea drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T11:02:09.000Z,0,0,2,pages/events_rss_pqknmv.html
+https://straits.live/events/rss_bbsngv,US destroys Iranian sea drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T11:02:09.000Z,0,0,2,pages/events_rss_bbsngv.html
+https://straits.live/events/rss_sp4ax9,Iran war intensifies maritime risks as OPEC+ prepares for oil supply talks | Straits,0,sitemap,2026-11-30T11:00:23.000Z,0,0,2,pages/events_rss_sp4ax9.html
+https://straits.live/events/rss_1o35mlh,🎥U.S. forces destroy Iranian sea drone in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T11:00:23.000Z,0,0,2,pages/events_rss_1o35mlh.html
+https://straits.live/events/rss_1st7oaw,Is Iran carrying out double-tap attacks on ships passing through Hormuz? | Straits,0,sitemap,2026-11-30T10:57:34.000Z,0,0,2,pages/events_rss_1st7oaw.html
+https://straits.live/events/rss_hh0n13,Trump’s Victory Claim Blown Apart in Dramatic New Strike on Iran in Strait of Hormuz | Straits,0,sitemap,2026-11-30T10:57:27.000Z,0,0,2,pages/events_rss_hh0n13.html
+https://straits.live/events/rss_1irwq8u,CENTCOM Destroys IRGC Sea Drone in Strait of Hormuz Mine-Laying Attempt | Straits,0,sitemap,2026-11-30T10:06:35.000Z,0,0,2,pages/events_rss_1irwq8u.html
+https://straits.live/events/rss_1vu9e43,Video: US bombing of Iranian unmanned mine-layer vessel in Strait of Hormuz | Straits,0,sitemap,2026-11-30T09:40:00.000Z,0,0,2,pages/events_rss_1vu9e43.html
+https://straits.live/events/rss_1d944eo,Iran says its mines struck three more ships in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T09:37:04.000Z,0,0,2,pages/events_rss_1d944eo.html
+https://straits.live/events/rss_mk3o5u,Jordanians mourn sailor killed in Strait of Hormuz attack | Straits,0,sitemap,2026-11-30T09:17:53.000Z,0,0,2,pages/events_rss_mk3o5u.html
+https://straits.live/events/rss_1nfrtm6,"Iran’s two-day proposal to reopen Strait of Hormuz remains on table, Araghchi says | Straits",0,sitemap,2026-11-30T09:05:39.000Z,0,0,2,pages/events_rss_1nfrtm6.html
+https://straits.live/events/rss_jonvye,"US Forces Destroy Iranian Sea Drone In Strait Of Hormuz, Military Says | Straits",0,sitemap,2026-11-30T08:57:27.000Z,0,0,2,pages/events_rss_jonvye.html
+https://straits.live/events/rss_1c945dp,Jordanians mourn sailor killed in Strait of Hormuz attack | Straits,0,sitemap,2026-11-30T08:56:34.000Z,0,0,2,pages/events_rss_1c945dp.html
+https://straits.live/events/rss_6rzej4,U.S. Destroys Iranian USV Attempting to Lay Mines in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T08:39:34.000Z,0,0,2,pages/events_rss_6rzej4.html
+https://straits.live/events/rss_1rxnwxm,US destroys Iranian mine-laying drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T08:07:27.000Z,0,0,2,pages/events_rss_1rxnwxm.html
+https://straits.live/events/rss_y8dhw7,CENTCOM says US forces destroyed Iranian sea drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T08:06:52.000Z,0,0,2,pages/events_rss_y8dhw7.html
+https://straits.live/events/rss_j0l9um,US destroys Iranian mine-laying drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T08:05:00.000Z,0,0,2,pages/events_rss_j0l9um.html
+https://straits.live/events/rss_d1p6gi,US CENTCOM Says It Destroyed Iranian Sea Drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T08:02:23.000Z,0,0,2,pages/events_rss_d1p6gi.html
+https://straits.live/events/rss_y60t4c,"US forces destroy Iranian sea drone attempting to lay mines in Strait of Hormuz, military says | Straits",0,sitemap,2026-11-30T07:50:08.000Z,0,0,2,pages/events_rss_y60t4c.html
+https://straits.live/events/rss_1rvrqf5,US says struck Iranian vessel laying sea mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T07:45:00.000Z,0,0,2,pages/events_rss_1rvrqf5.html
+https://straits.live/events/rss_ji66h7,"US Forces Destroy Iranian Sea Drone in Strait of Hormuz, CENTCOM Says | Straits",0,sitemap,2026-11-30T07:17:00.000Z,0,0,2,pages/events_rss_ji66h7.html
+https://straits.live/events/rss_8h7w6a,The Strait of Hormuz will remain closed | Straits,0,sitemap,2026-11-30T07:07:47.000Z,0,0,2,pages/events_rss_8h7w6a.html
+https://straits.live/events/rss_l2k8ws,US strikes Iranian vessel in Strait of Hormuz | Straits,0,sitemap,2026-11-30T07:00:02.000Z,0,0,2,pages/events_rss_l2k8ws.html
+https://straits.live/events/rss_51k7hg,US military destroys Iranian drone boat laying mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:58:00.000Z,0,0,2,pages/events_rss_51k7hg.html
+https://straits.live/events/rss_ab2di,Tensions escalate in the Strait of Hormuz: Iran attacks US Navy vessels with missiles | Straits,0,sitemap,2026-11-30T06:50:00.000Z,0,0,2,pages/events_rss_ab2di.html
+https://straits.live/events/rss_1iep0fq,US military says it destroyed Iranian drone attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:49:53.000Z,0,0,2,pages/events_rss_1iep0fq.html
+https://straits.live/events/rss_1kh6y8a,US Military Destroys Iranian Unmanned Vessel Trying to Lay Mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:45:50.000Z,0,0,2,pages/events_rss_1kh6y8a.html
+https://straits.live/events/rss_8kkbno,CENTCOM claims US forces destroyed Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:32:19.000Z,0,0,2,pages/events_rss_8kkbno.html
+https://straits.live/events/rss_1achd8c,Iran claims fresh tanker strikes | Straits,0,sitemap,2026-11-30T06:30:09.000Z,0,0,2,pages/events_rss_1achd8c.html
+https://straits.live/events/rss_mqmzjo,US says it takes out Iranian sea drone laying mines in the Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:23:28.000Z,0,0,2,pages/events_rss_mqmzjo.html
+https://straits.live/events/rss_147hhqq,US military says it destroyed Iranian drone boat trying to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:18:07.000Z,0,0,2,pages/events_rss_147hhqq.html
+https://straits.live/events/rss_1x5bdj9,U.S. Destroys Iranian Sea Drone Attempting to Lay Mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:17:11.000Z,0,0,2,pages/events_rss_1x5bdj9.html
+https://straits.live/events/rss_14yp0kt,US military destroys IRGC's unmanned surface vehicle in Hormuz Strait | Straits,0,sitemap,2026-11-30T06:16:00.000Z,0,0,2,pages/events_rss_14yp0kt.html
+https://straits.live/events/rss_zxoh5b,US Destroys Iranian Uncrewed Boat in Strait of Hormuz | Straits,0,sitemap,2026-11-30T06:08:44.000Z,0,0,2,pages/events_rss_zxoh5b.html
+https://straits.live/events/rss_3iy8o0,US military says it destroyed Iranian drone boat trying to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T05:53:54.000Z,0,0,2,pages/events_rss_3iy8o0.html
+https://straits.live/events/rss_6e50q,US forces destroy Iran's sea drone to thwart mine-laying attempt in Strait of Hormuz | Straits,0,sitemap,2026-11-30T05:51:06.000Z,0,0,2,pages/events_rss_6e50q.html
+https://straits.live/events/gdelt_15b7kvo,Yemen Houthis say they attacked Saudi Arabia Jeddah port | Straits,0,sitemap,2026-11-30T05:45:00.000Z,0,0,2,pages/events_gdelt_15b7kvo.html
+https://straits.live/events/rss_2s884x,US says it destroyed Iranian sea drone in Strait of Hormuz | Straits,0,sitemap,2026-11-30T05:39:00.000Z,0,0,2,pages/events_rss_2s884x.html
+https://straits.live/events/rss_5c9jb1,US destroys Iranian unmanned surface vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T05:36:59.000Z,0,0,2,pages/events_rss_5c9jb1.html
+https://straits.live/events/rss_l2vjta,Third tanker catches fire after striking mine off Oman’s Island: Statement | Straits,0,sitemap,2026-11-30T05:20:44.000Z,0,0,2,pages/events_rss_l2vjta.html
+https://straits.live/events/gdelt_1f9ojq4,CENTCOM destroys IRGC drone boat attempting to mine Strait of Hormuz | Straits,0,sitemap,2026-11-30T05:15:00.000Z,0,0,2,pages/events_gdelt_1f9ojq4.html
+https://straits.live/events/gdelt_13e0jea,Houthis claim fresh strikes on Saudi port of Jeddah and gas facilities | Straits,0,sitemap,2026-11-30T04:45:00.000Z,0,0,2,pages/events_gdelt_13e0jea.html
+https://straits.live/events/rss_62g32t,US says it destroyed Iranian boat attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T04:43:00.000Z,0,0,2,pages/events_rss_62g32t.html
+https://straits.live/events/gdelt_iarzi9,Houthis Claim Attacks on Saudi Gas Facilities and Jeddah Port | Straits,0,sitemap,2026-11-30T04:30:00.000Z,0,0,2,pages/events_gdelt_iarzi9.html
+https://straits.live/events/gdelt_75gzfy,Iran IRGC says two violating oil tankers exploded after hitting mines in Hormuz Strait | Straits,0,sitemap,2026-11-30T04:30:00.000Z,0,0,2,pages/events_gdelt_75gzfy.html
+https://straits.live/events/gdelt_1kdwvuh,"Iran two - day proposal to open Strait of Hormuz on table , Araghchi says | US - Israel war on Iran News | Straits",0,sitemap,2026-11-30T04:30:00.000Z,0,0,2,pages/events_gdelt_1kdwvuh.html
+https://straits.live/events/rss_16l0eun,US says it destroyed Iranian unmanned vessel in Strait of Hormuz — Jerusalem Post | Straits,0,sitemap,2026-11-30T04:26:17.000Z,0,0,2,pages/events_rss_16l0eun.html
+https://straits.live/events/rss_eqvvvv,"US Strikes Iranian Sea Drone In Strait Of Hormuz, CENTCOM Says | LIVE BLOG | Straits",0,sitemap,2026-11-30T04:19:00.000Z,0,0,2,pages/events_rss_eqvvvv.html
+https://straits.live/events/rss_qnlp8b,Iran’s IRGC says third oil tanker hit mine in Strait of Hormuz | Straits,0,sitemap,2026-11-30T04:02:49.000Z,0,0,2,pages/events_rss_qnlp8b.html
+https://straits.live/events/rss_13sb1oq,"Iran’s ‘two-day proposal’ to open Strait of Hormuz on table, Araghchi says | Straits",0,sitemap,2026-11-30T03:58:17.000Z,0,0,2,pages/events_rss_13sb1oq.html
+https://straits.live/events/rss_tq0gk6,"US CENTCOM says it destroyed Iranian vessel ""attempting to lay sea mines"" in Strait of Hormuz | Straits",0,sitemap,2026-11-30T03:52:00.000Z,0,0,2,pages/events_rss_tq0gk6.html
+https://straits.live/events/rss_11o15ge,"US strikes Iranian vessel attempting to lay mines in Strait of Hormuz, CENTCOM says | Straits",0,sitemap,2026-11-30T03:48:08.000Z,0,0,2,pages/events_rss_11o15ge.html
+https://straits.live/events/rss_1ksqch1,"US destroys Iranian unmanned vessel attempting to lay mines in Strait of Hormuz, CENTCOM says | Straits",0,sitemap,2026-11-30T03:44:27.000Z,0,0,2,pages/events_rss_1ksqch1.html
+https://straits.live/events/rss_azwkrj,US forces strike Iran drone trying to lay sea mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T03:36:00.000Z,0,0,2,pages/events_rss_azwkrj.html
+https://straits.live/events/rss_4gq7le,US strikes Iranian surface vessel attempting to lay sea mines in Strait of Hormuz | NewsNation Prime | Straits,0,sitemap,2026-11-30T03:35:00.000Z,0,0,2,pages/events_rss_4gq7le.html
+https://straits.live/events/rss_1phd2ho,US says it destroyed Iranian vessel attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T03:18:59.000Z,0,0,2,pages/events_rss_1phd2ho.html
+https://straits.live/events/rss_pmm5ev,US says it destroyed Iranian sea drone attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T03:12:53.000Z,0,0,2,pages/events_rss_pmm5ev.html
+https://straits.live/events/rss_jn3fxv,US says it destroyed Iranian sea drone attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T03:12:52.000Z,0,0,2,pages/events_rss_jn3fxv.html
+https://straits.live/events/rss_qxdynn,US forces strike Iranian drone attempting to drop sea mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T03:01:07.000Z,0,0,2,pages/events_rss_qxdynn.html
+https://straits.live/events/rss_1lvkdyw,US forces strike Iran drone trying to lay sea mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T03:00:51.000Z,0,0,2,pages/events_rss_1lvkdyw.html
+https://straits.live/events/rss_1752ytx,Iranian Guard says third tanker hit a mine in Strait of Hormuz — CNBC | Straits,0,sitemap,2026-11-30T02:43:44.000Z,0,0,2,pages/events_rss_1752ytx.html
+https://straits.live/events/rss_18vvfnc,Strait of Hormuz: US releases video of strike on suspected Iranian mine-laying drone | Straits,0,sitemap,2026-11-30T02:40:11.000Z,0,0,2,pages/events_rss_18vvfnc.html
+https://straits.live/events/rss_km7vi3,"Third tanker hits naval mine in Strait of Hormuz, IRGC claims | Straits",0,sitemap,2026-11-30T02:24:51.000Z,0,0,2,pages/events_rss_km7vi3.html
+https://straits.live/events/rss_jeqfbd,FOR IMMEDIATE RELEASE - U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz | Straits,0,sitemap,2026-11-30T02:15:39.000Z,0,0,2,pages/events_rss_jeqfbd.html
+https://straits.live/events/rss_1hlrqea,U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz | Straits,0,sitemap,2026-11-30T02:12:11.000Z,0,0,2,pages/events_rss_1hlrqea.html
+https://straits.live/events/rss_1d0mpgf,News - U.S. Forces Destroy IRGC Sea Drone to Disrupt Mine-Laying Attempt in Strait of Hormuz | Straits,0,sitemap,2026-11-30T02:06:00.000Z,0,0,2,pages/events_rss_1d0mpgf.html
+https://straits.live/events/rss_vvhwfx,US aircraft destroys Iranian drone accused of attempting to lay mines in Strait of Hormuz | Straits,0,sitemap,2026-11-30T00:57:40.000Z,0,0,2,pages/events_rss_vvhwfx.html
+https://straits.live/events/rss_1sb4bgn,US Destroys Iranian Vessel Trying to Lay Mines in Strait of Hormuz - United States Oil Fund (ARCA:USO) | Straits,0,sitemap,2026-11-30T00:00:00.000Z,0,0,2,pages/events_rss_1sb4bgn.html
+https://straits.live/events/rss_1k4v238,Iran war live: US claims to destroy Iranian mine-laying vessel in Hormuz | Straits,0,sitemap,2026-11-30T00:00:00.000Z,0,0,2,pages/events_rss_1k4v238.html
+https://straits.live/events/rss_t4io5w,"Iran Appears To Ready Itself To Test The Blockade With Small Tankers, But No Sign Of A Breakout Yet | Straits",0,sitemap,2026-11-29T22:00:58.000Z,0,0,2,pages/events_rss_t4io5w.html
+https://straits.live/events/rss_ba7g4m,IRGC Navy says third offending oil tanker explodes south of Strait of Hormuz | Straits,0,sitemap,2026-11-29T21:45:20.699Z,0,0,2,pages/events_rss_ba7g4m.html
+https://straits.live/events/rss_1gfdnaf,Houthis say they targeted Saudi gas facilities and port of Jeddah | Straits,0,sitemap,2026-11-29T21:25:49.000Z,0,0,2,pages/events_rss_1gfdnaf.html
+https://straits.live/events/rss_nso3w9,Iran says third oil tanker caught fire after hitting mine in Strait of Hormuz | Straits,0,sitemap,2026-11-29T21:18:44.000Z,0,0,2,pages/events_rss_nso3w9.html
+https://straits.live/events/rss_9cphhs,"Strike on Iranian boat, two tanker explosions amid rising tensions in Strait of Hormuz | Straits",0,sitemap,2026-11-29T21:15:25.000Z,0,0,2,pages/events_rss_9cphhs.html
+https://straits.live/events/rss_1d9s86o,Iran reports third oil tanker explosion near Strait of Hormuz | Straits,0,sitemap,2026-11-29T21:03:13.000Z,0,0,2,pages/events_rss_1d9s86o.html
+https://straits.live/events/rss_1n17cao,Strait of Hormuz to remain closed until Iran’s conditions are met: army chief | Straits,0,sitemap,2026-11-29T20:43:22.000Z,0,0,2,pages/events_rss_1n17cao.html
+https://straits.live/events/rss_1u71fj9,"‘Blockade Is Broken’: Iran Navy Commander Warns Trump, Says Strait Of Hormuz Will Remain Shut | Straits",0,sitemap,2026-11-29T20:40:38.000Z,0,0,2,pages/events_rss_1u71fj9.html
+https://straits.live/events/rss_x2bcwc,Third Tanker Catches Fire Near Ghannam Island in Strait of Hormuz | Straits,0,sitemap,2026-11-29T20:28:06.000Z,0,0,2,pages/events_rss_x2bcwc.html
+https://straits.live/events/rss_7b572w,JMIC: 17 Tankers Hit in Strait of Hormuz in November - ASHARQ AL-AWSAT English | Straits,0,sitemap,2026-11-29T17:26:22.000Z,0,0,2,pages/events_rss_7b572w.html
+https://straits.live/events/rss_cwmp1i,Araghchi: Strait of Hormuz could reopen within days if US meets Iran's demands | Straits,0,sitemap,2026-11-29T17:05:18.000Z,0,0,2,pages/events_rss_cwmp1i.html
+https://straits.live/events/rss_1x3znx3,Iran's Navy Says 2 Tankers Ablaze in Strait of Hormuz | Straits,0,sitemap,2026-11-29T16:45:02.000Z,0,0,2,pages/events_rss_1x3znx3.html
+https://straits.live/events/rss_4h19zn,Iran's Navy Says 2 Tankers Ablaze in Strait of Hormuz - ASHARQ AL-AWSAT English | Straits,0,sitemap,2026-11-29T16:40:29.000Z,0,0,2,pages/events_rss_4h19zn.html
+https://straits.live/events/rss_1ig3nq6,Iran says two oil tankers hit mines in Strait of Hormuz | Straits,0,sitemap,2026-11-29T16:07:30.000Z,0,0,2,pages/events_rss_1ig3nq6.html
+https://straits.live/events/rss_19iseab,"Another 2 oil tankers hit mines, catch fire in Hormuz | Straits",0,sitemap,2026-11-29T15:33:04.000Z,0,0,2,pages/events_rss_19iseab.html
+https://straits.live/events/rss_kc4a3z,Iran says US drone struck fishing boat in Strait of Hormuz | Straits,0,sitemap,2026-11-29T14:20:26.000Z,0,0,2,pages/events_rss_kc4a3z.html
+https://straits.live/events/rss_vaoqcy,UKMTO warns of further tanker attacks in Strait of Hormuz | Straits,0,sitemap,2026-11-29T14:15:08.000Z,0,0,2,pages/events_rss_vaoqcy.html
+https://straits.live/events/rss_19dfanx,"Iran's IRGC says 2 ""violating"" oil tankers exploded after hitting mines in Hormuz Strait | Straits",0,sitemap,2026-11-29T13:47:00.000Z,0,0,2,pages/events_rss_19dfanx.html
+https://straits.live/events/rss_1iyzif2,Saudi-led coalition strikes Houthi targets as the Iran-backed group vows to hit key ports | Straits,0,sitemap,2026-11-29T13:36:33.000Z,0,0,2,pages/events_rss_1iyzif2.html
+https://straits.live/events/rss_2b04am,Two oil tankers hit mines in Strait of Hormuz | Straits,0,sitemap,2026-11-29T13:24:14.000Z,0,0,2,pages/events_rss_2b04am.html
+https://straits.live/events/rss_aumbnc,Two oil tankers burn after mines explode in the Strait of Hormuz | Straits,0,sitemap,2026-11-29T13:18:37.000Z,0,0,2,pages/events_rss_aumbnc.html
+https://straits.live/events/rss_1kfx6ru,Iranian Navy: Two Oil Tankers Hit Sea Mines in the Strait of Hormuz | Straits,0,sitemap,2026-11-29T13:05:10.000Z,0,0,2,pages/events_rss_1kfx6ru.html
+https://straits.live/events/rss_7cuwug,Flames rise from burning ship near Strait of Hormuz | Straits,0,sitemap,2026-11-29T13:00:00.000Z,0,0,2,pages/events_rss_7cuwug.html
+https://straits.live/events/rss_77xw33,Flames rise from burning ship near Strait of Hormuz | Straits,0,sitemap,2026-11-29T12:55:26.000Z,0,0,2,pages/events_rss_77xw33.html
+https://straits.live/events/rss_1i0cut,Strait of Hormuz Will Remain Closed | Straits,0,sitemap,2026-11-29T12:44:33.000Z,0,0,2,pages/events_rss_1i0cut.html
+https://straits.live/events/rss_mh53hm,Iran warns ships against using 'unauthorised' routes in the Strait of Hormuz | Straits,0,sitemap,2026-11-29T12:24:00.000Z,0,0,2,pages/events_rss_mh53hm.html
+https://straits.live/events/rss_10kz3el,Shafaq News..IRGC reports two tanker explosions in Strait of Hormuz | Straits,0,sitemap,2026-11-29T12:07:32.000Z,0,0,2,pages/events_rss_10kz3el.html
+https://straits.live/events/rss_1lfu49f,"Houthis Claim Attacks on Saudi Arabia's Jeddah Port, Gas Facilities | Straits",0,sitemap,2026-11-29T12:00:00.000Z,0,0,2,pages/events_rss_1lfu49f.html
+https://straits.live/events/rss_1v3sakh,Iran says two tankers hit mines in the Strait of Hormuz — Korea Herald | Straits,0,sitemap,2026-11-29T11:54:41.000Z,0,0,2,pages/events_rss_1v3sakh.html
+https://straits.live/events/rss_111agjk,Two tankers explode after hitting mines in Strait of Hormuz: IRGC Navy | Straits,0,sitemap,2026-11-29T11:50:20.000Z,0,0,2,pages/events_rss_111agjk.html
+https://straits.live/events/rss_1b75wrr,Iran reports explosions on tankers in the Strait of Hormuz | Straits,0,sitemap,2026-11-29T11:35:45.000Z,0,0,2,pages/events_rss_1b75wrr.html
+https://straits.live/events/rss_blcyo1,Iran Reports Explosions on Oil Tankers in the Strait of Hormuz | Straits,0,sitemap,2026-11-29T11:34:44.000Z,0,0,2,pages/events_rss_blcyo1.html
+https://straits.live/events/rss_hgbvnk,Iran reports explosions on tankers in the Strait of Hormuz | Straits,0,sitemap,2026-11-29T11:33:26.000Z,0,0,2,pages/events_rss_hgbvnk.html
+https://straits.live/events/rss_1rr25ps,Two Tankers Explode in Strait of Hormuz | Straits,0,sitemap,2026-11-29T11:10:20.000Z,0,0,2,pages/events_rss_1rr25ps.html
+https://straits.live/events/rss_1474sdi,Two tankers hit naval mines in Strait of Hormuz | Straits,0,sitemap,2026-11-29T11:03:38.000Z,0,0,2,pages/events_rss_1474sdi.html
+https://straits.live/events/rss_1t7oa9s,"Iran says 2 'violating’ oil tankers hit sea mines, catch fire in Strait of Hormuz | Straits",0,sitemap,2026-11-29T10:45:52.000Z,0,0,2,pages/events_rss_1t7oa9s.html
+https://straits.live/events/rss_1k94yrg,IRGC: Two Oil Tankers Hit Naval Mines in Southern Strait of Hormuz | Straits,0,sitemap,2026-11-29T10:42:43.000Z,0,0,2,pages/events_rss_1k94yrg.html
+https://straits.live/events/rss_h7qcn6,"2 oil tankers hit naval mines in Strait of Hormuz, Iranian media says | Straits",0,sitemap,2026-11-29T10:36:04.000Z,0,0,2,pages/events_rss_h7qcn6.html
+https://straits.live/events/rss_gf3bd2,Iran's Revolutionary Guards: Two oil tankers hit in Strait of Hormuz | Straits,0,sitemap,2026-11-29T10:28:41.000Z,0,0,2,pages/events_rss_gf3bd2.html
+https://straits.live/events/rss_11t7na2,"2 non-compliant oil tankers hit mines, catch fire in Hormuz | Straits",0,sitemap,2026-11-29T10:21:47.000Z,0,0,2,pages/events_rss_11t7na2.html
+https://straits.live/events/rss_1wevco5,Two oil tankers suffer explosions after hitting naval mines in Hormuz Strait: IRGC Navy | Straits,0,sitemap,2026-11-29T10:15:24.949Z,0,0,2,pages/events_rss_1wevco5.html
+https://straits.live/events/rss_yfbvi7,Iran says two tankers hit naval mines in Strait of Hormuz | Straits,0,sitemap,2026-11-29T10:07:00.000Z,0,0,2,pages/events_rss_yfbvi7.html
+https://straits.live/events/rss_ftp5ws,Two Tankers Explode After Striking Naval Mines in Southern Strait of Hormuz | Straits,0,sitemap,2026-11-29T10:02:40.000Z,0,0,2,pages/events_rss_ftp5ws.html
+https://straits.live/events/rss_5mi0r1,"Two tankers hit naval mines in Strait of Hormuz, Tasnim | Straits",0,sitemap,2026-11-29T09:59:15.000Z,0,0,2,pages/events_rss_5mi0r1.html
+https://straits.live/events/rss_aa4far,Iran’s ‘double-tap’ attacks heighten shipping risks in the Strait of Hormuz | Straits,0,sitemap,2026-11-29T09:52:43.000Z,0,0,2,pages/events_rss_aa4far.html
+https://straits.live/events/rss_1najv9r,"Iran’s Navy vows to keep Hormuz closed, seal enemy’s fate ‘in depths of oceans’ | Straits",0,sitemap,2026-11-29T09:30:29.166Z,0,0,2,pages/events_rss_1najv9r.html
+https://straits.live/events/rss_mm87xu,"Iran downs drone in Strait of Hormuz, threatens to close the strait | Straits",0,sitemap,2026-11-29T09:20:00.000Z,0,0,2,pages/events_rss_mm87xu.html
+https://straits.live/events/rss_1llq4rq,'Double-tap' attacks: How Iran is making Strait of Hormuz riskier for ships | Straits,0,sitemap,2026-11-29T09:08:00.000Z,0,0,2,pages/events_rss_1llq4rq.html
+https://straits.live/events/rss_ck4cu9,US blockade of Iranian ports constitutes war crime: Arab analyst | Straits,0,sitemap,2026-11-29T09:02:10.000Z,0,0,2,pages/events_rss_ck4cu9.html
+https://straits.live/events/rss_t7v32g,Hostile drone hits Iranian fishing boat off Persian Gulf coast; one person missing | Straits,0,sitemap,2026-11-29T07:45:16.420Z,0,0,2,pages/events_rss_t7v32g.html
+https://straits.live/events/rss_1hk112w,Iran says US drone struck vessel in Strait of Hormuz | Straits,0,sitemap,2026-11-29T07:26:03.000Z,0,0,2,pages/events_rss_1hk112w.html
+https://straits.live/events/rss_w1c8qg,Strait of Hormuz to remain closed until US respects Iran | Straits,0,sitemap,2026-11-29T07:20:45.000Z,0,0,2,pages/events_rss_w1c8qg.html
+https://straits.live/events/rss_22qrif,Violating Tanker Strikes Sea Mine in Strait of Hormuz | Straits,0,sitemap,2026-11-29T07:11:13.000Z,0,0,2,pages/events_rss_22qrif.html
+https://straits.live/events/rss_sh9t9d,Iran's navy says oil tanker caught fire after hitting naval mine in restricted zone east of Strait of Hormuz | Straits,0,sitemap,2026-11-29T06:43:37.000Z,0,0,2,pages/events_rss_sh9t9d.html
+https://straits.live/events/rss_2qszf9,Iran: US drone targets Iranian fishing boat in Strait of Hormuz | Straits,0,sitemap,2026-11-29T06:31:22.000Z,0,0,2,pages/events_rss_2qszf9.html
+https://straits.live/events/rss_18af9sd,Oil Tanker Catches Fire After Hitting Naval Mine in Strait of Hormuz | Straits,0,sitemap,2026-11-29T06:22:39.000Z,0,0,2,pages/events_rss_18af9sd.html
+https://straits.live/events/rss_co016w,"Video | Lewis Pugh Was Swimming In Strait Of Hormuz When A Tanker Was Hit, Fighter Jets Appeared Overhead | Straits",0,sitemap,2026-11-29T05:58:30.000Z,0,0,2,pages/events_rss_co016w.html
+https://straits.live/events/rss_mh8par,Army Chief: Strait of Hormuz will remain closed until US accepts Iran’s conditions | Straits,0,sitemap,2026-11-29T05:57:00.000Z,0,0,2,pages/events_rss_mh8par.html
+https://straits.live/events/rss_1306mlj,Oil tanker catches fire east of Strait of Hormuz as two others reroute | Straits,0,sitemap,2026-11-29T05:53:57.000Z,0,0,2,pages/events_rss_1306mlj.html
+https://straits.live/events/rss_1vgck1m,Iran's navy says oil tanker caught fire after hitting naval mine in restricted zone east of Strait of Hormuz | Straits,0,sitemap,2026-11-29T05:00:00.000Z,0,0,2,pages/events_rss_1vgck1m.html
+https://straits.live/events/rss_mlzrhg,Iran’s Army says air defenses destroy reconnaissance drone over Strait of Hormuz | Straits,0,sitemap,2026-11-29T04:21:00.000Z,0,0,2,pages/events_rss_mlzrhg.html
+https://straits.live/events/rss_19o6g5k,Yet another oil tanker strikes mine in Strait of Hormuz | Straits,0,sitemap,2026-11-29T03:41:04.000Z,0,0,2,pages/events_rss_19o6g5k.html
+https://straits.live/events/rss_iudzg7,Iran’s Navy Says 1 of 3 Tankers Hit Mine and Caught Fire in Hormuz | Straits,0,sitemap,2026-11-29T01:50:52.000Z,0,0,2,pages/events_rss_iudzg7.html
+https://straits.live/events/rss_6d7f1f,Is the Strait of Hormuz closed? Iran says it stays shut until its terms are met | Straits,0,sitemap,2026-11-29T00:20:00.000Z,0,0,2,pages/events_rss_6d7f1f.html
+https://straits.live/events/rss_1n9sz6h,Iran war live: Tanker on fire in Hormuz as fighting in Yemen continues | Straits,0,sitemap,2026-11-29T00:00:47.000Z,0,0,2,pages/events_rss_1n9sz6h.html
+https://straits.live/events/rss_10lmd19,"Tanker catches fire after hitting mine in Strait of Hormuz, Iranian army says | Straits",0,sitemap,2026-11-28T23:21:22.000Z,0,0,2,pages/events_rss_10lmd19.html
+https://straits.live/events/rss_xs62tc,Oil tanker catches fire after hitting mine in Strait of Hormuz: Iranian army | Straits,0,sitemap,2026-11-28T23:18:12.000Z,0,0,2,pages/events_rss_xs62tc.html
+https://straits.live/events/rss_1o21ksa,"Iran navy says oil tanker hit mine, caught fire near Strait of Hormuz | Straits",0,sitemap,2026-11-28T23:15:00.000Z,0,0,2,pages/events_rss_1o21ksa.html
+https://straits.live/events/rss_smvpqy,"Iranian army chief asserts Strait of Hormuz to ""remain closed"" until Tehran's conditions are met | Straits",0,sitemap,2026-11-28T23:09:00.000Z,0,0,2,pages/events_rss_smvpqy.html
+https://straits.live/events/rss_mwggil,"US Iran War Live Updates: Iran navy says oil tanker hit mine, caught fire near Strait of Hormuz | Straits",0,sitemap,2026-11-28T23:03:47.000Z,0,0,2,pages/events_rss_mwggil.html
+https://straits.live/events/rss_12lwj0u,​​​​​​​Iranian Navy: Oil tanker catches fire after striking naval mine in Strait of Hormuz | Straits,0,sitemap,2026-11-28T22:15:32.578Z,0,0,2,pages/events_rss_12lwj0u.html
+https://straits.live/events/rss_1ijvadp,Iran’s Artesh Claims Drone Shot Down Over Hormuz as CENTCOM Stays Silent | Straits,0,sitemap,2026-11-28T21:49:16.000Z,0,0,2,pages/events_rss_1ijvadp.html
+https://straits.live/events/rss_4t6gfk,US military strikes ship attempting to evade Iranian port blockade | Straits,0,sitemap,2026-11-28T20:22:32.000Z,0,0,2,pages/events_rss_4t6gfk.html
+https://straits.live/events/rss_v1nn51,Iran says it shot down ‘enemy reconnaissance drone’ over Strait of Hormuz | Straits,0,sitemap,2026-11-28T19:21:17.000Z,0,0,2,pages/events_rss_v1nn51.html
+https://straits.live/events/rss_139895e,Iranian army says it shot down ‘enemy reconnaissance drone’ over Strait of Hormuz | Straits,0,sitemap,2026-11-28T19:19:35.000Z,0,0,2,pages/events_rss_139895e.html
+https://straits.live/events/rss_jeu238,Hormuz to remain closed until Iran’s conditions are met: Army chief | Straits,0,sitemap,2026-11-28T19:15:21.041Z,0,0,2,pages/events_rss_jeu238.html
+https://straits.live/events/rss_hzj13t,NEW: Navy Disables Ship Attempting To Bypass Blockade In Strait Of Hormuz | Straits,0,sitemap,2026-11-28T18:41:39.000Z,0,0,2,pages/events_rss_hzj13t.html
+https://straits.live/events/rss_1ydm7gu,Iranian Army air defense shoots down US drone over Hormuz | Straits,0,sitemap,2026-11-28T17:51:37.000Z,0,0,2,pages/events_rss_1ydm7gu.html
+https://straits.live/events/rss_1qgk925,Hormuz to remain closed until Iran conditions met | Straits,0,sitemap,2026-11-28T17:46:29.000Z,0,0,2,pages/events_rss_1qgk925.html
+https://straits.live/events/rss_81l15m,Iranian army says it shot down ‘enemy reconnaissance drone’ over Strait of Hormuz | Straits,0,sitemap,2026-11-28T17:46:00.000Z,0,0,2,pages/events_rss_81l15m.html
+https://straits.live/events/rss_104y2oq,Iran’s Artesh Commander Says Hormuz Stays Closed on Khamenei’s Orders | Straits,0,sitemap,2026-11-28T17:44:16.000Z,0,0,2,pages/events_rss_104y2oq.html
+https://straits.live/events/rss_1j8p07a,Army Chief: Strait of Hormuz to Remain Closed Until Iran's Conditions Are Met | Straits,0,sitemap,2026-11-28T17:12:52.000Z,0,0,2,pages/events_rss_1j8p07a.html
+https://straits.live/events/rss_1wtqyo5,Iran Army downs enemy reconnaissance drone over Strait of Hormuz | Straits,0,sitemap,2026-11-28T17:00:34.905Z,0,0,2,pages/events_rss_1wtqyo5.html
+https://straits.live/events/rss_1wsx32,Iranian Military: Enemy reconnaissance drone destroyed over Strait of Hormuz | Straits,0,sitemap,2026-11-28T16:40:35.000Z,0,0,2,pages/events_rss_1wsx32.html
+https://straits.live/events/rss_4uioij,Iranian army commander: Strait of Hormuz to remain closed until conditions met | Straits,0,sitemap,2026-11-28T16:39:21.000Z,0,0,2,pages/events_rss_4uioij.html
+https://straits.live/events/rss_1xz32jq,Iran says it shot down reconnaissance drone over Strait of Hormuz | Straits,0,sitemap,2026-11-28T16:38:00.000Z,0,0,2,pages/events_rss_1xz32jq.html
+https://straits.live/events/rss_j70nmu,Iranian Army: Our air defenses shot down a drone over the Strait of Hormuz » Iraqi News Agency | Straits,0,sitemap,2026-11-28T16:27:18.000Z,0,0,2,pages/events_rss_j70nmu.html
+https://straits.live/events/rss_15ktbar,Iran shoots down another drone over Strait of Hormuz | Straits,0,sitemap,2026-11-28T16:16:39.000Z,0,0,2,pages/events_rss_15ktbar.html
+https://straits.live/sanctioned-vessels,Sanctioned vessels near the Strait of Hormuz | Straits,1,/,,0,0,1,pages/sanctioned-vessels.html
+https://straits.live/events,Event chronology · Strait of Hormuz crisis | Straits,1,/,,0,0,1,pages/events.html
+https://straits.live/news?type=strike,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-12-01T03:18:00.000Z,0,0,3,pages/news_type_strike.html
+https://straits.live/news?type=ship_incident,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-11-30T21:05:44.000Z,0,0,3,pages/news_type_ship_incident.html
+https://straits.live/news?type=closure,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-12-01T00:40:12.000Z,0,0,3,pages/news_type_closure.html
+https://straits.live/news?type=negotiation,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-11-30T11:10:00.000Z,0,0,3,pages/news_type_negotiation.html
+https://straits.live/news?severity=high,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-12-01T01:30:05.000Z,0,0,3,pages/news_severity_high.html
+https://straits.live/news?severity=medium,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-12-01T03:18:00.000Z,0,0,3,pages/news_severity_medium.html
+https://straits.live/news?severity=low,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-11-30T21:05:44.000Z,0,0,3,pages/news_severity_low.html
+https://straits.live/news?page=2,News archive · Strait of Hormuz incidents and developments | Straits,1,/news,2026-11-30T13:26:08.000Z,0,0,3,pages/news_page_2.html
+https://straits.live/news?type=strike&severity=high,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=strike,2026-12-01T01:30:05.000Z,0,0,3,pages/news_type_strike_severity_high.html
+https://straits.live/news?type=strike&severity=medium,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=strike,2026-12-01T03:18:00.000Z,0,0,3,pages/news_type_strike_severity_medium.html
+https://straits.live/news?type=strike&severity=low,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=strike,2026-11-30T16:55:22.000Z,0,0,3,pages/news_type_strike_severity_low.html
+https://straits.live/news?type=strike&page=2,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=strike,2026-11-30T12:29:30.000Z,0,0,3,pages/news_type_strike_page_2.html
+https://straits.live/news?type=ship_incident&severity=high,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=ship_incident,2026-11-29T20:28:06.000Z,0,0,3,pages/news_type_ship_incident_severity_high.html
+https://straits.live/news?type=ship_incident&severity=medium,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=ship_incident,2026-11-30T16:15:28.000Z,0,0,3,pages/news_type_ship_incident_severity_medium.html
+https://straits.live/news?type=ship_incident&severity=low,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=ship_incident,2026-11-30T21:05:44.000Z,0,0,3,pages/news_type_ship_incident_severity_low.html
+https://straits.live/news?type=ship_incident&page=2,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=ship_incident,2026-11-29T11:54:41.000Z,0,0,3,pages/news_type_ship_incident_page_2.html
+https://straits.live/news?type=closure&severity=high,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=closure,2026-12-01T00:40:12.000Z,0,0,3,pages/news_type_closure_severity_high.html
+https://straits.live/news?type=closure&severity=medium,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=closure,2026-11-29T09:30:29.166Z,0,0,3,pages/news_type_closure_severity_medium.html
+https://straits.live/news?type=closure&severity=low,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=closure,,0,0,2,pages/news_type_closure_severity_low.html
+https://straits.live/news?type=negotiation&severity=high,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=negotiation,2026-05-04T00:00:00.000Z,0,0,3,pages/news_type_negotiation_severity_high.html
+https://straits.live/news?type=negotiation&severity=medium,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=negotiation,,0,0,2,pages/news_type_negotiation_severity_medium.html
+https://straits.live/news?type=negotiation&severity=low,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?type=negotiation,2026-11-30T11:10:00.000Z,0,0,3,pages/news_type_negotiation_severity_low.html
+https://straits.live/news?severity=high&page=2,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?severity=high,2026-11-29T20:28:06.000Z,0,0,3,pages/news_severity_high_page_2.html
+https://straits.live/news?severity=medium&page=2,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?severity=medium,2026-11-30T11:02:09.000Z,0,0,3,pages/news_severity_medium_page_2.html
+https://straits.live/news?severity=low&page=2,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?severity=low,2026-11-29T14:20:26.000Z,0,0,3,pages/news_severity_low_page_2.html
+https://straits.live/news?page=3,News archive · Strait of Hormuz incidents and developments | Straits,2,/news?page=2,2026-11-30T08:02:23.000Z,0,0,3,pages/news_page_3.html
+https://straits.live/news?type=strike&severity=high&page=2,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?type=strike&severity=high,2026-07-16T00:00:00.000Z,0,0,3,pages/news_type_strike_severity_high_page_2.html
+https://straits.live/news?type=strike&severity=medium&page=2,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?type=strike&severity=medium,2026-11-30T09:40:00.000Z,0,0,3,pages/news_type_strike_severity_medium_page_2.html
+https://straits.live/news?type=strike&page=3,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?type=strike&page=2,2026-11-30T06:16:00.000Z,0,0,3,pages/news_type_strike_page_3.html
+https://straits.live/news?type=ship_incident&severity=low&page=2,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?type=ship_incident&severity=low,2026-11-29T10:36:04.000Z,0,0,3,pages/news_type_ship_incident_severity_low_page_2.html
+https://straits.live/news?type=ship_incident&page=3,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?type=ship_incident&page=2,2026-11-28T13:22:38.000Z,0,0,3,pages/news_type_ship_incident_page_3.html
+https://straits.live/news?severity=high&page=3,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?severity=high&page=2,2026-04-22T00:00:00.000Z,0,0,3,pages/news_severity_high_page_3.html
+https://straits.live/news?severity=medium&page=3,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?severity=medium&page=2,2026-11-30T00:57:40.000Z,0,0,3,pages/news_severity_medium_page_3.html
+https://straits.live/news?severity=low&page=3,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?severity=low&page=2,2026-11-29T05:57:00.000Z,0,0,3,pages/news_severity_low_page_3.html
+https://straits.live/news?page=4,News archive · Strait of Hormuz incidents and developments | Straits,3,/news?page=3,2026-11-30T04:19:00.000Z,0,0,3,pages/news_page_4.html
+https://straits.live/news?type=strike&severity=medium&page=3,News archive · Strait of Hormuz incidents and developments | Straits,4,/news?type=strike&severity=medium&page=2,2026-11-29T13:36:33.000Z,0,0,3,pages/news_type_strike_severity_medium_page_3.html
+https://straits.live/news?type=strike&page=4,News archive · Strait of Hormuz incidents and developments | Straits,4,/news?type=strike&page=3,2026-11-29T21:25:49.000Z,0,0,3,pages/news_type_strike_page_4.html
+https://straits.live/news?severity=medium&page=4,News archive · Strait of Hormuz incidents and developments | Straits,4,/news?severity=medium&page=3,2026-05-04T14:00:00.000Z,0,0,3,pages/news_severity_medium_page_4.html
+https://straits.live/news?severity=low&page=4,News archive · Strait of Hormuz incidents and developments | Straits,4,/news?severity=low&page=3,2026-11-28T05:41:14.000Z,0,0,3,pages/news_severity_low_page_4.html
+https://straits.live/news?page=5,News archive · Strait of Hormuz incidents and developments | Straits,4,/news?page=4,2026-11-29T20:28:06.000Z,0,0,3,pages/news_page_5.html
+https://straits.live/news?type=strike&page=5,News archive · Strait of Hormuz incidents and developments | Straits,5,/news?type=strike&page=4,2026-07-20T00:00:00.000Z,0,0,3,pages/news_type_strike_page_5.html
+https://straits.live/news?page=6,News archive · Strait of Hormuz incidents and developments | Straits,5,/news?page=5,2026-11-29T10:28:41.000Z,0,0,3,pages/news_page_6.html
+https://straits.live/news?page=7,News archive · Strait of Hormuz incidents and developments | Straits,6,/news?page=6,2026-11-28T23:09:00.000Z,0,0,3,pages/news_page_7.html
+https://straits.live/news?page=8,News archive · Strait of Hormuz incidents and developments | Straits,7,/news?page=7,2026-11-28T10:49:02.000Z,0,0,3,pages/news_page_8.html
+https://straits.live/news?page=9,News archive · Strait of Hormuz incidents and developments | Straits,8,/news?page=8,2026-06-19T00:00:00.000Z,0,0,3,pages/news_page_9.html

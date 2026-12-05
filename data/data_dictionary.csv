@@ -1,0 +1,320 @@
+table,field,description,source_url,refresh_cadence,kind
+dim_chokepoint,(table),Chokepoint dimension with baselines,https://straits.live/api/v1/chokepoints,on change,table
+dim_chokepoint,chokepoint_key,"Chokepoint id (hormuz, malacca, cape, suez, bab-el-mandeb); join key to dim_chokepoint",https://straits.live/api/v1/chokepoints,on change,scraped
+dim_chokepoint,chokepoint,Chokepoint display name,https://straits.live/api/v1/chokepoints,on change,scraped
+dim_chokepoint,precrisis_baseline_median,Median daily transits 2025-02-28→2026-02-27 (vessels/day),https://straits.live/api/v1/chokepoints,on change,scraped
+dim_chokepoint,trailing30_baseline_median,Median of the latest 30 daily counts (vessels/day),https://straits.live/api/v1/chokepoints,on change,scraped
+dim_chokepoint,baseline_note,Caveat on what the baseline window represents,https://straits.live/api/v1/chokepoints,on change,scraped
+dim_country_profiles,(table),Importer/exporter energy exposure profiles,https://straits.live/regions/{slug},static reference,table
+dim_country_profiles,country,Country name (shared country dimension),https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,slug,Page slug,https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,oil_consumption_mbpd,"Oil consumption, million barrels/day",https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,crude_imports_mbpd,"Crude imports, million barrels/day",https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,gulf_crude_share_pct,Share of crude imports sourced from the Gulf (%),https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,hormuz_lng_dependency_pct,Share of LNG supply via Hormuz (%),https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,reserve_days,"Strategic reserve cover, days of net imports",https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,reserve_volume_mbbl,"Strategic reserve volume, million barrels",https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,reserve_volume_note,Qualifier printed next to reserve volume,https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,daily_gulf_import_value,Daily import value tied to Gulf supply (site-computed at scrape-time Brent),https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,top_suppliers,"Top suppliers, ranked, '; '-separated",https://straits.live/regions/{slug},static reference,scraped
+dim_country_profiles,source_url,Page or endpoint the row was scraped from,https://straits.live/regions/{slug},static reference,scraped
+dim_date,(table),Shared date dimension,(analyst-built),static,table
+dim_date,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",(analyst-built),static,scraped
+dim_date,year,Year,(analyst-built),static,scraped
+dim_date,month,YYYY-MM,(analyst-built),static,scraped
+dim_date,iso_week,ISO week,(analyst-built),static,scraped
+dim_date,weekday,Weekday,(analyst-built),static,scraped
+dim_date,crisis_day,Days since closure date (0 = closure),(analyst-built),static,scraped
+dim_date,phase,pre-crisis baseline / pre-closure / crisis,(analyst-built),static,scraped
+dim_port_particulars,(table),Port reference particulars,https://straits.live/ports/{slug},static reference + live counts at scrape,table
+dim_port_particulars,port_id,Port slug; join key between snap_ports and dim_port_particulars,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,port,Port name,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,country,Country name (shared country dimension),https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,lat,"Latitude, WGS84 decimal degrees",https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,lng,"Longitude, WGS84 decimal degrees",https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,port_type,Port type (World Port Source via site),https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,max_draft,"Maximum draft (m, as published)",https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,max_loa,Maximum length overall (as published),https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,repair_yard,Repair facilities,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,distance_from_hormuz_km,Straight-line distance from the strait (km),https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,pipeline_terminus,Pipeline ending at the port,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,anchored_now,Anchored vessels at scrape,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,transit_now,Moving vessels at scrape,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,description,Summary text where provided,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_port_particulars,source_url,Page or endpoint the row was scraped from,https://straits.live/ports/{slug},static reference + live counts at scrape,scraped
+dim_vessel_type,(table),Vessel-type hierarchy,(analyst-built from source docs),static,table
+dim_vessel_type,vessel_type,Vessel type; join key to dim_vessel_type,(analyst-built from source docs),static,scraped
+dim_vessel_type,parent,Parent vessel type,(analyst-built from source docs),static,scraped
+dim_vessel_type,used_in,Which sources use the type,(analyst-built from source docs),static,scraped
+fact_ais_hourly,(table),Hourly AIS presence in the strait window,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,table
+fact_ais_hourly,hour_utc,"Hour bucket start, UTC",https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,total_in_window,All AIS vessels in the window that hour,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,anchored,Vessels anchored,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,stranded,Vessels holding position (stranded rollup),https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,transiting,Vessels moving,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,stale_fix,Vessels with last fix ≥60 min old (excluded),https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,gap_carryover,Vessels re-listed after >2h absence,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,transiting_tanker,Moving tankers,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,transiting_cargo,Moving cargo vessels,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,transiting_military,Moving military vessels,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,transiting_other,Moving other vessels,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,population_tanker,All tankers in window,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,population_cargo,All cargo in window,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,population_military,All military in window,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,population_other,All other vessels in window,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,basis,AIS counting basis,https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_ais_hourly,dq_flag,Semicolon-separated data-quality flags raised by the cleaning pipeline (empty = none),https://straits.live/api/v1/stranded + /api/v1/transits-by-type,hourly; 720-hour window,scraped
+fact_briefs,(table),AI-assisted daily situation briefs published by the site,https://straits.live/api/v1/briefs,daily,table
+fact_briefs,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,summary,Brief summary paragraph,https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,bullets,Brief bullet points joined with ' || ',https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,brent_usd_bbl,"Brent front-month futures, USD/barrel",https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,brent_delta_pct,Brent change at brief time (%),https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,transits_reported,Transit count quoted in the brief,https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,transits_asof_date,Date of newest PortWatch row behind the figure,https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,transits_age_days,Age of that transit figure (days),https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,generation,How the brief was produced (ai-assisted),https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,generated_at_utc,"Brief generation time, UTC",https://straits.live/api/v1/briefs,daily,scraped
+fact_briefs,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/briefs,daily,scraped
+fact_chokepoint_daily,(table),Daily crossings at five energy chokepoints,https://straits.live/api/v1/chokepoints?history=1,daily; 90-day window,table
+fact_chokepoint_daily,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/api/v1/chokepoints?history=1,daily; 90-day window,scraped
+fact_chokepoint_daily,chokepoint_key,"Chokepoint id (hormuz, malacca, cape, suez, bab-el-mandeb); join key to dim_chokepoint",https://straits.live/api/v1/chokepoints?history=1,daily; 90-day window,scraped
+fact_chokepoint_daily,n_total,Vessel transits that day (vessels/day),https://straits.live/api/v1/chokepoints?history=1,daily; 90-day window,scraped
+fact_chokepoint_daily,pct_of_precrisis_baseline_derived,DERIVED: n_total ÷ pre-crisis baseline median × 100,https://straits.live/api/v1/chokepoints?history=1,daily; 90-day window,derived
+fact_chokepoint_daily,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/chokepoints?history=1,daily; 90-day window,scraped
+fact_event_pages,(table),Event detail pages listed in the sitemap,https://straits.live/events/{id},as published,table
+fact_event_pages,event_id,Site event id where known,https://straits.live/events/{id},as published,scraped
+fact_event_pages,category,"Event page category (Military, Maritime, Diplomatic, Closure)",https://straits.live/events/{id},as published,scraped
+fact_event_pages,title,Headline,https://straits.live/events/{id},as published,scraped
+fact_event_pages,published_utc,"Event page publish time, UTC",https://straits.live/events/{id},as published,scraped
+fact_event_pages,source_domain,Source domain shown on page,https://straits.live/events/{id},as published,scraped
+fact_event_pages,source_url,Page or endpoint the row was scraped from,https://straits.live/events/{id},as published,scraped
+fact_event_pages,matched_in_archive,True if the headline also appears in fact_events,https://straits.live/events/{id},as published,scraped
+fact_events,(table),Archive of indexed strike/incident/closure/negotiation headlines,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),table
+fact_events,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,occurred_at_utc,"Event time, UTC (earliest seen if re-timestamped)",https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,occurred_at_raw,Event time as first published,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,type,strike / ship_incident / closure / negotiation (events); vessel type (vessels),https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,severity,high / medium / low (blank = unrated),https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,title,Headline,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,description,Summary text where provided,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,source_name,Cited outlet,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,source_url,Page or endpoint the row was scraped from,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,lat,"Latitude, WGS84 decimal degrees",https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,lng,"Longitude, WGS84 decimal degrees",https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,event_id,Site event id where known,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,story_group,"DERIVED: id grouping headlines about one incident (same day+type, ≥60% title-word overlap)",https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),derived
+fact_events,is_multi_outlet_story_derived,DERIVED: story_group has >1 headline,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),derived
+fact_events,alt_occurred_at_utc,Other timestamps the same headline carried in other snapshots,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,first_seen_snapshot,First mirror snapshot (commit time) containing the row,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,n_snapshots_seen,Number of snapshots containing the row,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,origin,Which raw file the row came from,https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_events,dq_flag,Semicolon-separated data-quality flags raised by the cleaning pipeline (empty = none),https://straits.live/data/events.csv + /api/v1/events + mirror history,as indexed (live feed holds newest 60),scraped
+fact_index_10min,(table),Hormuz Index ticks,https://straits.live/data/hormuz-index.csv,10 minutes; 7-day window,table
+fact_index_10min,timestamp_utc,"Sample timestamp, UTC ISO 8601",https://straits.live/data/hormuz-index.csv,10 minutes; 7-day window,scraped
+fact_index_10min,crisis_pressure,Crisis Pressure composite (0-100),https://straits.live/data/hormuz-index.csv,10 minutes; 7-day window,scraped
+fact_index_10min,crisis_band,Crisis Pressure band label,https://straits.live/data/hormuz-index.csv,10 minutes; 7-day window,scraped
+fact_index_10min,escalation_forecast,Escalation Forecast composite (0-100),https://straits.live/data/hormuz-index.csv,10 minutes; 7-day window,scraped
+fact_index_10min,forecast_band,Escalation Forecast band label,https://straits.live/data/hormuz-index.csv,10 minutes; 7-day window,scraped
+fact_index_10min,methodology_version,Index methodology version ('a>b' = changed during the day),https://straits.live/data/hormuz-index.csv,10 minutes; 7-day window,scraped
+fact_index_daily,(table),Hormuz Index daily OHLC + mean for both composites,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,table
+fact_index_daily,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,crisis_open,Crisis Pressure at day open (0-100),https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,crisis_close,Crisis Pressure at day close (0-100),https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,crisis_min,Crisis Pressure daily min,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,crisis_max,Crisis Pressure daily max,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,crisis_mean,Crisis Pressure daily mean,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,crisis_band,Crisis Pressure band label,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,forecast_open,Escalation Forecast at open (0-100),https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,forecast_close,Escalation Forecast at close (0-100),https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,forecast_min,Escalation Forecast daily min,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,forecast_max,Escalation Forecast daily max,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,forecast_mean,Escalation Forecast daily mean,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,forecast_band,Escalation Forecast band label,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,methodology_version,Index methodology version ('a>b' = changed during the day),https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,methodology_changed_in_day,True if version changed during the day,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_index_daily,source_url,Page or endpoint the row was scraped from,https://straits.live/data/hormuz-index.csv?granularity=daily,daily,scraped
+fact_oil_daily_derived,(table),Daily rollup of oil samples (analyst-derived),https://straits.live/data/oil.csv,daily (derived),table
+fact_oil_daily_derived,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/data/oil.csv,daily (derived),scraped
+fact_oil_daily_derived,brent_close_usd_bbl,DERIVED: last Brent sample of the UTC day (USD/bbl),https://straits.live/data/oil.csv,daily (derived),derived
+fact_oil_daily_derived,wti_close_usd_bbl,DERIVED: last WTI sample of the UTC day (USD/bbl),https://straits.live/data/oil.csv,daily (derived),derived
+fact_oil_daily_derived,brent_mean_usd_bbl,DERIVED: mean Brent sample of the day (USD/bbl),https://straits.live/data/oil.csv,daily (derived),derived
+fact_oil_daily_derived,brent_min,DERIVED: min Brent sample of the day (USD/bbl),https://straits.live/data/oil.csv,daily (derived),derived
+fact_oil_daily_derived,brent_max,DERIVED: max Brent sample of the day (USD/bbl),https://straits.live/data/oil.csv,daily (derived),derived
+fact_oil_daily_derived,n_samples,Number of samples in the day,https://straits.live/data/oil.csv,daily (derived),scraped
+fact_oil_daily_derived,contract_roll_in_day,True if a contract roll occurred that day,https://straits.live/data/oil.csv,daily (derived),scraped
+fact_oil_prices,(table),Brent/WTI front-month futures samples,https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,table
+fact_oil_prices,timestamp_utc,"Sample timestamp, UTC ISO 8601",https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,timestamp_raw,Timestamp exactly as published,https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,brent_usd_bbl,"Brent front-month futures, USD/barrel",https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,wti_usd_bbl,"WTI front-month futures, USD/barrel",https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,brent_symbol,Brent contract symbol (blank before 2026-07-30),https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,wti_symbol,WTI contract symbol (blank before 2026-07-30),https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,origin,Which raw file the row came from,https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,dq_flag,Semicolon-separated data-quality flags raised by the cleaning pipeline (empty = none),https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_oil_prices,source_url,Page or endpoint the row was scraped from,https://straits.live/data/oil.csv + /api/v1/oil,best-effort hourly,scraped
+fact_status_daily,(table),Daily history of the site's one-row status snapshot,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),table
+fact_status_daily,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,as_of_utc,"As-of timestamp, UTC",https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,as_of_raw,as_of exactly as published,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,days_since_closure,Days since the strait closed (site counter),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,brent_usd,Brent at snapshot (USD/bbl),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,wti_usd,WTI at snapshot (USD/bbl),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,brent_change_24h_pct,"Brent change, % (see brent_change_source in raw)",https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,insurance_multiple,Hand-authored war-risk insurance multiple vs peacetime (×); empty when stale,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,transits_count,Newest PortWatch daily count at snapshot,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,transits_baseline,Pre-crisis baseline used by the site,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,transits_throughput_pct,transits_count ÷ baseline (%) as published,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,transits_ma7,7-day mean transits as published,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ships_transiting,AIS vessels concurrently moving in window,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ships_anchored,AIS vessels anchored in window,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ships_stranded,Vessels holding position in window incl. at berth,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ships_stranded_offshore,Stranded subset >25 km from a working port (from 2026-10-07),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ais_dark_tankers,Floor on tankers no longer received (not evasions),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ais_dark_baseline_7d,Trailing 7-day mean of ais_dark_tankers,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ais_dark_vessels_tracked,Cumulative all-time vessels tracked (do not divide by),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ais_dark_eligible_tankers,Screened tanker population (from 2026-10-16),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ais_dark_expected,Dark tankers expected at ambient rate (from 2026-10-16),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,sanctioned_in_window,Sanctions-list hulls at the last AIS join (≤12h old fixes),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,carriers_total,Carriers tracked,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,carriers_rerouting,Carriers rerouting,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,carriers_hormuz_stopped,Carriers whose Hormuz posture is 'stopped',https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,carriers_hormuz_stopped_current,…of which advisory ≤60 days old,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,tehran_toman_per_usd,"Tehran open-market USD rate, toman (series break suspected 2026-07-29; see dq_flag)",https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,tehran_rial_delta_day_pct,Rial daily change %,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,tehran_rial_delta_7d_pct,Rial 7-day change %,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,events_recent_count,Rows in the site's capped recent-events fetch (≤60),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,events_recent_stories,…grouped into stories (from 2026-10-08),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,verdict_status,Site verdict (open/restricted/closed),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,verdict_short,Short verdict text,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ais_status,AIS-based status,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,transits_asof_date,Date of newest PortWatch row behind the figure,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ships_basis,AIS counting basis (changes = series breaks),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,tehran_rate_basis,direct or cross-aed,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,brent_basis,futures or eia-spot,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,jwc_circular_date,Latest JWC listed-areas circular date,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,data_oil_source,Oil feed health at snapshot,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,data_ships_source,AIS feed health at snapshot,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,data_events_source,Events feed health at snapshot,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,insurance_figures_stale,True when insurance figures exceed the 14-day age limit,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,ships_stranded_offshore_coverage_thin,True when offshore count reads low due to thin receiver coverage,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,dq_flag,Semicolon-separated data-quality flags raised by the cleaning pipeline (empty = none),https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,source_file,Raw snapshot file used for the day,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_status_daily,source_url,Page or endpoint the row was scraped from,https://straits.live/data/status.csv (history via github.com/jasonhjohnson/strait-of-hormuz-data commits),daily (last snapshot per UTC day),scraped
+fact_transits_daily,(table),IMF PortWatch daily crossings of the Strait of Hormuz (chokepoint6),https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),table
+fact_transits_daily,date,"Calendar date, UTC (ISO 8601 YYYY-MM-DD); join key to dim_date",https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+fact_transits_daily,n_total,Vessel transits that day (vessels/day),https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+fact_transits_daily,n_tanker,Tanker transits (vessels/day),https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+fact_transits_daily,n_cargo,Cargo transits (vessels/day); = container+dry bulk+general cargo+Ro-Ro,https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+fact_transits_daily,dq_flag,Semicolon-separated data-quality flags raised by the cleaning pipeline (empty = none),https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+fact_transits_daily,ma7_derived,DERIVED: 7-day trailing mean of n_total (empty until 7 contiguous days),https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),derived
+fact_transits_daily,pct_of_precrisis_baseline_derived,DERIVED: n_total ÷ pre-crisis baseline median × 100,https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),derived
+fact_transits_daily,tanker_share_pct_derived,DERIVED: n_tanker ÷ n_total × 100,https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),derived
+fact_transits_daily,period,'pre-crisis baseline window' (≤2026-02-27) or 'crisis',https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+fact_transits_daily,provisional,True if within 3 days of scrape (PortWatch may revise),https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+fact_transits_daily,source_url,Page or endpoint the row was scraped from,https://straits.live/data/transits.csv,daily rows; IMF publishes weekly (Tue),scraped
+snap_carriers,(table),Top container carriers' Hormuz posture,https://straits.live/api/v1/carriers,"hand-authored, irregular",table
+snap_carriers,carrier,Carrier name,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,rank,Rank by TEU capacity,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,status,Status (carriers: rerouting etc.; vessels: anchored/transit),https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,hormuz_posture,Carrier's Hormuz posture,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,since,Posture start date,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,advisory_date,Advisory date,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,surcharge_usd_per_teu,"War-risk surcharge, USD/TEU",https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,vessels_trapped,Carrier vessels reported trapped,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,notes,Source notes,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,cited_source,Upstream source cited by the site,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,cited_url,Upstream source URL,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,authored_at,When a person last edited the figure,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_carriers,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/carriers,"hand-authored, irregular",scraped
+snap_gas_states,(table),US regular gasoline averages by state (AAA),https://straits.live/api/v1/gas?states=1,hourly (upstream daily),table
+snap_gas_states,state_code,US state code,https://straits.live/api/v1/gas?states=1,hourly (upstream daily),scraped
+snap_gas_states,state,US state,https://straits.live/api/v1/gas?states=1,hourly (upstream daily),scraped
+snap_gas_states,avg_price_cents,"Regular gas, cents/gal",https://straits.live/api/v1/gas?states=1,hourly (upstream daily),scraped
+snap_gas_states,avg_price_usd_gal,"Regular gas, USD/gal",https://straits.live/api/v1/gas?states=1,hourly (upstream daily),scraped
+snap_gas_states,change_7d_cents,"7-day change, cents/gal",https://straits.live/api/v1/gas?states=1,hourly (upstream daily),scraped
+snap_gas_states,as_of_utc,"As-of timestamp, UTC",https://straits.live/api/v1/gas?states=1,hourly (upstream daily),scraped
+snap_gas_states,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/gas?states=1,hourly (upstream daily),scraped
+snap_index_components,(table),Current per-component breakdown of each composite,https://straits.live/api/index,10 minutes (snapshot),table
+snap_index_components,index,Composite name,https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,component,Component key,https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,raw,Component raw input (unit varies by component),https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,score,Component score (0-100),https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,weight,Renormalised weight (stale components get 0),https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,contribution,score × weight (index points),https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,health,fresh / stale per source,https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,as_of_utc,"As-of timestamp, UTC",https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,index_value,Published composite value,https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,band,Band label,https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_index_components,confidence,Dispersion band (not a certainty score),https://straits.live/api/index,10 minutes (snapshot),scraped
+snap_kpis,(table),Headline KPI values with provenance,https://straits.live/status and /api/v1/*,snapshot at scrape,table
+snap_kpis,metric,KPI name,https://straits.live/status and /api/v1/*,snapshot at scrape,scraped
+snap_kpis,value,KPI value,https://straits.live/status and /api/v1/*,snapshot at scrape,scraped
+snap_kpis,unit,Unit,https://straits.live/status and /api/v1/*,snapshot at scrape,scraped
+snap_kpis,as_of,As-of date/time of the figure,https://straits.live/status and /api/v1/*,snapshot at scrape,scraped
+snap_kpis,source_url,Page or endpoint the row was scraped from,https://straits.live/status and /api/v1/*,snapshot at scrape,scraped
+snap_kpis,provenance,"Who produced it (site-computed, estimate, upstream)",https://straits.live/status and /api/v1/*,snapshot at scrape,scraped
+snap_kpis,note,Caveat,https://straits.live/status and /api/v1/*,snapshot at scrape,scraped
+snap_markets,(table),Prediction-market contracts on the crisis,https://straits.live/api/v1/markets,15 minutes (snapshot),table
+snap_markets,venue,Prediction-market venue,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,market_id,Contract id,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,title,Headline,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,probability,Implied probability (0-1),https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,volume,Lifetime volume (unit in volume_unit),https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,volume_unit,usd / contracts / mana,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,liquidity_usd,"Liquidity, USD (null where not reported)",https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,price_source,Kalshi price basis (trade/mid/stale-trade),https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,close_at_utc,Contract close time,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,excluded_from_index,True if the Hormuz Index ignores it,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,stale,Source stale flag,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,market_url,Contract page,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_markets,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/markets,15 minutes (snapshot),scraped
+snap_pipelines,(table),Gulf crude bypass pipelines,https://straits.live/api/v1/pipelines,"hand-authored, irregular",table
+snap_pipelines,pipeline,Pipeline name,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,origin_country,Country of origin,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,terminus,Terminal,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,capacity_bpd,"Nameplate capacity, barrels/day",https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,utilization_pct,Reported utilisation (%),https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,implied_flow_bpd_derived,DERIVED: capacity × utilisation (barrels/day),https://straits.live/api/v1/pipelines,"hand-authored, irregular",derived
+snap_pipelines,utilization_as_of,Date of utilisation figure,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,status,Status (carriers: rerouting etc.; vessels: anchored/transit),https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,notes,Source notes,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,cited_source,Upstream source cited by the site,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,cited_url,Upstream source URL,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_pipelines,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/pipelines,"hand-authored, irregular",scraped
+snap_ports,(table),Live AIS counts near regional ports,https://straits.live/api/v1/ports,~30 min (snapshot),table
+snap_ports,port_id,Port slug; join key between snap_ports and dim_port_particulars,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,port,Port name,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,context,Port description from source,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,lat,"Latitude, WGS84 decimal degrees",https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,lng,"Longitude, WGS84 decimal degrees",https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,total,Vessels within port radius,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,anchored,Vessels anchored,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,transit,Vessels moving within port radius,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,tankers,Tankers within radius,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,cargo,Cargo vessels within radius,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,congestion,Anchored + stopped (at least),https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,stale_fix,Vessels with last fix ≥60 min old (excluded),https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,degraded,Feed degraded flag,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,as_of_utc,"As-of timestamp, UTC",https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_ports,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/ports,~30 min (snapshot),scraped
+snap_vessel_positions,(table),AIS vessel positions embedded in the /live page,https://straits.live/live,~20 min (snapshot at scrape),table
+snap_vessel_positions,mmsi,Maritime Mobile Service Identity,https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,name,Vessel name as broadcast,https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,type,strike / ship_incident / closure / negotiation (events); vessel type (vessels),https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,status,Status (carriers: rerouting etc.; vessels: anchored/transit),https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,lat,"Latitude, WGS84 decimal degrees",https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,lng,"Longitude, WGS84 decimal degrees",https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,fix_age_min,Minutes since last position fix,https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,status_basis,How status was determined (measured / stale-fix …),https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,updated_at_utc,Feed update time,https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessel_positions,flag_derived,"DERIVED: flag state from MMSI MID prefix (ITU table, analyst-supplied); blank if unknown",https://straits.live/live,~20 min (snapshot at scrape),derived
+snap_vessel_positions,source_url,Page or endpoint the row was scraped from,https://straits.live/live,~20 min (snapshot at scrape),scraped
+snap_vessels_by_type,(table),Live AIS vessel counts by type,https://straits.live/api/v1/vessels,~30 min (snapshot),table
+snap_vessels_by_type,vessel_type,Vessel type; join key to dim_vessel_type,https://straits.live/api/v1/vessels,~30 min (snapshot),scraped
+snap_vessels_by_type,live_ais_count,Vessels on live AIS,https://straits.live/api/v1/vessels,~30 min (snapshot),scraped
+snap_vessels_by_type,sanctioned_count,Sanctions-list vessels on AIS,https://straits.live/api/v1/vessels,~30 min (snapshot),scraped
+snap_vessels_by_type,as_of_utc,"As-of timestamp, UTC",https://straits.live/api/v1/vessels,~30 min (snapshot),scraped
+snap_vessels_by_type,source_url,Page or endpoint the row was scraped from,https://straits.live/api/v1/vessels,~30 min (snapshot),scraped

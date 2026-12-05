@@ -1,0 +1,10 @@
+vessel_type,parent,used_in
+total,,PortWatch
+tanker,total,"PortWatch, AIS"
+cargo,total,"PortWatch, AIS"
+container,cargo,PortWatch latest only
+dry_bulk,cargo,PortWatch latest only
+general_cargo,cargo,PortWatch latest only
+roro,cargo,PortWatch latest only
+military,total,AIS
+other,total,AIS
