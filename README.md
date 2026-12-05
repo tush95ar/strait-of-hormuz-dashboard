@@ -2,8 +2,10 @@
 
 A multi-page interactive dashboard built from data scraped from **https://straits.live/data** and everything it links to, crawled 2026-12-01.
 
+**Live dashboard:** https://tush95ar.github.io/strait-of-hormuz-dashboard/ · **Walkthrough deck:** [Strait_of_Hormuz_Dashboard_Walkthrough.pdf](Strait_of_Hormuz_Dashboard_Walkthrough.pdf)
+
 ## Run it
-Open **`dashboard.html`** in any modern browser. It is a single file with all data embedded, so no server or build step is needed. Plotly and its base-map outline load from `cdn.plot.ly`, so the first open needs an internet connection.
+Open the live link above, or download **`dashboard.html`** and open it in any modern browser. It is a single file with all data embedded, so no server or build step is needed. Plotly and its base-map outline load from `cdn.plot.ly`, so the first open needs an internet connection.
 
 Pages:
 - Executive Overview
