@@ -200,25 +200,25 @@
  {
   "table": "snap_vessel_positions",
   "check": "vessel positions parsed from /live",
-  "n": 1244,
+  "n": 1242,
   "detail": ""
  },
  {
   "table": "snap_vessel_positions",
   "check": "vessels with no decodable flag (MID not in table / invalid MMSI)",
-  "n": 1244,
+  "n": 1242,
   "detail": ""
  },
  {
   "table": "snap_vessel_positions",
   "check": "vessel IDs anonymised by the source (no MMSI or name published; flags cannot be derived)",
-  "n": 1244,
+  "n": 1242,
   "detail": "the /live page replaced MMSIs with opaque tokens; not reversed"
  },
  {
   "table": "snap_vessel_positions",
   "check": "positions with stale fix (\u226560 min)",
-  "n": 278,
+  "n": 276,
   "detail": ""
  },
  {
