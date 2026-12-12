@@ -1,5 +1,5 @@
 {
- "run_at_utc": "2026-12-12T00:37:24Z",
+ "run_at_utc": "2026-12-12T01:05:30Z",
  "user_agent": "strait-of-hormuz-dashboard-refresh/1.0 (+https://github.com/tush95ar/strait-of-hormuz-dashboard)",
  "robots_group": "*",
  "mirror_last_commit_utc": "2026-12-11T14:34:39Z",
@@ -9,7 +9,7 @@
    "file": "github mirror",
    "mode": "mirror",
    "as_of": "2026-12-11T14:34:39Z",
-   "note": "22 new history snapshots"
+   "note": "0 new history snapshots"
   },
   {
    "file": "data_transits.csv.csv",
@@ -141,7 +141,7 @@
    "file": "api_v1_chokepoints_history_1.json",
    "mode": "status-bundle",
    "as_of": "2026-12-06",
-   "note": "5 new chokepoint-days appended to stored history"
+   "note": "0 new chokepoint-days appended to stored history"
   },
   {
    "file": "api_v1_briefs_limit_120.json",
@@ -206,115 +206,115 @@
   {
    "file": "/live",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/strait-of-hormuz",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/bandar-abbas",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/fujairah",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/jask",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/jebel-ali",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/khor-fakkan",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/ras-laffan",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/sohar",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/ports/yanbu",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/australia",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/china",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/european-union",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/india",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/japan",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/middle-east",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/south-korea",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/southeast-asia",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   },
   {
    "file": "/regions/united-states",
    "mode": "page",
-   "as_of": "2026-12-12T00:37:24Z",
+   "as_of": "2026-12-12T01:05:30Z",
    "note": "fetched"
   }
  ]
