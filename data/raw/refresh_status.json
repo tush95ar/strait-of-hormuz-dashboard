@@ -1,0 +1,321 @@
+{
+ "run_at_utc": "2026-12-12T00:37:24Z",
+ "user_agent": "strait-of-hormuz-dashboard-refresh/1.0 (+https://github.com/tush95ar/strait-of-hormuz-dashboard)",
+ "robots_group": "*",
+ "mirror_last_commit_utc": "2026-12-11T14:34:39Z",
+ "site_status_as_of": "2026-12-11T14:32:07.397Z",
+ "sources": [
+  {
+   "file": "github mirror",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "22 new history snapshots"
+  },
+  {
+   "file": "data_transits.csv.csv",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/transits.csv"
+  },
+  {
+   "file": "data_oil.csv.csv",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/oil.csv"
+  },
+  {
+   "file": "data_hormuz-index.csv.csv",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/hormuz-index.csv"
+  },
+  {
+   "file": "data_hormuz-index.csv_granularity_daily.csv",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/hormuz-index-daily.csv"
+  },
+  {
+   "file": "data_status.csv.csv",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/status.csv"
+  },
+  {
+   "file": "data_events.csv.csv",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/events.csv"
+  },
+  {
+   "file": "status.json",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/status.json"
+  },
+  {
+   "file": "api_index_history_30d.json",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/hormuz-index.json"
+  },
+  {
+   "file": "api_v1_transits_history_1_limit_365.json",
+   "mode": "mirror",
+   "as_of": "2026-12-11T14:34:39Z",
+   "note": "mirror data/transits.json"
+  },
+  {
+   "file": "api_v1_carriers.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-06T12:00:36.234Z",
+   "note": "rebuilt from /status bundle (mirror)"
+  },
+  {
+   "file": "api_v1_pipelines.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-11T14:32:07.397Z",
+   "note": "rebuilt from /status bundle (mirror)"
+  },
+  {
+   "file": "api_v1_insurance.json",
+   "mode": "status-bundle",
+   "as_of": "2026-10-07T00:00:00.000Z",
+   "note": "rebuilt from /status bundle (mirror)"
+  },
+  {
+   "file": "api_v1_trade-impact.json",
+   "mode": "status-bundle",
+   "as_of": "2026-05-05T00:00:00.000Z",
+   "note": "rebuilt from /status bundle (mirror)"
+  },
+  {
+   "file": "api_v1_jwc.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-11T12:00:57.199Z",
+   "note": "rebuilt from /status bundle (mirror)"
+  },
+  {
+   "file": "api_v1_spr.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-04",
+   "note": "latest SPR level from /status; source labels kept"
+  },
+  {
+   "file": "api_v1_iran-rate.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-11T14:09:10.701Z",
+   "note": "rebuilt from /status bundle (mirror)"
+  },
+  {
+   "file": "api_v1_markets_limit_50.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-11T14:32:07.397Z",
+   "note": "top 10 contracts carried in /status (the full list is on a blocked endpoint)"
+  },
+  {
+   "file": "api_v1_events_limit_200.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-11T14:32:07.397Z",
+   "note": "newest headlines in /status; the archive comes from the mirror's events.csv history"
+  },
+  {
+   "file": "api_v1_ais-gaps.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:30:38.521Z",
+   "note": "site's AIS-gap feed is stale or empty today"
+  },
+  {
+   "file": "api_v1_sanctioned-vessels.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:42:46.486Z",
+   "note": "site's AIS feed is stale or empty today"
+  },
+  {
+   "file": "api_v1_oil_limit_2000.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-11T14:24:10.107Z",
+   "note": "tail of mirror oil.csv"
+  },
+  {
+   "file": "api_v1_chokepoints_history_1.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-06",
+   "note": "5 new chokepoint-days appended to stored history"
+  },
+  {
+   "file": "api_v1_briefs_limit_120.json",
+   "mode": "status-bundle",
+   "as_of": "2026-12-11T12:01:07.217Z",
+   "note": "brief for 2026-12-11 merged into stored archive"
+  },
+  {
+   "file": "api_v1_stranded_limit_720.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:00:00.000Z",
+   "note": "hourly AIS presence: /api/v1/stranded is blocked for crawlers"
+  },
+  {
+   "file": "api_v1_transits-by-type_limit_720.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:00:00.000Z",
+   "note": "hourly AIS by type: /api/v1/transits-by-type is blocked for crawlers"
+  },
+  {
+   "file": "api_v1_ports.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:30:38.910Z",
+   "note": "port AIS counts: /api/v1/ports is blocked; port pages refresh particulars"
+  },
+  {
+   "file": "api_v1_vessels.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:35:13.280Z",
+   "note": "vessel counts by type: /api/v1/vessels is blocked"
+  },
+  {
+   "file": "api_v1_vessels_flagged_1.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:45:19.357Z",
+   "note": "sanctioned counts by type: /api/v1/vessels is blocked"
+  },
+  {
+   "file": "api_v1_gas_states_1.json",
+   "mode": "carried-forward",
+   "as_of": "2026-12-01T03:00:36.119Z",
+   "note": "per-state gas prices: /api/v1/gas is blocked"
+  },
+  {
+   "file": "api_v1_cushing.json",
+   "mode": "carried-forward",
+   "as_of": "2026-11-20",
+   "note": "Cushing stocks: /api/v1/cushing is blocked"
+  },
+  {
+   "file": "api_v1_hormuz-snapshot.json",
+   "mode": "carried-forward",
+   "as_of": "2026-08-28T13:22:02.923Z",
+   "note": "retired feed"
+  },
+  {
+   "file": "api_v1_cape-snapshot.json",
+   "mode": "carried-forward",
+   "as_of": "2026-08-28T08:11:00.812Z",
+   "note": "retired feed"
+  },
+  {
+   "file": "/live",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/strait-of-hormuz",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/bandar-abbas",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/fujairah",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/jask",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/jebel-ali",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/khor-fakkan",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/ras-laffan",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/sohar",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/ports/yanbu",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/australia",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/china",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/european-union",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/india",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/japan",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/middle-east",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/south-korea",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/southeast-asia",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  },
+  {
+   "file": "/regions/united-states",
+   "mode": "page",
+   "as_of": "2026-12-12T00:37:24Z",
+   "note": "fetched"
+  }
+ ]
+}

@@ -32,7 +32,7 @@
  {
   "table": "fact_oil_prices",
   "check": "rows only in /api/v1/oil (not yet in cached CSV), appended",
-  "n": 2,
+  "n": 0,
   "detail": ""
  },
  {
@@ -74,7 +74,7 @@
  {
   "table": "fact_status_daily",
   "check": "duplicate snapshots (same as_of) removed",
-  "n": 0,
+  "n": 1,
   "detail": ""
  },
  {
@@ -99,12 +99,12 @@
   "table": "fact_status_daily",
   "check": "implied closure date (as_of - days_since_closure), modal",
   "n": 0,
-  "detail": "2026-03-01; distribution={'2026-03-01': 151, '2026-02-28': 7}"
+  "detail": "2026-03-01; distribution={'2026-03-01': 161, '2026-02-28': 7}"
  },
  {
   "table": "fact_status_daily",
   "check": "ships_basis_missing",
-  "n": 30,
+  "n": 32,
   "detail": ""
  },
  {
@@ -134,31 +134,31 @@
  {
   "table": "fact_status_daily",
   "check": "insurance_missing_or_stale",
-  "n": 40,
+  "n": 50,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "mirror snapshots unioned",
-  "n": 162,
+  "n": 173,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "unique event rows after exact-key dedup",
-  "n": 6359,
+  "n": 6834,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "story groups (derived, same day+type+title overlap)",
-  "n": 4164,
+  "n": 4443,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "rows not geolocated (lat/lng empty, as documented)",
-  "n": 6342,
+  "n": 6817,
   "detail": ""
  },
  {
@@ -170,7 +170,7 @@
  {
   "table": "fact_events",
   "check": "headlines re-timestamped between snapshots (earliest kept)",
-  "n": 37,
+  "n": 39,
   "detail": ""
  },
  {
@@ -200,19 +200,25 @@
  {
   "table": "snap_vessel_positions",
   "check": "vessel positions parsed from /live",
-  "n": 1174,
+  "n": 1248,
   "detail": ""
  },
  {
   "table": "snap_vessel_positions",
   "check": "vessels with no decodable flag (MID not in table / invalid MMSI)",
-  "n": 64,
+  "n": 1248,
   "detail": ""
  },
  {
   "table": "snap_vessel_positions",
+  "check": "vessel IDs anonymised by the source (no MMSI or name published; flags cannot be derived)",
+  "n": 1248,
+  "detail": "the /live page replaced MMSIs with opaque tokens; not reversed"
+ },
+ {
+  "table": "snap_vessel_positions",
   "check": "positions with stale fix (\u226560 min)",
-  "n": 287,
+  "n": 302,
   "detail": ""
  },
  {
@@ -224,7 +230,7 @@
  {
   "table": "fact_event_pages",
   "check": "event pages whose headline is also in the events archive",
-  "n": 142,
+  "n": 137,
   "detail": "of 200 pages"
  }
 ]

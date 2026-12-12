@@ -311,6 +311,7 @@ snap_vessel_positions,fix_age_min,Minutes since last position fix,https://strait
 snap_vessel_positions,status_basis,How status was determined (measured / stale-fix …),https://straits.live/live,~20 min (snapshot at scrape),scraped
 snap_vessel_positions,updated_at_utc,Feed update time,https://straits.live/live,~20 min (snapshot at scrape),scraped
 snap_vessel_positions,flag_derived,"DERIVED: flag state from MMSI MID prefix (ITU table, analyst-supplied); blank if unknown",https://straits.live/live,~20 min (snapshot at scrape),derived
+snap_vessel_positions,id_anonymised,"True when the source published an opaque token instead of the vessel's MMSI, so no flag can be derived",https://straits.live/live,~20 min (snapshot at scrape),scraped
 snap_vessel_positions,source_url,Page or endpoint the row was scraped from,https://straits.live/live,~20 min (snapshot at scrape),scraped
 snap_vessels_by_type,(table),Live AIS vessel counts by type,https://straits.live/api/v1/vessels,~30 min (snapshot),table
 snap_vessels_by_type,vessel_type,Vessel type; join key to dim_vessel_type,https://straits.live/api/v1/vessels,~30 min (snapshot),scraped
