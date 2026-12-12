@@ -572,9 +572,6 @@ for c in countries:
 strait_pt = json.load(open(os.path.join(OUT, "ref_strait_point.json"))) if os.path.exists(os.path.join(OUT, "ref_strait_point.json")) else None
 dq("snap_vessel_positions", "vessel positions parsed from /live", len(vessels))
 dq("snap_vessel_positions", "vessels with no decodable flag (MID not in table / invalid MMSI)", sum(1 for v in vessels if not v["flag_derived"]))
-n_anon = sum(1 for v in vessels if v.get("id_anonymised") == "True")
-dq("snap_vessel_positions", "vessel IDs anonymised by the source (no MMSI or name published; flags cannot be derived)", n_anon,
-   "the /live page replaced MMSIs with opaque tokens; not reversed" if n_anon else "")
 dq("snap_vessel_positions", "positions with stale fix (≥60 min)", sum(1 for v in vessels if (v["fix_age_min"] or 0) >= 60))
 dq("dim_port_particulars", "ports without coordinates", sum(1 for p in port_part if p["lat"] is None))
 ev_pages = opt_csv("fact_event_pages")
@@ -609,7 +606,6 @@ pages_index = read_csv(os.path.join(RAW, "pages_index.csv")) if os.path.exists(o
 manifest = read_csv(os.path.join(RAW, "crawl_manifest.csv")) if os.path.exists(os.path.join(RAW, "crawl_manifest.csv")) else []
 linkgraph = read_csv(os.path.join(RAW, "link_graph.csv")) if os.path.exists(os.path.join(RAW, "link_graph.csv")) else []
 external = read_csv(os.path.join(RAW, "external_links.csv")) if os.path.exists(os.path.join(RAW, "external_links.csv")) else []
-refresh = json.load(open(os.path.join(RAW, "refresh_status.json"))) if os.path.exists(os.path.join(RAW, "refresh_status.json")) else None
 dictionary = read_csv(os.path.join(ROOT, "data", "data_dictionary.csv")) if os.path.exists(os.path.join(ROOT, "data", "data_dictionary.csv")) else []
 
 
@@ -642,7 +638,6 @@ bundle = dict(
     vessels_by_type=read_csv(os.path.join(OUT, "snap_vessels_by_type.csv")), retired_feeds=retired,
     insurance=ins["insurance"], trade_impact=ti["tradeImpact"], ais_gaps={k: ag[k] for k in ("count", "baseline7d", "eligibleTankers", "ambientDarkRate", "expectedDarkTankers", "stratifiedZ")},
     vessels=vessels, port_particulars=port_part, countries=countries, strait_point=strait_pt,
-    refresh=refresh,
     dq=DQ, manifest=manifest, pages=pages_index, linkgraph=linkgraph, external=external, dictionary=dictionary,
 )
 json.dump(bundle, open(os.path.join(OUT, "dashboard_data.json"), "w"), separators=(",", ":"), default=str)

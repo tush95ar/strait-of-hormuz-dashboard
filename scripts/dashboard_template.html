@@ -190,11 +190,6 @@ function setRange(a, b) {
   a = a < DMIN ? DMIN : a; b = b > DMAX ? DMAX : b; if (a > b) return;
   ST.from = a; ST.to = b; syncFilters(); renderAll(); announce(`Date range set to ${a} to ${b}`);
 }
-const FEED_LABEL = {'api_v1_stranded_limit_720.json':'Hourly AIS presence', 'api_v1_transits-by-type_limit_720.json':'Hourly AIS by vessel type',
-  'api_v1_ports.json':'Port AIS counts', 'api_v1_vessels.json':'Vessel counts by type', 'api_v1_vessels_flagged_1.json':'Sanctioned vessels by type',
-  'api_v1_gas_states_1.json':'US gas prices by state', 'api_v1_cushing.json':'Cushing crude stocks', 'api_v1_ais-gaps.json':'AIS-dark tankers',
-  'api_v1_sanctioned-vessels.json':'Sanctioned hulls in window', '/live':'Live vessel positions (map)', 'api_v1_markets_limit_50.json':'Prediction markets'};
-const carried = () => !B.refresh ? [] : B.refresh.sources.filter(x => x.mode === 'carried-forward' && !/retired/.test(x.note));
 const announce = m => { document.getElementById('live').textContent = m; };
 
 // ---------- pages ----------
@@ -356,9 +351,6 @@ R.overview = el => {
   if (/STALE/.test(k.insurance_multiple.note)) al.push(['warning','!',`War-risk insurance multiple (${k.insurance_multiple.value}×) is a hand-authored figure dated ${String(k.insurance_multiple.as_of).slice(0,10)}; the site marks it stale and has dropped it from the Crisis Pressure index.`]);
   if (/coverage thin/.test(k.ships_stranded_offshore.note||'')) al.push(['warning','!','Offshore stranded count is flagged "coverage thin" by the site: it may read low because receivers are sparse, not because ships left.']);
   B.retired_feeds.forEach(r => al.push(['info','i',`Feed "${r.feed}" is retired (last data ${r.as_of.slice(0,10)}); excluded from all figures.`]));
-  const cf = carried();
-  if (cf.length) al.push(['info','i',`${cf.length} panels show older data, kept from the last refresh that could reach them: ` +
-    cf.map(x => `${FEED_LABEL[x.file] || x.file}${x.as_of ? ' (as of ' + String(x.as_of).slice(0,10) + ')' : ''}`).join('; ') + '. Details on the Sources page.']);
   const colr = {critical:'--critical', serious:'--serious', warning:'--warning', info:'--muted'};
   document.getElementById('alerts').innerHTML = al.map(a => `<div class="alert"><span class="ic" style="color:var(${colr[a[0]]})" aria-label="${a[0]}">${a[1]}</span><span><b>${a[0][0].toUpperCase()+a[0].slice(1)}:</b> ${esc(a[2])}</span></div>`).join('');
   const rows = [['transits_total','avg'],['brent_close','avg'],['crisis_pressure','avg'],['escalation_forecast','avg'],['ships_stranded_offshore','avg'],
@@ -463,11 +455,9 @@ R.vessels = el => {
     plot('sanc', [{x:sd.map(r=>r.date), y:sd.map(r=>r.sanctioned_in_window), type:'bar', marker:{color:S(1)}, name:'sanctioned', hovertemplate:'%{y}'}],
       L({xaxis:{type:'date'}, yaxis:{title:{text:'vessels'}}, showlegend:false}));
   }
-  const anon = (B.vessels||[]).length && (B.vessels||[]).every(v => String(v.id_anonymised) === 'True');
   const fc = {}; (B.vessels||[]).filter(v=>ST.vtype.includes(v.type)).forEach(v => { const f=v.flag_derived||'Unknown MID'; fc[f]=(fc[f]||0)+1; });
   const top = Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,15).reverse();
-  if (anon) empty('flags', 'Flag states are unavailable for this snapshot: straits.live now publishes anonymised vessel IDs instead of MMSI numbers, so flags cannot be derived.');
-  else plot('flags', [{y:top.map(t=>t[0]), x:top.map(t=>t[1]), type:'bar', orientation:'h', marker:{color:top.map(t=>t[0]===ST.country?S(2):S(1))}, hovertemplate:'%{y}: %{x} vessels<extra></extra>'}],
+  plot('flags', [{y:top.map(t=>t[0]), x:top.map(t=>t[1]), type:'bar', orientation:'h', marker:{color:top.map(t=>t[0]===ST.country?S(2):S(1))}, hovertemplate:'%{y}: %{x} vessels<extra></extra>'}],
     {...L({xaxis:{title:{text:'vessels in snapshot'}}, yaxis:{type:'category'}, margin:{l:150,r:10,t:10,b:36}, showlegend:false, _nofocus:true}), hovermode:'closest'},
     ev => { const c = ev.points[0].y; ST.country = ST.country===c ? '' : c; syncFilters(); renderAll(); });
   const P = B.ports.map(p => ({...p, country:(B.port_particulars||[]).find(q=>q.port_id===p.port_id)?.country||''})).filter(p=>!ST.country||p.country===ST.country);
@@ -816,11 +806,6 @@ R.sources = el => {
   el.innerHTML = `<h2>Sources & Methodology</h2>
   <p class="lede">Scraped ${esc(B.scraped_at_utc)} (site status as-of) · bundle built ${esc(B.generated_at_utc)} · ${fmt(ok.length)} successful fetches, ${fmt(blocked.length)} skipped/blocked, ${fmt(pages.length)} HTML pages parsed. Crawler identifies as <code>Claude-User</code> and follows that group in robots.txt; ~1 req/s with backoff. Paid <code>/api/premium/*</code> endpoints (x402/USDC) were not fetched.</p>
   <div class="grid">
-   ${B.refresh ? `<div class="card c12"><h3>Data freshness: automated daily refresh</h3>
-     <p class="sub">Last run ${esc(B.refresh.run_at_utc)} as <code>${esc(B.refresh.user_agent)}</code>, following robots.txt rules for generic crawlers (which close /data/, /api/ and /status).
-     Source: the site’s official data mirror (last updated ${esc(B.refresh.mirror_last_commit_utc)}) plus crawler-allowed pages. Inputs marked “carried-forward” keep their last value until a full manual refresh.</p>
-     <div class="tablewrap" style="max-height:360px"><table><tr><th>Input</th><th>How refreshed</th><th>As of</th><th>Note</th></tr>
-     ${B.refresh.sources.map(x=>`<tr><td>${esc(FEED_LABEL[x.file] || x.file)}</td><td>${x.mode==='carried-forward'?'<span class="status"><span class="dot" style="background:var(--warning)"></span>! carried forward</span>':esc(x.mode)}</td><td>${esc(String(x.as_of||'').slice(0,16).replace('T',' '))}</td><td class="ink2">${esc(x.note)}</td></tr>`).join('')}</table></div></div>` : ''}
    <div class="card c6"><h3>Data-quality findings</h3><p class="sub">From the cleaning pipeline (data/clean/dq_findings.json)</p><div class="tablewrap" style="max-height:420px"><table>
      <tr><th>Table</th><th>Check</th><th class="num">n</th><th>Detail</th></tr>${dq.map(d=>`<tr><td>${esc(d.table)}</td><td>${esc(d.check)}</td><td class="num">${esc(d.n)}</td><td class="ink2">${esc(String(d.detail).slice(0,220))}</td></tr>`).join('')}</table></div></div>
    <div class="card c6"><h3>Methodology notes</h3><ul class="ink2">
@@ -854,9 +839,7 @@ function render(id) {
   catch (e) { console.error(e); el.innerHTML = `<div class="card"><b>This page failed to render:</b> ${esc(e.message)}</div>`; }
 }
 function renderAll() { render(ST.page); }
-document.getElementById('hdrSub').textContent = B.refresh
-  ? `Auto-refreshed ${B.refresh.run_at_utc.slice(0,16).replace('T',' ')} UTC from straits.live’s data mirror · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`
-  : `Data scraped from straits.live · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`;
+document.getElementById('hdrSub').textContent = `Data scraped from straits.live · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`;
 document.getElementById('verdictBadge').innerHTML = `<span class="status" title="Site verdict"><span class="dot" style="background:var(--critical)"></span>✕ Strait: ${esc(B.verdict.short)} (${esc(B.verdict.status)})</span>`;
 syncFilters();
 go(ST.page);

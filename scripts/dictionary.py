@@ -118,7 +118,6 @@ F = {  # generic field descriptions (table-specific overrides below use 'table.f
     "weekday": "Weekday", "crisis_day": "Days since closure date (0 = closure)", "phase": "pre-crisis baseline / pre-closure / crisis",
     "category": "Event page category (Military, Maritime, Diplomatic, Closure)", "published_utc": "Event page publish time, UTC", "source_domain": "Source domain shown on page",
     "matched_in_archive": "True if the headline also appears in fact_events",
-    "id_anonymised": "True when the source published an opaque token instead of the vessel's MMSI, so no flag can be derived",
 }
 rows, missing = [], []
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "clean", "*.csv"))):

@@ -103,7 +103,6 @@ if i >= 0:
         vessels.append(dict(mmsi=p.get("mmsi"), name=p.get("name"), type=p.get("type"), status=p.get("status"),
                             lat=p.get("lat"), lng=p.get("lng"), fix_age_min=p.get("fixAgeMin"), status_basis=p.get("statusBasis"),
                             updated_at_utc=p.get("updatedAt"), flag_derived=flag(p.get("mmsi")),
-                            id_anonymised=not re.fullmatch(r"\d{9}", str(p.get("mmsi") or "")),
                             source_url=SITE + "/live (embedded positions payload)"))
 write("snap_vessel_positions", vessels)
 
