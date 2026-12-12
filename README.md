@@ -49,6 +49,13 @@ This takes about 10 minutes at ~1 request/second. `sh refresh.sh --no-html` refr
 | Build shareable page | `scripts/build_publish.py` | `publish/index.html` + `publish/data.json` (published at https://claude.ai/artifact/977gwyLZJq11MrkMq2ERuH; Plotly from jsDelivr, CSV export copies to the clipboard instead of downloading) |
 | Reconcile | `scripts/qa_reconcile.py` | `data/qa_reconciliation.md` (non-zero exit on any unexplained mismatch) |
 
+## Live mode
+On the GitHub Pages site the dashboard is live while it is open:
+- **Live figures.** It fetches straits.live’s free `/status` bundle when the page loads and every 5 minutes while the tab is visible (the site documents this API as CORS-open and keyless, with a 60-second cache). The Overview’s headline cards switch to the current values and are tagged **live**; trend lines and history still come from the daily build. A header badge shows **Live · updated HH:MM UTC**, or says the live feed is unavailable and the snapshot is shown instead.
+- **Live Ships page.** An embedded live AIS map from [VesselFinder](https://www.vesselfinder.com) (its free “Embed map” service), centred on the Strait, beside straits.live’s live counts: ships moving and holding position, vessels by type, port congestion, the last 48 hours of hourly presence, the newest headlines and the site’s feed health. The map loads from vesselfinder.com only when this page is opened, and VesselFinder receives the page’s address, as with its standard embed code. VesselFinder and straits.live use different receiver networks, so their counts can differ.
+
+The downloaded `dashboard.html` behaves the same when opened from a web server; opened as a local file it shows the snapshot. The claude.ai copy (`publish/`) cannot reach other sites, so it shows the snapshot and links to the live map instead.
+
 ## Automatic daily refresh
 The live site updates itself every day. [`.github/workflows/refresh.yml`](.github/workflows/refresh.yml) runs at 16:30 UTC, about two hours after straits.live updates its data mirror, and can also be started from the **Actions** tab (**Daily data refresh → Run workflow**). Each run:
 
