@@ -1,5 +1,15 @@
 <title>Strait of Hormuz Crisis Analytics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Interactive dashboard of the Strait of Hormuz crisis: daily transits, live ship positions, oil, risk and incidents, built from straits.live data and refreshed daily.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Strait of Hormuz Crisis Analytics">
+<meta property="og:description" content="Interactive dashboard of the Strait of Hormuz crisis: daily transits, live ship positions, oil, risk and incidents, built from straits.live data and refreshed daily.">
+<meta property="og:url" content="https://tush95ar.github.io/strait-of-hormuz-dashboard/">
+<meta property="og:image" content="https://tush95ar.github.io/strait-of-hormuz-dashboard/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%232a78d6%22/%3E%3Cpath%20d%3D%22M5%2019c3.2-2.4%205.6-2.4%208.8%200s5.6%202.4%208.8%200%204.4-1.8%204.4-1.8%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M9%2013.5h9.5l-1.8%202.6H11z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M13.6%208.5v5%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/plotly.js@2.35.2/dist/plotly.min.js" charset="utf-8"></script>
 <script src="https://cdn.jsdelivr.net/npm/plotly.js@2.35.2/dist/plotly-geo-assets.js" charset="utf-8"></script>
 <style>
@@ -13,7 +23,10 @@
   --focus:#2a78d6;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:root{--display:"Space Grotesk","Inter",system-ui,sans-serif}
+h2,.brand .t1,.kpi .v{font-family:var(--display)}
+table,.lcount,.kpi,.num,td.num{font-variant-numeric:tabular-nums}
 a{color:var(--s1)}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
@@ -69,26 +82,33 @@ input[type=date],select,input[type=search],input[type=text]{font:inherit;font-si
 nav{display:flex;gap:2px;padding:0 12px;overflow-x:auto;border-top:1px solid var(--border);background:var(--surface)}
 nav button{font:inherit;font-size:13px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink-2);padding:8px 10px;cursor:pointer;white-space:nowrap}
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--s1);font-weight:600}
-main{padding-block:16px;max-width:1500px;margin:0 auto}
+nav .ngroup{align-self:center;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:0 4px 0 14px;white-space:nowrap}
+nav .ngroup:first-child{padding-left:4px}
+nav .ngroup:not(:first-child){border-left:1px solid var(--border);margin-left:6px}
+main{padding-block:20px 28px;max-width:1500px;margin:0 auto}
 .page{display:none}.page.active{display:block}
-h2{font-size:22px;margin:4px 0 4px;letter-spacing:-.01em}
+h2{font-size:26px;font-weight:600;margin:2px 0 6px;letter-spacing:-.015em}
 .lede{color:var(--ink-2);margin:0 0 14px;max-width:110ch}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-width:0}
-.card h3{font-size:14px;margin:0 0 2px;font-weight:600}
-.card .sub{font-size:12px;color:var(--ink-2);margin:0 0 6px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;min-width:0;box-shadow:0 1px 2px rgba(11,11,11,.04)}
+.card h3{font-size:14.5px;margin:0 0 4px;font-weight:600;letter-spacing:-.005em}
+.card .sub{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.45}
 .c12{grid-column:span 12}.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}
 @media (max-width:1100px){.c8,.c6,.c4{grid-column:span 12}.c3{grid-column:span 6}}
 @media (max-width:640px){.c3{grid-column:span 12}}
 .chart{width:100%;height:340px}.chart.tall{height:440px}.chart.short{height:240px}
-.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-bottom:14px}
-.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.kpi:hover{background:var(--surface-2)}
-.kpi .k{font-size:12px;color:var(--ink-2)}
-.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.01em}
-.kpi .u{font-size:12px;color:var(--ink-2);font-weight:400}
-.kpi .d{font-size:12px;color:var(--ink-2)}
-.kpi .spark{height:38px;margin-top:4px}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-bottom:18px}
+.kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;min-height:156px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px 54px;cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 1px 2px rgba(11,11,11,.04);transition:border-color .15s,box-shadow .15s}
+.kpi:hover{border-color:var(--s1);box-shadow:0 4px 14px rgba(42,120,214,.10)}
+.kpi .k{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.kpi .flags{display:inline-flex;gap:6px;align-items:center;flex:none}
+.kpi .v{font-size:30px;font-weight:600;line-height:1.15;letter-spacing:-.015em;margin-top:6px}
+.kpi .u{font-family:"Inter",system-ui,sans-serif;font-size:12.5px;color:var(--ink-2);font-weight:400;margin-left:4px;letter-spacing:0}
+.kpi .delta{font-size:12px;font-weight:500;color:var(--ink-2)}
+.kpi .d{font-size:11.5px;color:var(--muted);line-height:1.4}
+.kpi .spark{position:absolute;left:0;right:0;bottom:0;height:46px}
+.flag{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--muted);cursor:help}
+.flag.live{color:var(--s1)}
 .tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--border);color:var(--ink-2);margin-left:4px;vertical-align:1px}
 .tag.est{border-style:dashed}
 .tag.live{border-color:var(--s1);color:var(--s1);font-weight:600}
@@ -120,6 +140,12 @@ details{margin:2px 0}summary{cursor:pointer}
 .brief{border-left:3px solid var(--s1);padding:4px 10px;margin:8px 0}
 .drill{background:var(--surface-2);border-radius:8px;padding:8px 10px;margin-top:8px;max-height:300px;overflow:auto}
 .sr{position:absolute;left:-9999px}
+.skel{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2) 25%,#e8eaef 50%,var(--surface-2) 75%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){.skel{animation:none}}
+.sitefoot{border-top:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:12px;line-height:1.6;padding-block:18px 24px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.sitefoot .in{max-width:1500px;margin:0 auto;display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between}
+.sitefoot a{color:var(--ink-2)}
 .cmp td.up{color:var(--critical)}.cmp td.down{color:var(--up)}
 </style>
 <header>
@@ -155,6 +181,7 @@ details{margin:2px 0}summary{cursor:pointer}
   <nav role="tablist" aria-label="Dashboard pages" id="nav"></nav>
 </header>
 <main id="main"><p class="muted">Loading the data…</p></main>
+<footer class="sitefoot" id="siteFoot"></footer>
 <div id="live" class="sr" aria-live="polite"></div>
 
 <script>window.__PUBLISHED = true;</script>
@@ -207,18 +234,19 @@ const CFG = {responsive:true, displaylogo:false, modeBarButtonsToRemove:['lasso2
 const narrow = () => window.innerWidth < 700;
 function L(extra={}) {
   const ink2 = css('--ink-2'), grid = css('--grid'), axis = css('--axis');
-  const ax = {gridcolor:grid, linecolor:axis, zerolinecolor:axis, tickfont:{color:ink2,size:11}, title:{font:{color:ink2,size:12}}, automargin:true};
-  const base = {paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'system-ui,-apple-system,Segoe UI,sans-serif', color:css('--ink'), size:12},
+  const ax = {gridcolor:grid, gridwidth:1, linecolor:axis, zerolinecolor:axis, tickfont:{color:css('--muted'),size:11}, title:{font:{color:ink2,size:11.5}}, automargin:true, ticks:''};
+  const base = {paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{family:'Inter,system-ui,-apple-system,Segoe UI,sans-serif', color:css('--ink'), size:12},
     margin:{l:52,r:16,t:10,b:36}, hovermode:'x unified', hoverlabel:{bgcolor:css('--surface'), bordercolor:css('--axis'), font:{color:css('--ink')}},
     legend:{orientation:'h', y:1.12, x:0, font:{color:ink2, size:11}}, bargap:0.15, xaxis:{...ax}, yaxis:{...ax}};
-  for (const [k,v] of Object.entries(extra)) base[k] = (k.startsWith('xaxis')||k.startsWith('yaxis')) ? {...ax, ...v, title:{font:{color:ink2,size:12}, ...(v.title||{})}} : v;
+  // time axes drop their vertical gridlines; value axes keep a light grid
+  for (const [k,v] of Object.entries(extra)) base[k] = (k.startsWith('xaxis')||k.startsWith('yaxis')) ? {...ax, ...(v.type==='date' ? {showgrid:false, showline:true} : {}), ...v, title:{font:{color:ink2,size:11.5}, ...(v.title||{})}} : v;
   if (ST.focusDate && !extra._nofocus && (extra.xaxis||{}).type !== 'category' && !extra._nofocus) {
     base.shapes = [...(base.shapes||[]), {type:'line', xref:'x', yref:'paper', x0:ST.focusDate, x1:ST.focusDate, y0:0, y1:1, line:{color:css('--ink-2'), width:1, dash:'dot'}}];
   }
   delete base._nofocus;
   return base;
 }
-const closureLine = () => ({type:'line', xref:'x', yref:'paper', x0:CLOSURE, x1:CLOSURE, y0:0, y1:1, line:{color:css('--critical'), width:1, dash:'dash'}});
+const closureLine = () => ({type:'line', xref:'x', yref:'paper', x0:CLOSURE, x1:CLOSURE, y0:0, y1:1, opacity:0.6, line:{color:css('--critical'), width:1, dash:'dot'}});
 const closureAnn = () => ({x:CLOSURE, y:1, xref:'x', yref:'paper', text:'Closure '+CLOSURE, showarrow:false, xanchor:'left', yanchor:'top', font:{size:10, color:css('--ink-2')}});
 function plot(id, traces, layout, onClick) {
   const el = document.getElementById(id); if (!el) return;
@@ -247,11 +275,12 @@ const announce = m => { document.getElementById('live').textContent = m; };
 
 // ---------- pages ----------
 const PAGES = [
-  ['overview','Executive Overview'], ['live','Live Ships'], ['transits','Transits & Chokepoints'], ['vessels','Vessels & AIS Presence'],
-  ['markets','Oil & Markets'], ['risk','Risk Index & Insurance'], ['events','Incidents & Diplomacy'],
-  ['countries','Countries & Ports'], ['cross','Cross-Analysis'], ['map','Geospatial Map'], ['explorer','Data Explorer'], ['sources','Sources & Methodology']];
+  ['overview','Executive Overview','Now'], ['live','Live Ships','Now'], ['transits','Transits & Chokepoints','Analysis'], ['vessels','Vessels & AIS Presence','Analysis'],
+  ['markets','Oil & Markets','Analysis'], ['risk','Risk Index & Insurance','Analysis'], ['events','Incidents & Diplomacy','Analysis'],
+  ['countries','Countries & Ports','Analysis'], ['cross','Cross-Analysis','Analysis'], ['map','Geospatial Map','Analysis'], ['explorer','Data Explorer','Data'], ['sources','Sources & Methodology','Data']];
 const nav = document.getElementById('nav'), main = document.getElementById('main');
-PAGES.forEach(([id, label], i) => {
+PAGES.forEach(([id, label, group], i) => {
+  if (i === 0 || PAGES[i-1][2] !== group) { const g = document.createElement('span'); g.className = 'ngroup'; g.setAttribute('aria-hidden', 'true'); g.textContent = group; nav.appendChild(g); }
   const b = document.createElement('button'); b.role = 'tab'; b.id = 'tab-'+id; b.textContent = label; b.setAttribute('aria-controls','page-'+id);
   b.onclick = () => go(id);
   b.onkeydown = e => { if (e.key==='ArrowRight'||e.key==='ArrowLeft') { const j=(i+(e.key==='ArrowRight'?1:-1)+PAGES.length)%PAGES.length; go(PAGES[j][0]); document.getElementById('tab-'+PAGES[j][0]).focus(); } };
@@ -399,6 +428,13 @@ R.overview = el => {
   }
   const dm = dailyMetrics(); const days = Object.keys(dm).sort().filter(inRange);
   const spark = key => days.map(d => [d, dm[d][key]]).filter(p => p[1]!=null);
+  const delta = key => {   // change in the daily series over the last week; colour-neutral, because "up" isn't simply good or bad here
+    const p = spark(key); if (p.length < 2) return null;
+    const last = p[p.length-1], prev = [...p].reverse().find(q => q[0] <= addDays(last[0], -7));
+    if (!prev || !prev[1]) return null;
+    const pct = 100 * (last[1] / prev[1] - 1);
+    return Math.abs(pct) < 0.5 ? '→ little change vs a week earlier' : `${pct > 0 ? '▲' : '▼'} ${fmt(Math.abs(pct), 1)}% vs a week earlier`;
+  };
   const end = ST.to, cur0 = addDays(end,-6), prv0 = addDays(end,-13), prv1 = addDays(end,-7);
   const avg = (key, a, b) => { const v = Object.keys(dm).filter(d=>d>=a&&d<=b).map(d=>dm[d][key]).filter(x=>x!=null); return v.length? {v:v.reduce((s,x)=>s+x,0)/v.length, n:v.length} : {v:null,n:0}; };
   const sum = (key, a, b) => { const v = Object.keys(dm).filter(d=>d>=a&&d<=b).map(d=>dm[d][key]).filter(x=>x!=null); return v.length? {v:v.reduce((s,x)=>s+x,0), n:v.length} : {v:null,n:0}; };
@@ -420,10 +456,12 @@ R.overview = el => {
   const v = (s && s.verdict) || B.verdict;
   el.innerHTML = `<h2>Executive Overview</h2>
   ${intro(`${verdictPill(v)} &nbsp;Day ${fmt(k.days_since_closure.value)} of the closure, which began on ${longDate(CLOSURE)}. ${esc(v.long||'')}`, `The day count is the site’s own <code>days_since_closure</code> counter. Window: ${ST.from} → ${ST.to}. Sparklines follow the global date filter. Click a card to open its page.${LV.size ? ` Cards tagged <b>live</b> show straits.live’s current value (fetched ${esc(LIVE.at.slice(11,16))} UTC); trend lines and history come from the daily build.` : ''}`)}
-  <div class="kpis">${cards.map((c,i)=>`<button class="kpi" data-go="${c[0]}" aria-label="${esc(c[1])}: ${esc(c[2])} ${esc(c[3])}. Open ${c[0]} page">
-     <div class="k">${esc(c[1])}${c[6]?`<span class="tag est">${esc(c[6])}</span>`:''}${c[7]&&LV.has(c[7])?'<span class="tag live">live</span>':''}</div>
-     <div class="v">${esc(c[2])} <span class="u">${esc(c[3])}</span></div><div class="d">${esc(c[4])}</div>
-     ${c[5]?`<div class="spark" id="spark${i}"></div>`:''}</button>`).join('')}</div>
+  <div class="kpis">${cards.map((c,i)=>{ const dl = c[5] ? delta(c[5]) : null; const isLive = c[7] && LV.has(c[7]);
+    return `<button class="kpi" data-go="${c[0]}" aria-label="${esc(c[1])}: ${esc(c[2])} ${esc(c[3])}${isLive?' (live)':''}${c[6]?' ('+esc(c[6])+')':''}. Open ${c[0]} page">
+     <div class="k"><span>${esc(c[1])}</span><span class="flags">${isLive?'<span class="flag live" title="Current value fetched from straits.live">● LIVE</span>':''}${c[6]?`<span class="flag" title="${esc(c[6])}">ⓘ</span>`:''}</span></div>
+     <div class="v">${esc(c[2])}<span class="u">${esc(c[3])}</span></div>
+     ${dl ? `<div class="delta">${dl}</div>` : ''}<div class="d">${esc(c[4])}</div>
+     ${c[5]?`<div class="spark" id="spark${i}" aria-hidden="true"></div>`:''}</button>`; }).join('')}</div>
   <div class="grid">
     <div class="card c6"><h3>Key alerts</h3><p class="sub">Computed from the scraped values at build time, plus the site's own health flags.</p><div id="alerts"></div></div>
     <div class="card c6"><h3>Latest 7 days vs previous 7 days</h3><p class="sub">Windows end at the filter end date (${end}): ${cur0}→${end} vs ${prv0}→${prv1}. Daily means unless noted; n = days with data.</p>
@@ -435,8 +473,9 @@ R.overview = el => {
   el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   cards.forEach((c,i) => { if (!c[5]) return; const p = spark(c[5]); const id='spark'+i;
     if (!p.length) return empty(id, 'no data in range');
-    plot(id, [{x:p.map(q=>q[0]), y:p.map(q=>q[1]), type:'scatter', mode:'lines', line:{color:S(1), width:1.5}, hovertemplate:'%{x}: %{y:,.1f}<extra></extra>'}],
-      {...L({margin:{l:0,r:0,t:0,b:0}, xaxis:{visible:false, type:'date'}, yaxis:{visible:false}, showlegend:false, _nofocus:true}), hovermode:'closest', _noZoomSync:true});
+    const lo = Math.min(...p.map(q=>q[1])), hi = Math.max(...p.map(q=>q[1])), pad = (hi - lo) * 0.15 || 1;
+    plot(id, [{x:p.map(q=>q[0]), y:p.map(q=>q[1]), type:'scatter', mode:'lines', line:{color:S(1), width:1.2, shape:'spline', smoothing:0.6}, fill:'tozeroy', fillcolor:'rgba(42,120,214,0.09)', hovertemplate:'%{x}: %{y:,.1f}<extra></extra>'}],
+      {...L({margin:{l:0,r:0,t:0,b:0}, xaxis:{visible:false, type:'date'}, yaxis:{visible:false, range:[lo - pad, hi + pad]}, showlegend:false, _nofocus:true}), hovermode:'closest', _noZoomSync:true});
   });
   // alerts
   const al = [];
@@ -529,7 +568,7 @@ R.vessels = el => {
       {x:h.map(r=>r.hour_utc), y:h.map(r=>r.stranded), name:'Stranded (holding)', type:'scatter', mode:'lines', line:{color:S(1), width:2}},
       {x:h.map(r=>r.hour_utc), y:h.map(r=>r.transiting), name:'Transiting', type:'scatter', mode:'lines', line:{color:S(2), width:2}},
       {x:h.map(r=>r.hour_utc), y:h.map(r=>r.stale_fix), name:'Stale fix (excluded)', type:'scatter', mode:'lines', line:{color:S(3), width:1.5, dash:'dot'}},
-      {x:spk.map(r=>r.hour_utc), y:spk.map(r=>r.stranded), name:'Source-flagged spike', type:'scatter', mode:'markers', marker:{symbol:'x', size:8, color:css('--ink')}}],
+      {x:spk.map(r=>r.hour_utc), y:spk.map(r=>r.stranded), name:'Source-flagged spike', type:'scatter', mode:'markers', marker:{symbol:'x-thin-open', size:7, color:css('--muted'), line:{width:1.5, color:css('--muted')}}}],
       L({xaxis:{type:'date'}, yaxis:{title:{text:'vessels'}}}));
     const types = ['tanker','cargo','other','military'].filter(t=>ST.vtype.includes(t));
     plot('aisType', types.map(t => ({x:h.map(r=>r.hour_utc), y:h.map(r=>r['transiting_'+t]), name:t, type:'scatter', mode:'lines', stackgroup:'a', line:{color:S(COLOR.vtype[t]), width:1}, customdata:h.map(()=>t)})),
@@ -649,7 +688,7 @@ R.risk = el => {
       L({xaxis:{type:'date'}, yaxis:{title:{text:'index (0–100)'}, range:[0,100]}}), ev => { ST.focusDate = ev.points[0].x.slice(0,10); renderAll(); announce('Focus date '+ST.focusDate); }); }
   const comps = B.index_components;
   const ci = ['crisisPressure','escalationProbability'];
-  const names = [...new Set(comps.map(c=>c.component))];
+  const names = [...new Set(comps.filter(c => Math.abs(c.contribution) > 0.01).map(c=>c.component))];   // stood-down (zero-weight) components stay out of the legend
   plot('idxC', names.map((n,i) => ({y:ci.map(x=>x==='crisisPressure'?'Crisis Pressure':'Escalation Forecast'), x:ci.map(x=>{const c=comps.find(c=>c.index===x&&c.component===n); return c?c.contribution:0;}),
       type:'bar', orientation:'h', name:n.replace(/([A-Z])/g,' $1').toLowerCase(), marker:{color:S(i+1), line:{color:css('--surface'), width:2}},
       customdata:ci.map(x=>{const c=comps.find(c=>c.index===x&&c.component===n); return c?[c.score, c.weight, c.health]:[null,null,'n/a'];}),
@@ -806,7 +845,7 @@ R.map = el => {
   <div class="card"><div class="row" role="group" aria-label="Map layers">${[['vessels','Vessel positions (snapshot)'],['ports','AIS port counts'],['particulars','Port particulars'],['strait','Strait state (time slider)'],['events','Geolocated events']].map(([k,l])=>`<label><input type="checkbox" data-layer="${k}" ${ST.layers[k]?'checked':''}> ${l}</label>`).join(' ')}</div>
    <div class="row"><button class="btn" id="extent" aria-label="Toggle map extent">⤢ ${ST.wide?'Gulf view':'Wide view (incl. Red Sea / Yanbu)'}</button><button class="btn" id="play" aria-label="Play or pause the time slider">▶ Play</button><input type="range" id="slider" min="0" max="${Math.max(0,days.length-1)}" value="${Math.max(0,days.length-1)}" style="flex:1" aria-label="Day"><b id="sliderLbl"></b></div>
    <div id="geo" class="chart" style="height:620px"></div>
-   <p class="note">Vessel colour = type (follows vessel-type filter), symbol = status (● anchored, ▲ moving). Flag (country filter) is <span class="tag est">derived</span> from the MMSI MID prefix. Base map: Plotly Natural Earth (loaded from cdn.plot.ly).</p></div>`;
+   <p class="note">Vessel colour = type (follows the vessel-type filter); ${MAP_TILES ? 'larger dots are moving, smaller dots anchored' : 'symbol = status (● anchored, ▲ moving)'}. Flag (country filter) is <span class="tag est">derived</span> from the MMSI MID prefix. Base map: ${MAP_TILES ? '© <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>, © OpenStreetMap contributors' : 'Plotly Natural Earth outlines'}.</p></div>`;
   const vs = (B.vessels||[]).filter(v => ST.vtype.includes(v.type) && (!ST.country || v.flag_derived===ST.country));
   const sd = Object.fromEntries(T.status_daily.map(r=>[r.date,r])), tr = Object.fromEntries(T.transits.map(r=>[r.date,r]));
   const geoEv = T.events.filter(e => e.lat!=null && e.lng!=null);
@@ -830,12 +869,42 @@ R.map = el => {
     if (ST.layers.strait && d) { const pct = t ? 100*t.n_total/B.baseline : null;
       traces.push({type:'scattergeo', lon:[strait.lng], lat:[strait.lat], mode:'markers+text', name:'Strait state',
         marker:{size: pct==null? 14 : 10 + Math.min(60, pct*0.6), color: pct==null? css('--muted') : pct < 25 ? css('--critical') : pct < 75 ? css('--serious') : css('--good'), opacity:0.55, line:{color:css('--ink'), width:1}},
-        text:[`${d}: ${t?t.n_total:'?'} transits (${pct==null?'?':pct.toFixed(0)}% · PortWatch ${tr0||'n/a'}) · ${s?s.ships_stranded:'?'} stranded · ${evN} headlines`], textposition:'top center', textfont:{size:11, color:css('--ink')}, hovertemplate:'%{text}<extra></extra>'}); }
+        text:[`${d}: ${t?t.n_total:'?'} transits (${pct==null?'?':pct.toFixed(0)}% · PortWatch ${tr0||'n/a'}) · ${s && s.ships_stranded != null ? fmt(s.ships_stranded) + ' stranded' : 'no AIS reading'} · ${evN} headlines`], textposition:'top center', textfont:{size:11, color:css('--ink')}, hovertemplate:'%{text}<extra></extra>'}); }
     if (ST.layers.events) { const g = geoEv.filter(e => evPass(e) && (!d || e.date <= d));
       traces.push({type:'scattergeo', lon:g.map(e=>e.lng), lat:g.map(e=>e.lat), mode:'markers', name:`Geolocated events (${g.length})`, marker:{size:11, symbol:'x', color:S(8)}, text:g.map(e=>`${e.date} · ${e.type}<br>${e.title}`), hovertemplate:'%{text}<extra></extra>'}); }
-    Plotly.react('geo', traces, {...L({_nofocus:true}), hovermode:'closest', margin:{l:0,r:0,t:0,b:0}, legend:{orientation:'h', y:1.0, x:0, bgcolor:'rgba(0,0,0,0)', font:{color:css('--ink-2')}},
-      geo:{projection:{type:'mercator'}, lonaxis:{range:ST.wide?[35,63]:[48,60.5]}, lataxis:{range:ST.wide?[20,31.5]:[22.5,30.5]}, showland:true, landcolor:css('--surface-2'), showocean:true, oceancolor:css('--surface'),
-           showcountries:true, countrycolor:css('--axis'), coastlinecolor:css('--axis'), bgcolor:'rgba(0,0,0,0)', showframe:false, resolution:50}}, CFG);
+    const base = {...L({_nofocus:true}), hovermode:'closest', margin:{l:0,r:0,t:0,b:0}, legend:{orientation:'h', y:1.0, x:0, bgcolor:'rgba(255,255,255,0.85)', font:{color:css('--ink-2')}}};
+    if (MAP_TILES) {   // online: a light, labelled basemap (CARTO Positron tiles via Plotly's MapLibre map); circles only, so status is shown by size
+      traces.forEach(t => {
+        t.type = 'scattermap';
+        // the tile renderer draws marker labels with an icon set fetched from unpkg (blocked cross-origin), and the basemap
+        // already names places: keep details in the hover, and put the strait's daily line beside the slider instead
+        if (String(t.mode).includes('text')) { if (t.name === 'Strait state' && t.text) document.getElementById('sliderLbl').textContent = t.text[0]; t.mode = 'markers'; delete t.textposition; delete t.textfont; }
+        if (t.marker) { const m = {...t.marker};
+          if (Array.isArray(m.symbol)) m.size = m.symbol.map(sy => sy === 'triangle-up' ? 8 : 5);
+          if (m.symbol === 'x') m.size = 12;
+          if (m.color === 'rgba(0,0,0,0)') { m.color = 'rgba(16,35,63,0.18)'; }
+          delete m.symbol; delete m.line; t.marker = m; }
+      });
+      Plotly.react('geo', traces, {...base, map:{style:'carto-positron', center: ST.wide ? {lat:25.8, lon:48.5} : {lat:26.3, lon:54.6}, zoom: ST.wide ? 4.2 : 5.7}}, CFG);
+      // The first draw creates the map and Plotly can miss the basemap's "loaded" signal, leaving points unpainted (and its
+      // draw promise unresolved). So don't wait on that promise: poll until the map exists and has loaded, then redraw once.
+      const gd = document.getElementById('geo');
+      if (!gd._tilesRedrawn) {
+        gd._tilesRedrawn = true;
+        let tries = 0;
+        const wait = () => {
+          if (!document.body.contains(gd)) return;
+          const m = gd._fullLayout && gd._fullLayout.map && gd._fullLayout.map._subplot && gd._fullLayout.map._subplot.map;
+          if (m && m.isStyleLoaded() && m.loaded()) { Plotly.redraw(gd); return; }
+          if (++tries < 100) setTimeout(wait, 150);
+        };
+        setTimeout(wait, 150);
+      }
+    } else {
+      Plotly.react('geo', traces, {...base,
+        geo:{projection:{type:'mercator'}, lonaxis:{range:ST.wide?[35,63]:[48,60.5]}, lataxis:{range:ST.wide?[20,31.5]:[22.5,30.5]}, showland:true, landcolor:css('--surface-2'), showocean:true, oceancolor:css('--surface'),
+             showcountries:true, countrycolor:css('--axis'), coastlinecolor:css('--axis'), bgcolor:'rgba(0,0,0,0)', showframe:false, resolution:50}}, CFG);
+    }
   };
   const sl = document.getElementById('slider'); sl.oninput = () => drawAt(+sl.value);
   document.getElementById('extent').onclick = e => { ST.wide = !ST.wide; save(); e.target.textContent = '⤢ ' + (ST.wide?'Gulf view':'Wide view (incl. Red Sea / Yanbu)'); drawAt(+sl.value); };
@@ -977,6 +1046,7 @@ function verdictPill(v) {   // icon + word + colour, so the state never rests on
   const [col, ic] = st === 'open' ? ['--good', '✓'] : st === 'restricted' ? ['--warning', '!'] : ['--critical', '✕'];
   return `<span class="vpill" title="Site verdict: ${esc(v.short)}"><span class="dot" style="background:var(${col})"></span>${ic} Strait ${esc(st || 'status unknown')}</span>`;
 }
+const MAP_TILES = LIVE_OK;   // tile basemaps need the open web; the claude.ai copy and local files keep the outline map
 const AIS_MAP = () => 'https://www.vesselfinder.com/aismap?zoom=8&lat=26.45&lon=56.40&width=100%25&height=620&names=false&track=false'
   + '&fleet=false&fleet_name=false&fleet_hide_old_positions=false&clicktoact=false&store_pos=false&ra=' + encodeURIComponent(location.href);
 
@@ -1022,6 +1092,9 @@ R.live = el => {
     ['AIS-dark tankers (floor)', live ? s.aisGaps?.count : snapK.ais_dark_tankers?.value],
   ];
   const thin = live && s.strandedOffshoreCoverageThin;
+  if (LIVE_OK && !LIVE.status && !LIVE.error) {   // still connecting: placeholders instead of dashes
+    document.getElementById('liveCounts').innerHTML = `<div class="lcount" aria-busy="true" aria-label="Loading live counts">${rows.map(r => `<span>${esc(r[0])}</span><span class="skel" style="width:44px;margin-top:4px"></span>`).join('')}</div>`;
+  } else
   document.getElementById('liveCounts').innerHTML = `<div class="lcount">${rows.map(r => `<span>${esc(r[0])}</span><span class="n">${r[1] == null ? '–' : fmt(r[1])}</span>`).join('')}</div>`
     + (thin ? `<p class="note"><b>!</b> Offshore count flagged “coverage thin” by the site: it may read low because receivers are sparse.</p>` : '')
     + (live && s.stranded == null ? `<p class="note"><b>!</b> straits.live’s AIS feed has no current reading; counts show “–” until it recovers.</p>` : '');
@@ -1066,6 +1139,11 @@ document.getElementById('hdrSub').textContent = B.refresh
   ? `Auto-refreshed ${B.refresh.run_at_utc.slice(0,16).replace('T',' ')} UTC from straits.live’s data mirror · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`
   : `Data scraped from straits.live · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`;
 document.getElementById('verdictBadge').innerHTML = verdictPill(B.verdict);
+document.getElementById('siteFoot').innerHTML = `<div class="in">
+  <div><b style="color:var(--ink-2)">Strait of Hormuz crisis analytics</b> · built from public data · not investment advice<br>
+  Data: <a href="https://straits.live/data" target="_blank" rel="noopener">straits.live</a> (computed series CC0) · transits © <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a> · live map © <a href="https://www.vesselfinder.com" target="_blank" rel="noopener">VesselFinder</a></div>
+  <div>${B.refresh ? 'Data refreshed ' + esc(B.refresh.run_at_utc.slice(0,16).replace('T',' ')) + ' UTC' : 'Data as of ' + esc(B.scraped_at_utc.slice(0,10))} ·
+  <a href="https://github.com/tush95ar/strait-of-hormuz-dashboard" target="_blank" rel="noopener">Code and data on GitHub</a></div></div>`;
 syncFilters();
 liveBadge();
 go(ST.page);
