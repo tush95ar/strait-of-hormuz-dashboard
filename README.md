@@ -49,6 +49,30 @@ This takes about 10 minutes at ~1 request/second. `sh refresh.sh --no-html` refr
 | Build shareable page | `scripts/build_publish.py` | `publish/index.html` + `publish/data.json` (published at https://claude.ai/artifact/977gwyLZJq11MrkMq2ERuH; Plotly from jsDelivr, CSV export copies to the clipboard instead of downloading) |
 | Reconcile | `scripts/qa_reconcile.py` | `data/qa_reconciliation.md` (non-zero exit on any unexplained mismatch) |
 
+## Live mode
+On the GitHub Pages site the dashboard is live while it is open:
+- **Live figures.** It fetches straits.live’s free `/status` bundle when the page loads and every 5 minutes while the tab is visible (the site documents this API as CORS-open and keyless, with a 60-second cache). The Overview’s headline cards switch to the current values and are tagged **live**; trend lines and history still come from the daily build. A header badge shows **Live · updated HH:MM UTC**, or says the live feed is unavailable and the snapshot is shown instead.
+- **Live Ships page.** An embedded live AIS map from [VesselFinder](https://www.vesselfinder.com) (its free “Embed map” service), centred on the Strait, beside straits.live’s live counts: ships moving and holding position, vessels by type, port congestion, the last 48 hours of hourly presence, the newest headlines and the site’s feed health. The map loads from vesselfinder.com only when this page is opened, and VesselFinder receives the page’s address, as with its standard embed code. VesselFinder and straits.live use different receiver networks, so their counts can differ.
+
+The downloaded `dashboard.html` behaves the same when opened from a web server; opened as a local file it shows the snapshot. The claude.ai copy (`publish/`) cannot reach other sites, so it shows the snapshot and links to the live map instead.
+
+## Automatic daily refresh
+The live site updates itself every day. [`.github/workflows/refresh.yml`](.github/workflows/refresh.yml) runs at 16:30 UTC, about two hours after straits.live updates its data mirror, and can also be started from the **Actions** tab (**Daily data refresh → Run workflow**). Each run:
+
+1. runs `sh refresh.sh --auto` ([`scripts/auto_refresh.py`](scripts/auto_refresh.py)), then the usual clean, build and reconcile steps;
+2. commits the refreshed source data (`data/raw`, `data/clean/*.csv`, the reports), so the history keeps growing;
+3. publishes the rebuilt dashboard to GitHub Pages.
+
+If any reconciliation check fails, the run stops before step 2: nothing is committed or published, the site keeps its last good build, and GitHub emails the repo owner.
+
+**What an automated run can refresh.** An unattended job is an ordinary crawler, so it identifies itself as `strait-of-hormuz-dashboard-refresh/1.0` and follows the robots.txt rules for generic crawlers, which close `/data/`, `/api/` and `/status`. It reads:
+- straits.live's official data mirror ([jasonhjohnson/strait-of-hormuz-data](https://github.com/jasonhjohnson/strait-of-hormuz-data)): transits, oil, Hormuz Index, events, the status snapshot and its history, and the full `/status` bundle. Carriers, pipelines, insurance, trade impact, JWC, SPR, the Tehran rate, AIS-dark and sanctioned counts are rebuilt from that bundle; the newest chokepoint day and daily brief are appended to the stored history;
+- crawler-allowed pages: `/live` (vessel positions), `/ports/*`, `/regions/*`, `/strait-of-hormuz`.
+
+Feeds that exist only behind closed endpoints are **carried forward** with their date: hourly AIS presence and AIS by type, port AIS counts, vessel counts by type, US gas by state and Cushing stocks. The dashboard says so in an Overview alert and in the **Data freshness** table on the Sources page, and `data/raw/refresh_status.json` records every input. A person can still run the full `sh refresh.sh` to refresh everything.
+
+**One-time setup:** the workflow publishes Pages itself, so set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Daily runs commit only the text sources; the built `dashboard.html` in the repo is updated by manual refreshes, and the live site always has the latest build.
+
 ## Data model
 Tables are prefixed `fact_*` (time series), `snap_*` (snapshot at scrape) and `dim_*` (dimensions). They join on these shared dimensions:
 - **date**: `dim_date` (UTC day, crisis day, phase);
@@ -77,5 +101,5 @@ Other documentation:
 - AIS counting-basis changes (20 Jul, 30 Jul, 26 Sep 2026) break the stranded/transiting series.
 - The Tehran rate has an unexplained level break on 29 July. Insurance and trade-impact figures are hand-authored and stale per the source.
 - Vessel positions are a single snapshot, so the map's time slider replays the daily strait state (transits, stranded vessels, headlines), not vessel movement.
-- `flag_derived` decodes the MMSI MID prefix with an analyst-supplied ITU table. A MID is the flag the transponder was registered under, which can differ from the current flag.
+- `flag_derived` decodes the MMSI MID prefix with an analyst-supplied ITU table. A MID is the flag the transponder was registered under, which can differ from the current flag. Since early December 2026 the `/live` page publishes anonymised vessel IDs instead of MMSIs, so snapshots from then on carry no flags (`id_anonymised` is true); the anonymisation is not reversed.
 - Figures are as published by straits.live and its upstream sources (IMF PortWatch, EIA, AAA, Yahoo/ICE/NYMEX, Kalshi, Polymarket, Manifold, OFAC). Nothing has been independently verified. Licensing is per series (see /data): computed series are CC0, and transits are © IMF PortWatch, which should be cited.

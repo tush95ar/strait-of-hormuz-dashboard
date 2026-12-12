@@ -58,6 +58,16 @@ h2{font-size:20px;margin:4px 0 2px}
 .kpi .spark{height:38px;margin-top:4px}
 .tag{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--border);color:var(--ink-2);margin-left:4px;vertical-align:1px}
 .tag.est{border-style:dashed}
+.tag.live{border-color:var(--s1);color:var(--s1);font-weight:600}
+.livebadge{font-size:12px;display:inline-flex;gap:6px;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--ink-2)}
+.livebadge.on{border-color:var(--s1);color:var(--s1)}
+.livebadge .pulse{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.livebadge.on .pulse{background:var(--good);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.livebadge.on .pulse{animation:none}}
+.lcount{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}
+.lcount .n{font-weight:650;font-variant-numeric:tabular-nums;text-align:right}
+.aismap{width:100%;height:620px;border:0;border-radius:8px;background:var(--surface-2)}
 .status{display:inline-flex;gap:6px;align-items:center;font-weight:600}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .alert{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--border)}
@@ -84,6 +94,7 @@ details{margin:2px 0}summary{cursor:pointer}
     <div class="brand">Strait of Hormuz: Crisis Analytics
       <small id="hdrSub">Data scraped from straits.live</small></div>
     <span id="verdictBadge"></span>
+    <span id="liveBadge" aria-live="polite"></span>
     <div class="spacer"></div>
   </div>
   <div class="filters" role="group" aria-label="Global filters (apply on every page)">
@@ -185,11 +196,16 @@ function setRange(a, b) {
   a = a < DMIN ? DMIN : a; b = b > DMAX ? DMAX : b; if (a > b) return;
   ST.from = a; ST.to = b; syncFilters(); renderAll(); announce(`Date range set to ${a} to ${b}`);
 }
+const FEED_LABEL = {'api_v1_stranded_limit_720.json':'Hourly AIS presence', 'api_v1_transits-by-type_limit_720.json':'Hourly AIS by vessel type',
+  'api_v1_ports.json':'Port AIS counts', 'api_v1_vessels.json':'Vessel counts by type', 'api_v1_vessels_flagged_1.json':'Sanctioned vessels by type',
+  'api_v1_gas_states_1.json':'US gas prices by state', 'api_v1_cushing.json':'Cushing crude stocks', 'api_v1_ais-gaps.json':'AIS-dark tankers',
+  'api_v1_sanctioned-vessels.json':'Sanctioned hulls in window', '/live':'Live vessel positions (map)', 'api_v1_markets_limit_50.json':'Prediction markets'};
+const carried = () => !B.refresh ? [] : B.refresh.sources.filter(x => x.mode === 'carried-forward' && !/retired/.test(x.note));
 const announce = m => { document.getElementById('live').textContent = m; };
 
 // ---------- pages ----------
 const PAGES = [
-  ['overview','Executive Overview'], ['transits','Transits & Chokepoints'], ['vessels','Vessels & AIS Presence'],
+  ['overview','Executive Overview'], ['live','Live Ships'], ['transits','Transits & Chokepoints'], ['vessels','Vessels & AIS Presence'],
   ['markets','Oil & Markets'], ['risk','Risk Index & Insurance'], ['events','Incidents & Diplomacy'],
   ['countries','Countries & Ports'], ['cross','Cross-Analysis'], ['map','Geospatial Map'], ['explorer','Data Explorer'], ['sources','Sources & Methodology']];
 const nav = document.getElementById('nav'), main = document.getElementById('main');
@@ -294,32 +310,45 @@ function pearson(a, b) {
 const R = {};
 
 R.overview = el => {
-  const k = Object.fromEntries(B.kpis.map(x => [x.metric, x]));
+  const k = Object.fromEntries(B.kpis.map(x => [x.metric, {...x}]));
+  const s = LIVE.status, LV = new Set();
+  const lv = (key, val, note) => { if (val != null && k[key]) { k[key].value = val; if (note !== undefined) k[key].note = note; LV.add(key); } };
+  if (s) {
+    lv('brent', s.brent); lv('wti', s.wti);
+    lv('crisis_pressure', s.hormuzIndex?.crisisPressure?.value, s.hormuzIndex?.crisisPressure?.band);
+    lv('escalation_forecast', s.hormuzIndex?.escalationProbability?.value, s.hormuzIndex?.escalationProbability?.band);
+    lv('ships_stranded', s.stranded);
+    lv('ships_stranded_offshore', s.strandedOffshore, s.strandedOffshoreCoverageThin ? 'coverage thin' : '');
+    if (s.aisGaps && s.aisGaps.count != null) lv('ais_dark_tankers', s.aisGaps.count);
+    lv('tehran_usd_rate', s.iranRate?.sellToman, s.iranRate ? 'basis ' + (s.iranRate.basis || '') : undefined);
+  }
   const dm = dailyMetrics(); const days = Object.keys(dm).sort().filter(inRange);
   const spark = key => days.map(d => [d, dm[d][key]]).filter(p => p[1]!=null);
   const end = ST.to, cur0 = addDays(end,-6), prv0 = addDays(end,-13), prv1 = addDays(end,-7);
   const avg = (key, a, b) => { const v = Object.keys(dm).filter(d=>d>=a&&d<=b).map(d=>dm[d][key]).filter(x=>x!=null); return v.length? {v:v.reduce((s,x)=>s+x,0)/v.length, n:v.length} : {v:null,n:0}; };
   const sum = (key, a, b) => { const v = Object.keys(dm).filter(d=>d>=a&&d<=b).map(d=>dm[d][key]).filter(x=>x!=null); return v.length? {v:v.reduce((s,x)=>s+x,0), n:v.length} : {v:null,n:0}; };
-  const lt = B.latest_transits;
+  const liveTr = s && s.dailyTransits && s.dailyTransits.nTotal != null;
+  const lt = liveTr ? s.dailyTransits : B.latest_transits;
+  if (liveTr) LV.add('transits');
   const cards = [
-    ['transits','Daily transits (IMF PortWatch)', fmt(lt.nTotal), 'vessels', `7-day avg ${fmt(lt.ma7,1)} · baseline ${B.baseline}/day · ${fmt(100*lt.ma7/B.baseline,1)}% of normal · as of ${lt.date}`, 'transits_total', ''],
-    ['markets','Brent crude', '$'+fmt(k.brent.value,2), 'USD/bbl', `WTI $${fmt(k.wti.value,2)} · front-month futures`, 'brent_close', ''],
-    ['risk','Crisis Pressure index', fmt(k.crisis_pressure.value), '/100', `band: ${k.crisis_pressure.note} · computed by site`, 'crisis_pressure', ''],
-    ['risk','Escalation Forecast', fmt(k.escalation_forecast.value), '/100', `band: ${k.escalation_forecast.note} · from prediction markets & futures`, 'escalation_forecast', ''],
-    ['vessels','Ships stranded offshore', fmt(k.ships_stranded_offshore.value), 'vessels', `${fmt(k.ships_stranded.value)} incl. at berth · ${k.ships_stranded_offshore.note||''}`, 'ships_stranded_offshore', 'AIS-derived'],
-    ['vessels','AIS-dark tankers', fmt(k.ais_dark_tankers.value), 'vessels', `expected at ambient rate: ${fmt(B.ais_gaps.expectedDarkTankers,1)} → not significant`, 'ais_dark_tankers', 'floor'],
+    ['transits','Daily transits (IMF PortWatch)', fmt(lt.nTotal), 'vessels', `7-day avg ${fmt(lt.ma7,1)} · baseline ${B.baseline}/day · ${fmt(100*lt.ma7/B.baseline,1)}% of normal · as of ${lt.date}`, 'transits_total', '', 'transits'],
+    ['markets','Brent crude', '$'+fmt(k.brent.value,2), 'USD/bbl', `WTI $${fmt(k.wti.value,2)} · front-month futures`, 'brent_close', '', 'brent'],
+    ['risk','Crisis Pressure index', fmt(k.crisis_pressure.value), '/100', `band: ${k.crisis_pressure.note} · computed by site`, 'crisis_pressure', '', 'crisis_pressure'],
+    ['risk','Escalation Forecast', fmt(k.escalation_forecast.value), '/100', `band: ${k.escalation_forecast.note} · from prediction markets & futures`, 'escalation_forecast', '', 'escalation_forecast'],
+    ['vessels','Ships stranded offshore', fmt(k.ships_stranded_offshore.value), 'vessels', `${fmt(k.ships_stranded.value)} incl. at berth · ${k.ships_stranded_offshore.note||''}`, 'ships_stranded_offshore', 'AIS-derived', 'ships_stranded_offshore'],
+    ['vessels','AIS-dark tankers', fmt(k.ais_dark_tankers.value), 'vessels', `expected at ambient rate: ${fmt(B.ais_gaps.expectedDarkTankers,1)} → not significant`, 'ais_dark_tankers', 'floor', 'ais_dark_tankers'],
     ['vessels','Sanctioned hulls in window', fmt(k.sanctioned_in_window.value), 'vessels', 'OFAC SDN list × AIS (last 12h)', 'sanctioned_in_window', ''],
     ['events','Event headlines (filtered)', fmt(sum('events_filtered',cur0,end).v), 'last 7 days', `${fmt(sum('event_stories',cur0,end).v)} distinct stories (derived)`, 'events_filtered', ''],
     ['risk','War-risk insurance', fmt(k.insurance_multiple.value)+'×', 'peacetime', `authored ${String(k.insurance_multiple.as_of).slice(0,10)} · ${k.insurance_multiple.note}`, null, 'estimate · stale'],
-    ['markets','Tehran open-market USD', fmt(k.tehran_usd_rate.value), 'toman', k.tehran_usd_rate.note, 'tehran_toman_per_usd', ''],
+    ['markets','Tehran open-market USD', fmt(k.tehran_usd_rate.value), 'toman', k.tehran_usd_rate.note, 'tehran_toman_per_usd', '', 'tehran_usd_rate'],
   ];
-  const v = B.verdict;
+  const v = (s && s.verdict) || B.verdict;
   el.innerHTML = `<h2>Executive Overview</h2>
   <p class="lede"><span class="status"><span class="dot" style="background:var(--critical)"></span>✕ ${esc(v.status.toUpperCase())}</span> ·
    Day ${fmt(k.days_since_closure.value)} since the ${CLOSURE} closure (counting from the site's <code>days_since_closure</code>). ${esc(v.long||'')}
-   <br><span class="muted">Window: ${ST.from} → ${ST.to}. Sparklines follow the global date filter. Click a card to open its page.</span></p>
+   <br><span class="muted">Window: ${ST.from} → ${ST.to}. Sparklines follow the global date filter. Click a card to open its page.${LV.size ? ` Cards tagged <b>live</b> show straits.live’s current value (fetched ${esc(LIVE.at.slice(11,16))} UTC); trend lines and history come from the daily build.` : ''}</span></p>
   <div class="kpis">${cards.map((c,i)=>`<button class="kpi" data-go="${c[0]}" aria-label="${esc(c[1])}: ${esc(c[2])} ${esc(c[3])}. Open ${c[0]} page">
-     <div class="k">${esc(c[1])}${c[6]?`<span class="tag est">${esc(c[6])}</span>`:''}</div>
+     <div class="k">${esc(c[1])}${c[6]?`<span class="tag est">${esc(c[6])}</span>`:''}${c[7]&&LV.has(c[7])?'<span class="tag live">live</span>':''}</div>
      <div class="v">${esc(c[2])} <span class="u">${esc(c[3])}</span></div><div class="d">${esc(c[4])}</div>
      ${c[5]?`<div class="spark" id="spark${i}"></div>`:''}</button>`).join('')}</div>
   <div class="grid">
@@ -346,6 +375,9 @@ R.overview = el => {
   if (/STALE/.test(k.insurance_multiple.note)) al.push(['warning','!',`War-risk insurance multiple (${k.insurance_multiple.value}×) is a hand-authored figure dated ${String(k.insurance_multiple.as_of).slice(0,10)}; the site marks it stale and has dropped it from the Crisis Pressure index.`]);
   if (/coverage thin/.test(k.ships_stranded_offshore.note||'')) al.push(['warning','!','Offshore stranded count is flagged "coverage thin" by the site: it may read low because receivers are sparse, not because ships left.']);
   B.retired_feeds.forEach(r => al.push(['info','i',`Feed "${r.feed}" is retired (last data ${r.as_of.slice(0,10)}); excluded from all figures.`]));
+  const cf = carried();
+  if (cf.length) al.push(['info','i',`${cf.length} panels show older data, kept from the last refresh that could reach them: ` +
+    cf.map(x => `${FEED_LABEL[x.file] || x.file}${x.as_of ? ' (as of ' + String(x.as_of).slice(0,10) + ')' : ''}`).join('; ') + '. Details on the Sources page.']);
   const colr = {critical:'--critical', serious:'--serious', warning:'--warning', info:'--muted'};
   document.getElementById('alerts').innerHTML = al.map(a => `<div class="alert"><span class="ic" style="color:var(${colr[a[0]]})" aria-label="${a[0]}">${a[1]}</span><span><b>${a[0][0].toUpperCase()+a[0].slice(1)}:</b> ${esc(a[2])}</span></div>`).join('');
   const rows = [['transits_total','avg'],['brent_close','avg'],['crisis_pressure','avg'],['escalation_forecast','avg'],['ships_stranded_offshore','avg'],
@@ -450,9 +482,11 @@ R.vessels = el => {
     plot('sanc', [{x:sd.map(r=>r.date), y:sd.map(r=>r.sanctioned_in_window), type:'bar', marker:{color:S(1)}, name:'sanctioned', hovertemplate:'%{y}'}],
       L({xaxis:{type:'date'}, yaxis:{title:{text:'vessels'}}, showlegend:false}));
   }
+  const anon = (B.vessels||[]).length && (B.vessels||[]).every(v => String(v.id_anonymised) === 'True');
   const fc = {}; (B.vessels||[]).filter(v=>ST.vtype.includes(v.type)).forEach(v => { const f=v.flag_derived||'Unknown MID'; fc[f]=(fc[f]||0)+1; });
   const top = Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,15).reverse();
-  plot('flags', [{y:top.map(t=>t[0]), x:top.map(t=>t[1]), type:'bar', orientation:'h', marker:{color:top.map(t=>t[0]===ST.country?S(2):S(1))}, hovertemplate:'%{y}: %{x} vessels<extra></extra>'}],
+  if (anon) empty('flags', 'Flag states are unavailable for this snapshot: straits.live now publishes anonymised vessel IDs instead of MMSI numbers, so flags cannot be derived.');
+  else plot('flags', [{y:top.map(t=>t[0]), x:top.map(t=>t[1]), type:'bar', orientation:'h', marker:{color:top.map(t=>t[0]===ST.country?S(2):S(1))}, hovertemplate:'%{y}: %{x} vessels<extra></extra>'}],
     {...L({xaxis:{title:{text:'vessels in snapshot'}}, yaxis:{type:'category'}, margin:{l:150,r:10,t:10,b:36}, showlegend:false, _nofocus:true}), hovermode:'closest'},
     ev => { const c = ev.points[0].y; ST.country = ST.country===c ? '' : c; syncFilters(); renderAll(); });
   const P = B.ports.map(p => ({...p, country:(B.port_particulars||[]).find(q=>q.port_id===p.port_id)?.country||''})).filter(p=>!ST.country||p.country===ST.country);
@@ -800,6 +834,11 @@ R.sources = el => {
   el.innerHTML = `<h2>Sources & Methodology</h2>
   <p class="lede">Scraped ${esc(B.scraped_at_utc)} (site status as-of) · bundle built ${esc(B.generated_at_utc)} · ${fmt(ok.length)} successful fetches, ${fmt(blocked.length)} skipped/blocked, ${fmt(pages.length)} HTML pages parsed. Crawler identifies as <code>Claude-User</code> and follows that group in robots.txt; ~1 req/s with backoff. Paid <code>/api/premium/*</code> endpoints (x402/USDC) were not fetched.</p>
   <div class="grid">
+   ${B.refresh ? `<div class="card c12"><h3>Data freshness: automated daily refresh</h3>
+     <p class="sub">Last run ${esc(B.refresh.run_at_utc)} as <code>${esc(B.refresh.user_agent)}</code>, following robots.txt rules for generic crawlers (which close /data/, /api/ and /status).
+     Source: the site’s official data mirror (last updated ${esc(B.refresh.mirror_last_commit_utc)}) plus crawler-allowed pages. Inputs marked “carried-forward” keep their last value until a full manual refresh.</p>
+     <div class="tablewrap" style="max-height:360px"><table><tr><th>Input</th><th>How refreshed</th><th>As of</th><th>Note</th></tr>
+     ${B.refresh.sources.map(x=>`<tr><td>${esc(FEED_LABEL[x.file] || x.file)}</td><td>${x.mode==='carried-forward'?'<span class="status"><span class="dot" style="background:var(--warning)"></span>! carried forward</span>':esc(x.mode)}</td><td>${esc(String(x.as_of||'').slice(0,16).replace('T',' '))}</td><td class="ink2">${esc(x.note)}</td></tr>`).join('')}</table></div></div>` : ''}
    <div class="card c6"><h3>Data-quality findings</h3><p class="sub">From the cleaning pipeline (data/clean/dq_findings.json)</p><div class="tablewrap" style="max-height:420px"><table>
      <tr><th>Table</th><th>Check</th><th class="num">n</th><th>Detail</th></tr>${dq.map(d=>`<tr><td>${esc(d.table)}</td><td>${esc(d.check)}</td><td class="num">${esc(d.n)}</td><td class="ink2">${esc(String(d.detail).slice(0,220))}</td></tr>`).join('')}</table></div></div>
    <div class="card c6"><h3>Methodology notes</h3><ul class="ink2">
@@ -809,7 +848,8 @@ R.sources = el => {
      <li>Daily status history = last snapshot per UTC day across the GitHub mirror's commit history of status.csv; 14 calendar days have no snapshot (gaps, not zeros).</li>
      <li>Events = union of 162 mirrored copies of the 60-row events feed, deduplicated on (normalised title, source URL); re-timestamped headlines keep the earliest time.</li>
      <li>Story grouping, flag-from-MMSI, oil daily rollups, % of baseline and pipeline implied flow are analyst-derived.</li>
-     <li>Retired feeds (hormuz-snapshot, cape-snapshot) are kept in raw only.</li></ul></div>
+     <li>Retired feeds (hormuz-snapshot, cape-snapshot) are kept in raw only.</li>
+     <li><b>Live mode</b> (GitHub Pages copy): headline cards tagged <span class="tag live">live</span> are fetched from straits.live’s free <code>/status</code> API while the page is open (every 5 minutes); the Live Ships map is VesselFinder’s free embed. Everything else comes from the daily build.</li></ul></div>
    <div class="card c12"><h3>Crawl manifest</h3><p class="sub"><input type="search" id="mq" placeholder="Filter manifest…" aria-label="Filter manifest"> · full file: data/raw/crawl_manifest.csv</p><div class="tablewrap" style="max-height:380px"><table id="manT"></table></div></div>
    <div class="card c6"><h3>Link tree (${fmt(pages.length)} pages)</h3><div class="tree tablewrap" style="max-height:480px;padding:6px">${renderTree(tree)}</div></div>
    <div class="card c6"><h3>Data dictionary</h3><p class="sub"><input type="search" id="dq2" placeholder="Filter fields…" aria-label="Filter dictionary"></p><div class="tablewrap" style="max-height:440px"><table id="dicT"></table></div></div>
@@ -825,6 +865,117 @@ R.sources = el => {
   document.getElementById('mq').oninput = mt; document.getElementById('dq2').oninput = dt; mt(); dt();
 };
 
+// ---------- live layer (GitHub Pages copy; the claude.ai copy can't reach other sites) ----------
+const LIVE = {status:null, at:null, error:null, vessels:null, ports:null, stranded:null, detailAt:0};
+const LIVE_OK = !PUBLISHED && /^https?:$/.test(location.protocol);
+const LIVE_EVERY = 5 * 60 * 1000;   // straits.live caches /status for 60 s; every 5 min while the tab is visible is polite
+const LIVE_SRC = 'https://straits.live';
+let liveNext = 0;
+async function liveFetch(path) {
+  const r = await fetch(LIVE_SRC + path, {cache: 'no-cache'});
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return r.json();
+}
+async function liveDetail() {   // extra endpoints, only while the Live Ships page is open
+  const got = await Promise.allSettled([liveFetch('/api/v1/vessels'), liveFetch('/api/v1/ports'), liveFetch('/api/v1/stranded?limit=48')]);
+  ['vessels','ports','stranded'].forEach((k,i) => { if (got[i].status === 'fulfilled') LIVE[k] = got[i].value; });
+  LIVE.detailAt = Date.now();
+}
+async function liveRefresh(force) {
+  if (!LIVE_OK || (!force && document.visibilityState !== 'visible')) return;
+  liveNext = Date.now() + LIVE_EVERY;
+  try {
+    LIVE.status = await liveFetch('/status'); LIVE.at = new Date().toISOString(); LIVE.error = null;
+    if (ST.page === 'live') await liveDetail();
+  } catch (e) { LIVE.error = String(e.message || e); }
+  liveBadge();
+  if (ST.page === 'overview' || ST.page === 'live') renderAll();
+}
+function liveBadge() {
+  const b = document.getElementById('liveBadge');
+  if (!LIVE_OK) { b.innerHTML = `<span class="livebadge" title="This copy can't fetch live data">Snapshot ${esc(B.scraped_at_utc.slice(0,10))}</span>`; return; }
+  if (LIVE.status) b.innerHTML = `<span class="livebadge on" title="Headline figures fetched from straits.live while this page is open"><span class="pulse"></span>Live · updated ${esc(LIVE.at.slice(11,16))} UTC</span>`;
+  else b.innerHTML = `<span class="livebadge" title="${esc(LIVE.error || 'connecting')}"><span class="pulse"></span>${LIVE.error ? 'Live feed unavailable · showing snapshot' : 'Connecting to live feed…'}</span>`;
+  const v = (LIVE.status && LIVE.status.verdict) || B.verdict;
+  document.getElementById('verdictBadge').innerHTML = `<span class="status" title="Site verdict"><span class="dot" style="background:var(--critical)"></span>✕ Strait: ${esc(v.short)} (${esc(v.status)})</span>`;
+}
+const AIS_MAP = () => 'https://www.vesselfinder.com/aismap?zoom=8&lat=26.45&lon=56.40&width=100%25&height=620&names=false&track=false'
+  + '&fleet=false&fleet_name=false&fleet_hide_old_positions=false&clicktoact=false&store_pos=false&ra=' + encodeURIComponent(location.href);
+
+R.live = el => {
+  if (!el.dataset.built) {   // build once so the embedded map isn't reloaded by filter changes or the 5-minute refresh
+    el.dataset.built = '1';
+    el.innerHTML = `<h2>Live Ships</h2>
+    <p class="lede">Ships around the Strait of Hormuz right now. The map shows live AIS positions from VesselFinder’s free embeddable map; the panels show straits.live’s own live counts${LIVE_OK ? ', refreshed every 5 minutes while this tab is open' : ''}. The two use different receiver networks, so their counts can differ.</p>
+    <div class="grid">
+     <div class="card c8"><h3>Live AIS map</h3><p class="sub">Pan and zoom inside the map; click a ship for its name, type, speed and destination.</p>
+       <div id="aisWrap"></div>
+       <p class="note">Map and positions © <a href="https://www.vesselfinder.com" target="_blank" rel="noopener">VesselFinder</a>, loaded from vesselfinder.com only when this page is opened (VesselFinder receives this page’s address, as with its standard embed code).</p></div>
+     <div class="card c4"><h3>Right now, per straits.live</h3><p class="sub" id="liveStamp"></p><div id="liveCounts"></div>
+       <div class="row" style="margin-top:10px"><button class="btn" id="liveNow">↻ Update now</button><span class="muted" id="liveCountdown"></span></div>
+       <h3 style="margin-top:14px">Feed health</h3><div id="liveHealth" class="note"></div></div>
+     <div class="card c6"><h3>Vessels on AIS in the Gulf window, by type</h3><p class="sub" id="liveTypeSub"></p><div id="liveTypes" class="chart short"></div></div>
+     <div class="card c6"><h3>Port congestion</h3><p class="sub" id="livePortSub"></p><div id="livePorts" class="chart short"></div></div>
+     <div class="card c12"><h3>Last 48 hours</h3><p class="sub" id="liveHoursSub"></p><div id="liveHours" class="chart short"></div></div>
+     <div class="card c12"><h3>Newest headlines</h3><div id="liveNews"></div></div>
+    </div>`;
+    const wrap = document.getElementById('aisWrap');
+    if (LIVE_OK) {
+      const f = document.createElement('iframe');
+      f.className = 'aismap'; f.title = 'Live AIS ship positions around the Strait of Hormuz (VesselFinder)'; f.loading = 'lazy';
+      f.referrerPolicy = 'origin'; f.src = AIS_MAP(); wrap.appendChild(f);
+    } else {
+      wrap.innerHTML = `<div class="drill">This copy of the dashboard can’t embed other sites. <a href="https://www.vesselfinder.com/?lat=26.45&lon=56.40&zoom=8" target="_blank" rel="noopener">Open the live AIS map around the Strait on VesselFinder ↗</a></div>`;
+    }
+    document.getElementById('liveNow').onclick = () => liveRefresh(true);
+  }
+  if (LIVE_OK && LIVE.status && Date.now() - LIVE.detailAt > LIVE_EVERY - 5000) { liveDetail().then(() => { if (ST.page === 'live') R.live(el); }); }
+  const s = LIVE.status, live = !!s;
+  const snapK = Object.fromEntries(B.kpis.map(x => [x.metric, x]));
+  const val = (lk, sk) => live ? s[lk] : snapK[sk]?.value;
+  document.getElementById('liveStamp').textContent = live ? `Fetched ${LIVE.at.slice(0,16).replace('T',' ')} UTC · site as-of ${String(s.asOf).slice(0,16).replace('T',' ')} UTC`
+    : `Snapshot from the daily build (${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC)${LIVE.error ? ' · live feed unavailable: ' + LIVE.error : ''}`;
+  const rows = [
+    ['Moving through the window', val('shipsTransiting','ships_transiting_ais')],
+    ['Holding position (incl. at berth)', val('stranded','ships_stranded')],
+    ['Waiting offshore (>25 km from port)', val('strandedOffshore','ships_stranded_offshore')],
+    ...(live ? [['Last heard over an hour ago', s.aisStaleFixInZone], ['Tracked in the last 24 h', s.vesselRisk?.total],
+               ['High-risk hulls (site screen)', s.vesselRisk?.high]] : []),
+    ['AIS-dark tankers (floor)', live ? s.aisGaps?.count : snapK.ais_dark_tankers?.value],
+  ];
+  const thin = live && s.strandedOffshoreCoverageThin;
+  document.getElementById('liveCounts').innerHTML = `<div class="lcount">${rows.map(r => `<span>${esc(r[0])}</span><span class="n">${r[1] == null ? '–' : fmt(r[1])}</span>`).join('')}</div>`
+    + (thin ? `<p class="note"><b>!</b> Offshore count flagged “coverage thin” by the site: it may read low because receivers are sparse.</p>` : '')
+    + (live && s.stranded == null ? `<p class="note"><b>!</b> straits.live’s AIS feed has no current reading; counts show “–” until it recovers.</p>` : '');
+  const dh = live ? s.dataHealth || {} : {};
+  document.getElementById('liveHealth').innerHTML = live ? Object.entries(dh).filter(([k]) => ['ships','oil','events','aisGaps','chokepoints','insurance'].includes(k))
+    .map(([k, h]) => `<div><span class="status"><span class="dot" style="background:var(${h.source === 'live' ? '--good' : h.source === 'curated' ? '--warning' : '--serious'})"></span>${esc(k)}</span>: ${esc(h.source)}${h.verifiedAt ? ' · ' + esc(String(h.verifiedAt).slice(0,16).replace('T',' ')) : ''}</div>`).join('')
+    : 'Available when the live feed is connected.';
+  // by type
+  const vt = (live && LIVE.vessels && LIVE.vessels.byType) || Object.fromEntries((B.vessels_by_type || []).map(r => [r.vessel_type, +r.live_ais_count]));
+  const types = VTYPES.filter(t => ST.vtype.includes(t));
+  document.getElementById('liveTypeSub').textContent = `vessels · ${live && LIVE.vessels ? 'live, as of ' + String(LIVE.vessels.asOf).slice(11,16) + ' UTC' : 'snapshot'} · follows the vessel-type filter`;
+  plot('liveTypes', [{x: types, y: types.map(t => vt[t] ?? 0), type: 'bar', marker: {color: types.map(t => S(COLOR.vtype[t]))}, hovertemplate: '%{x}: %{y}<extra></extra>'}],
+    {...L({xaxis: {type: 'category'}, yaxis: {title: {text: 'vessels'}}, showlegend: false, _nofocus: true}), hovermode: 'closest'}, ev => focusOnly('vtype', ev.points[0].x));
+  // ports
+  const P = (live && LIVE.ports && LIVE.ports.ports) || B.ports;
+  document.getElementById('livePortSub').textContent = `vessels within 10–18 km of each port · ${live && LIVE.ports ? 'live, as of ' + String(LIVE.ports.asOf).slice(11,16) + ' UTC' : 'snapshot'}`;
+  plot('livePorts', [{y: P.map(p => p.name || p.port), x: P.map(p => +p.anchored), name: 'anchored', type: 'bar', orientation: 'h', marker: {color: S(1)}},
+                     {y: P.map(p => p.name || p.port), x: P.map(p => +p.transit), name: 'moving', type: 'bar', orientation: 'h', marker: {color: S(2)}}],
+    {...L({barmode: 'stack', xaxis: {title: {text: 'vessels'}}, yaxis: {type: 'category'}, margin: {l: 110, r: 10, t: 10, b: 36}, _nofocus: true}), hovermode: 'closest'});
+  // last 48 hours
+  const pts = (live && LIVE.stranded && LIVE.stranded.points) || T.ais_hourly.slice(-48).map(r => ({iso: r.hour_utc, stranded: r.stranded, transit: r.transiting}));
+  document.getElementById('liveHoursSub').textContent = `hourly AIS counts · ${live && LIVE.stranded ? 'live' : 'snapshot from the last full refresh'}`;
+  plot('liveHours', [{x: pts.map(p => p.iso), y: pts.map(p => p.stranded), name: 'Holding position', type: 'scatter', mode: 'lines', line: {color: S(1), width: 2}},
+                     {x: pts.map(p => p.iso), y: pts.map(p => p.transit), name: 'Moving', type: 'scatter', mode: 'lines', line: {color: S(2), width: 2}}],
+    {...L({xaxis: {type: 'date'}, yaxis: {title: {text: 'vessels'}, rangemode: 'tozero'}, _nofocus: true}), _noZoomSync: true});
+  // headlines
+  const ev = live && s.events ? s.events : T.events.slice(-10).reverse();
+  document.getElementById('liveNews').innerHTML = ev.slice(0, 10).map(e => `<div style="margin:5px 0"><span class="pill">${esc((e.type || '').replace('_',' '))}</span> <span class="pill">${esc(e.severity || 'unrated')}</span>
+    <a href="${esc(e.sourceUrl || e.source_url)}" target="_blank" rel="noopener">${esc(e.title)}</a> <span class="muted">${esc(String(e.occurredAt || e.occurred_at_utc || '').slice(0,16).replace('T',' '))}Z · ${esc(e.sourceName || e.source_name || '')}</span></div>`).join('')
+    + `<p class="note">${live ? 'Live from straits.live/status (newest 10 headlines; several outlets can report one incident).' : 'From the daily build.'}</p>`;
+};
+
 // ---------- orchestration ----------
 const rendered = {};
 function render(id) {
@@ -833,10 +984,20 @@ function render(id) {
   catch (e) { console.error(e); el.innerHTML = `<div class="card"><b>This page failed to render:</b> ${esc(e.message)}</div>`; }
 }
 function renderAll() { render(ST.page); }
-document.getElementById('hdrSub').textContent = `Data scraped from straits.live · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`;
+document.getElementById('hdrSub').textContent = B.refresh
+  ? `Auto-refreshed ${B.refresh.run_at_utc.slice(0,16).replace('T',' ')} UTC from straits.live’s data mirror · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`
+  : `Data scraped from straits.live · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`;
 document.getElementById('verdictBadge').innerHTML = `<span class="status" title="Site verdict"><span class="dot" style="background:var(--critical)"></span>✕ Strait: ${esc(B.verdict.short)} (${esc(B.verdict.status)})</span>`;
 syncFilters();
+liveBadge();
 go(ST.page);
+if (LIVE_OK) {
+  liveRefresh(true);
+  setInterval(() => liveRefresh(false), LIVE_EVERY);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() > liveNext) liveRefresh(true); });
+  setInterval(() => { const c = document.getElementById('liveCountdown'); if (c && liveNext) { const sec = Math.max(0, Math.round((liveNext - Date.now()) / 1000));
+    c.textContent = `next update in ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; } }, 1000);
+}
 window.addEventListener('hashchange', () => { const p = location.hash.slice(1); if (p && p !== ST.page) go(p); });
 }).catch(e => { document.getElementById('main').innerHTML = '<p>Could not load the dashboard data (' + String(e.message).replace(/</g,'&lt;') + '). Reload the page to try again.</p>'; });
 </script>
