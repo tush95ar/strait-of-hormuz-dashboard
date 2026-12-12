@@ -19,9 +19,19 @@ a{color:var(--s1)}
 header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
 @media (max-width:900px),(max-height:700px){header{position:static}}
 .hrow,.filters,main{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.hrow{display:flex;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
-.brand{font-weight:650;font-size:16px}
-.brand small{display:block;font-weight:400;color:var(--ink-2);font-size:12px}
+.hrow{display:flex;align-items:center;gap:10px;padding-block:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:30px;height:30px;flex:none}
+.brand .t1{display:block;font-weight:700;font-size:15px;line-height:1.15;letter-spacing:-.005em}
+.brand .t2{display:block;font-size:12px;color:var(--ink-2);line-height:1.2}
+.vpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface)}
+.vpill .dot{width:8px;height:8px}
+.hstat{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+@media (max-width:420px){.hstat .livebadge{font-size:11px;padding:3px 7px}}
+.iconbtn{font:inherit;font-size:13px;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.iconbtn:hover,.iconbtn[aria-expanded="true"]{background:var(--surface-2);color:var(--ink)}
+.popover{position:absolute;right:max(16px, env(safe-area-inset-right, 0px));top:52px;z-index:40;max-width:min(520px, calc(100vw - 32px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(11,11,11,.12);padding:12px 14px;font-size:12.5px;color:var(--ink-2)}
+[hidden]{display:none!important}
 .spacer{flex:1}
 .btn{font:inherit;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
 .btn:hover{background:var(--surface-2)}
@@ -29,7 +39,30 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 .chip[aria-pressed="true"]{background:var(--s1);color:#ffffff;border-color:var(--s1)}
 .chip[aria-pressed="true"] .sw{box-shadow:0 0 0 1.5px #ffffff}
 .chip .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
-.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding-block:8px;border-top:1px solid var(--border);background:var(--surface)}
+.filters{position:relative;display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-block:7px;border-top:1px solid var(--border);background:var(--surface)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.seg .chip{border:0;border-radius:0;border-right:1px solid var(--border);padding:4px 10px;background:var(--surface)}
+.seg .chip:last-child{border-right:0}
+.seg .chip:hover{background:var(--surface-2)}
+.fbtn{display:inline-flex;align-items:center;gap:6px}
+.fbtn .count{font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:999px;background:var(--s1);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ftag{font:inherit;font-size:12px;display:inline-flex;gap:6px;align-items:center;padding:3px 6px 3px 10px;border-radius:999px;border:1px solid var(--s1);color:var(--s1);background:var(--surface);cursor:pointer}
+.ftag:hover{background:var(--surface-2)}
+.ftag .x{font-size:11px;width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--ink-2)}
+.btn.ghost{border-color:transparent;color:var(--s1)}
+.fpanel{position:absolute;left:max(16px, env(safe-area-inset-left, 0px));top:calc(100% + 6px);z-index:30;width:min(720px, calc(100vw - 32px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 16px 40px rgba(11,11,11,.14);padding:14px 16px;display:grid;gap:12px}
+.fpanel .fgroup{display:grid;grid-template-columns:110px 1fr;align-items:start;gap:8px}
+.fpanel .fgroup>.flabel,.fpanel .fgroup>label{padding-top:4px}
+.fpanel .chips{display:flex;gap:6px;flex-wrap:wrap}
+.fpanel .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:10px;font-size:12px;color:var(--ink-2)}
+.intro{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.intro .lede{font-size:15px;color:var(--ink);margin:0;max-width:95ch}
+details.method summary{cursor:pointer;font-size:12px;color:var(--s1);list-style:none;display:inline-flex;gap:5px;align-items:center;width:max-content}
+details.method summary::-webkit-details-marker{display:none}
+details.method summary::before{content:"ⓘ";font-size:13px}
+details.method[open] summary{margin-bottom:6px}
+details.method > div{font-size:12.5px;line-height:1.5;color:var(--ink-2);max-width:110ch;background:var(--surface-2);border-radius:8px;padding:8px 12px}
 .fgroup{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .fgroup>label,.flabel{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:2px}
 input[type=date],select,input[type=search],input[type=text]{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:6px;padding:3px 6px}
@@ -38,7 +71,7 @@ nav button{font:inherit;font-size:13px;background:none;border:0;border-bottom:2p
 nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--s1);font-weight:600}
 main{padding-block:16px;max-width:1500px;margin:0 auto}
 .page{display:none}.page.active{display:block}
-h2{font-size:20px;margin:4px 0 2px}
+h2{font-size:22px;margin:4px 0 4px;letter-spacing:-.01em}
 .lede{color:var(--ink-2);margin:0 0 14px;max-width:110ch}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(12,1fr)}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;min-width:0}
@@ -91,24 +124,33 @@ details{margin:2px 0}summary{cursor:pointer}
 </style>
 <header>
   <div class="hrow">
-    <div class="brand">Strait of Hormuz: Crisis Analytics
-      <small id="hdrSub">Data scraped from straits.live</small></div>
-    <span id="verdictBadge"></span>
-    <span id="liveBadge" aria-live="polite"></span>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--s1)"/><path d="M5 19c3.2-2.4 5.6-2.4 8.8 0s5.6 2.4 8.8 0 4.4-1.8 4.4-1.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M9 13.5h9.5l-1.8 2.6H11z" fill="#fff"/><path d="M13.6 8.5v5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span><span class="t1">Strait of Hormuz</span><span class="t2">Crisis analytics · data from straits.live</span></span>
+    </div>
     <div class="spacer"></div>
+    <div class="hstat"><span id="verdictBadge"></span>
+    <span id="liveBadge" aria-live="polite"></span>
+    <button class="iconbtn" id="aboutBtn" aria-expanded="false" aria-controls="aboutPop" aria-label="About this data" title="About this data">i</button></div>
+    <div class="popover" id="aboutPop" hidden role="dialog" aria-label="About this data"><b style="color:var(--ink)">About this data</b><div id="hdrSub" style="margin-top:4px"></div></div>
   </div>
   <div class="filters" role="group" aria-label="Global filters (apply on every page)">
     <div class="fgroup"><label for="fFrom">Dates</label>
       <input type="date" id="fFrom" aria-label="Start date"> <span class="muted">→</span> <input type="date" id="fTo" aria-label="End date">
-      <button class="chip" data-preset="30">30d</button><button class="chip" data-preset="90">90d</button>
-      <button class="chip" data-preset="closure">Since closure</button><button class="chip" data-preset="all">All</button>
+      <span class="seg" role="group" aria-label="Date presets"><button class="chip" data-preset="30">30d</button><button class="chip" data-preset="90">90d</button><button class="chip" data-preset="closure">Since closure</button><button class="chip" data-preset="all">All</button></span>
     </div>
-    <div class="fgroup" id="fVessel"><span class="flabel">Vessel type</span></div>
-    <div class="fgroup" id="fEvent"><span class="flabel">Event type</span></div>
-    <div class="fgroup" id="fSev"><span class="flabel">Severity</span></div>
-    <div class="fgroup" id="fChoke"><span class="flabel">Chokepoint</span></div>
-    <div class="fgroup"><label for="fCountry">Country</label><select id="fCountry" aria-label="Country filter: importer profile, port country or vessel flag"></select></div>
-    <button class="btn" id="resetBtn">Reset filters</button>
+    <button class="btn fbtn" id="filtersBtn" aria-expanded="false" aria-controls="filterPanel">
+      <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M4.5 8h7M7 13h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Filters<span class="count" id="fCount" hidden></span></button>
+    <div class="tags" id="activeTags"></div>
+    <button class="btn ghost" id="resetBtn" hidden>Reset all</button>
+    <div class="fpanel" id="filterPanel" hidden role="dialog" aria-label="Filters">
+      <div class="fgroup"><span class="flabel">Vessel type</span><div class="chips" id="fVessel"></div></div>
+      <div class="fgroup"><span class="flabel">Event type</span><div class="chips" id="fEvent"></div></div>
+      <div class="fgroup"><span class="flabel">Severity</span><div class="chips" id="fSev"></div></div>
+      <div class="fgroup"><span class="flabel">Chokepoint</span><div class="chips" id="fChoke"></div></div>
+      <div class="fgroup"><label for="fCountry">Country</label><div><select id="fCountry" aria-label="Country filter: importer profile, port country or vessel flag"></select></div></div>
+      <div class="foot"><span>Filters apply on every page. Shift-click a button to keep only that value.</span><button class="btn" id="filtersDone">Done</button></div>
+    </div>
   </div>
   <nav role="tablist" aria-label="Dashboard pages" id="nav"></nav>
 </header>
@@ -261,10 +303,39 @@ const fCountry = document.getElementById('fCountry');
 fCountry.innerHTML = '<option value="">All countries</option>' + countries.map(c=>`<option>${esc(c)}</option>`).join('');
 fCountry.onchange = () => { ST.country = fCountry.value; syncFilters(); renderAll(); };
 document.getElementById('resetBtn').onclick = () => { const p = ST.page; ST = {...DEFAULT, page:p}; syncFilters(); renderAll(); announce('Filters reset'); };
+const ALL_OF = {vtype: VTYPES, etype: ETYPES, sev: SEVS, choke: CHOKES};
+const TAG_NAME = {vtype: 'Vessel', etype: 'Event', sev: 'Severity', choke: 'Chokepoint'};
+const tagLabel = (k, v) => k === 'choke' ? CHOKE_LABEL[v].replace('Strait of ','').replace(' Canal','') : v.replace(/_/g,' ');
+function renderTags() {   // only the filters that actually narrow the view, as removable tags
+  const tags = Object.keys(ALL_OF).filter(k => ST[k].length < ALL_OF[k].length)
+    .map(k => { const out = ALL_OF[k].filter(v => !ST[k].includes(v));   // say whichever list is shorter
+      return [k, `${TAG_NAME[k]}: ${out.length < ST[k].length ? 'all but ' + out.map(v => tagLabel(k, v)).join(', ') : ST[k].map(v => tagLabel(k, v)).join(', ')}`]; });
+  if (ST.country) tags.push(['country', `Country: ${ST.country}`]);
+  document.getElementById('activeTags').innerHTML = tags.map(([k, t]) =>
+    `<button class="ftag" data-k="${k}" aria-label="Remove filter ${esc(t)}">${esc(t)}<span class="x" aria-hidden="true">✕</span></button>`).join('');
+  document.querySelectorAll('#activeTags .ftag').forEach(b => b.onclick = () => {
+    const k = b.dataset.k; if (k === 'country') ST.country = ''; else ST[k] = [...ALL_OF[k]];
+    syncFilters(); renderAll(); announce(`${TAG_NAME[k] || 'Country'} filter removed`); });
+  const n = tags.length, c = document.getElementById('fCount');
+  c.hidden = !n; c.textContent = n;
+  document.getElementById('resetBtn').hidden = !n && ST.from === DEFAULT.from && ST.to === DEFAULT.to;
+}
+function pop(btnId, panelId) {   // a button that opens and closes a panel; Escape or a click outside closes it
+  const b = document.getElementById(btnId), p = document.getElementById(panelId);
+  const set = open => { p.hidden = !open; b.setAttribute('aria-expanded', open); };
+  b.onclick = e => { e.stopPropagation(); set(p.hidden); };
+  p.onclick = e => e.stopPropagation();
+  document.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !p.hidden) { set(false); b.focus(); } });
+  return set;
+}
+const setFilterPanel = pop('filtersBtn', 'filterPanel'); pop('aboutBtn', 'aboutPop');
+document.getElementById('filtersDone').onclick = () => { setFilterPanel(false); document.getElementById('filtersBtn').focus(); };
 function syncFilters() {
   fFrom.value = ST.from; fTo.value = ST.to; fCountry.value = ST.country;
   document.querySelectorAll('.chip[data-k]').forEach(b => b.setAttribute('aria-pressed', ST[b.dataset.k].includes(b.dataset.v)));
   document.querySelectorAll('[data-sw]').forEach(s => { const [k,v] = s.dataset.sw.split(':'); s.style.background = k==='sev' ? sev(v) : S(COLOR[k][v]); });
+  renderTags();
   save();
 }
 
@@ -306,6 +377,10 @@ function pearson(a, b) {
   return {r: saa&&sbb ? sab/Math.sqrt(saa*sbb) : null, n};
 }
 
+const longDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+// Page intro: one plain sentence, with the method notes one click away.
+const intro = (text, notes) => `<div class="intro"><p class="lede">${text}</p>${notes ? `<details class="method"><summary>How this page works</summary><div>${notes}</div></details>` : ''}</div>`;
+
 // ============================== PAGE RENDERERS ==============================
 const R = {};
 
@@ -344,9 +419,7 @@ R.overview = el => {
   ];
   const v = (s && s.verdict) || B.verdict;
   el.innerHTML = `<h2>Executive Overview</h2>
-  <p class="lede"><span class="status"><span class="dot" style="background:var(--critical)"></span>✕ ${esc(v.status.toUpperCase())}</span> ·
-   Day ${fmt(k.days_since_closure.value)} since the ${CLOSURE} closure (counting from the site's <code>days_since_closure</code>). ${esc(v.long||'')}
-   <br><span class="muted">Window: ${ST.from} → ${ST.to}. Sparklines follow the global date filter. Click a card to open its page.${LV.size ? ` Cards tagged <b>live</b> show straits.live’s current value (fetched ${esc(LIVE.at.slice(11,16))} UTC); trend lines and history come from the daily build.` : ''}</span></p>
+  ${intro(`${verdictPill(v)} &nbsp;Day ${fmt(k.days_since_closure.value)} of the closure, which began on ${longDate(CLOSURE)}. ${esc(v.long||'')}`, `The day count is the site’s own <code>days_since_closure</code> counter. Window: ${ST.from} → ${ST.to}. Sparklines follow the global date filter. Click a card to open its page.${LV.size ? ` Cards tagged <b>live</b> show straits.live’s current value (fetched ${esc(LIVE.at.slice(11,16))} UTC); trend lines and history come from the daily build.` : ''}`)}
   <div class="kpis">${cards.map((c,i)=>`<button class="kpi" data-go="${c[0]}" aria-label="${esc(c[1])}: ${esc(c[2])} ${esc(c[3])}. Open ${c[0]} page">
      <div class="k">${esc(c[1])}${c[6]?`<span class="tag est">${esc(c[6])}</span>`:''}${c[7]&&LV.has(c[7])?'<span class="tag live">live</span>':''}</div>
      <div class="v">${esc(c[2])} <span class="u">${esc(c[3])}</span></div><div class="d">${esc(c[4])}</div>
@@ -389,7 +462,7 @@ R.overview = el => {
 };
 
 R.transits = el => {
-  el.innerHTML = `<h2>Transits & Chokepoints</h2><p class="lede">IMF PortWatch daily crossing counts for the Strait of Hormuz (chokepoint6), plus the four other energy chokepoints the site tracks. PortWatch publishes weekly, so the newest row lags (latest ${B.latest_transits.date}). Drag across any chart to zoom: the global date range follows.</p>
+  el.innerHTML = `<h2>Transits & Chokepoints</h2>${intro(`How many ships cross the Strait each day, and how that compares with the world’s other energy chokepoints.`, `IMF PortWatch daily crossing counts for the Strait of Hormuz (chokepoint6), plus the four other energy chokepoints the site tracks. PortWatch publishes weekly, so the newest row lags (latest ${B.latest_transits.date}). Drag across any chart to zoom: the global date range follows.`)}
   <div class="grid">
    <div class="card c12"><h3>Daily transits by vessel type, with 7-day mean and pre-crisis baseline</h3><p class="sub">vessels/day · stacked bars follow the vessel-type filter (tanker, cargo) · click a bar segment to isolate that type</p><div id="trDaily" class="chart tall"></div></div>
    <div class="card c6"><h3>Throughput as % of pre-crisis baseline <span class="tag">derived</span></h3><p class="sub">n_total ÷ ${B.baseline} (median of 2025-02-28 → 2026-02-27, reproduced from transits.csv = published value)</p><div id="trPct" class="chart"></div></div>
@@ -437,7 +510,7 @@ R.transits = el => {
 
 R.vessels = el => {
   const vs = (B.vessels||[]).filter(v => ST.vtype.includes(v.type) && (!ST.country || v.flag_derived===ST.country));
-  el.innerHTML = `<h2>Vessels & AIS Presence</h2><p class="lede">Live AIS-derived counts: vessels holding position ("stranded"), concurrently transiting, gone dark, and on sanctions lists. AIS presence counts are <b>not</b> crossings (PortWatch is the crossing count). The counting basis changed on 2026-07-20, 07-30 and 09-26, so the daily series has breaks at those dates (marked).</p>
+  el.innerHTML = `<h2>Vessels & AIS Presence</h2>${intro(`How many ships are holding position, moving, going dark or on sanctions lists in the Gulf.`, `Live AIS-derived counts: vessels holding position ("stranded"), concurrently transiting, gone dark, and on sanctions lists. AIS presence counts are <b>not</b> crossings (PortWatch is the crossing count). The counting basis changed on 2026-07-20, 07-30 and 09-26, so the daily series has breaks at those dates (marked).`)}
   <div class="grid">
    <div class="card c12"><h3>Hourly AIS presence (last 30 days)</h3><p class="sub">vessels · stranded = anchored/holding within the last hour · stale fix = last report ≥60 min old, excluded from both · source-flagged spikes marked ✕ · ${T.ais_hourly.length} hourly rows, ${B.dq.find(d=>d.check.startsWith('hours missing'))?.n||0} hours missing</p><div id="aisH" class="chart"></div></div>
    <div class="card c8"><h3>Concurrently transiting, by vessel type (hourly)</h3><p class="sub">vessels in motion in the window · follows vessel-type filter · click a series to isolate</p><div id="aisType" class="chart"></div></div>
@@ -498,7 +571,7 @@ R.vessels = el => {
 
 R.markets = el => {
   const oil = T.oil.filter(r => inRange(r.timestamp_utc.slice(0,10)));
-  el.innerHTML = `<h2>Oil & Markets</h2><p class="lede">Brent/WTI front-month futures (best-effort hourly since 2026-05-05), prediction-market odds on the crisis, the Tehran open-market dollar rate, and US downstream indicators (gas, SPR, Cushing). Contract rolls can step the price with no market move; they are marked.</p>
+  el.innerHTML = `<h2>Oil & Markets</h2>${intro(`What oil prices, prediction markets and the Tehran dollar rate are doing during the crisis.`, `Brent/WTI front-month futures (best-effort hourly since 2026-05-05), prediction-market odds on the crisis, the Tehran open-market dollar rate, and US downstream indicators (gas, SPR, Cushing). Contract rolls can step the price with no market move; they are marked.`)}
   <div class="kpis" id="mkKpi"></div>
   <div class="grid">
    <div class="card c12"><h3>Brent and WTI front-month futures</h3><p class="sub">USD/bbl · ${fmt(oil.length)} samples in range · ◆ = contract roll (step is not a market move) · gap 2026-05-16 → 05-26 has no rows (removed by source)</p><div id="oilH" class="chart tall"></div></div>
@@ -545,7 +618,7 @@ R.markets = el => {
 
 R.risk = el => {
   const idx = T.index_daily.filter(r => inRange(r.date));
-  el.innerHTML = `<h2>Risk Index & Insurance</h2><p class="lede">The site's composite <b>Hormuz Index</b> (two 0–100 composites, computed by straits.live; versioned methodology), war-risk insurance, the Lloyd's JWC listed areas, container-carrier postures and pipeline bypass capacity. Hand-authored figures are labelled <span class="tag est">estimate</span> with their authored dates.</p>
+  el.innerHTML = `<h2>Risk Index & Insurance</h2>${intro(`How severe the crisis is, what insurers are charging, and which carriers have stopped sailing.`, `The site's composite <b>Hormuz Index</b> (two 0–100 composites, computed by straits.live; versioned methodology), war-risk insurance, the Lloyd's JWC listed areas, container-carrier postures and pipeline bypass capacity. Hand-authored figures are labelled <span class="tag est">estimate</span> with their authored dates.`)}
   <div class="kpis" id="rkKpi"></div>
   <div class="grid">
    <div class="card c8"><h3>Hormuz Index: daily close with intraday range</h3><p class="sub">index 0–100 · daily history from 2026-06-03 · ▲ = day straddled a methodology change (values may step) · click a point to set the focus date</p><div id="idxD" class="chart"></div></div>
@@ -598,7 +671,7 @@ R.events = el => {
   const ev = T.events.filter(evPass);
   const span = (new Date(ST.to) - new Date(ST.from)) / 864e5;
   const byWeek = span > 120;
-  el.innerHTML = `<h2>Incidents & Diplomacy</h2><p class="lede">${fmt(T.events.length)} indexed war-and-diplomacy headlines reconstructed from 162 daily snapshots of the site's 60-row events feed (GitHub mirror) plus the live feed. Several outlets often report one incident, so stories are grouped (<span class="tag">derived</span>: same day, same type, ≥60% title-word overlap). Events are not geolocated by the source. Dense coverage starts mid-June 2026.</p>
+  el.innerHTML = `<h2>Incidents & Diplomacy</h2>${intro(`What has happened since the closure, and how much of the news is conflict versus diplomacy.`, `${fmt(T.events.length)} indexed war-and-diplomacy headlines reconstructed from 162 daily snapshots of the site's 60-row events feed (GitHub mirror) plus the live feed. Several outlets often report one incident, so stories are grouped (<span class="tag">derived</span>: same day, same type, ≥60% title-word overlap). Events are not geolocated by the source. Dense coverage starts mid-June 2026.`)}
   <div class="grid">
    <div class="card c12"><h3>Headlines per ${byWeek?'week':'day'} by type</h3><p class="sub">${fmt(ev.length)} headlines · ${fmt(new Set(ev.map(e=>e.story_group)).size)} stories in filter · <b>click a bar to drill into that ${byWeek?'week':'day'}</b> · click a legend item to hide a type locally; use the Event type chips to filter globally</p><div id="evT" class="chart tall"></div><div id="evDrill"></div></div>
    <div class="card c6"><h3>Severity by event type</h3><p class="sub">headlines · click a segment to isolate that severity</p><div id="evSev" class="chart"></div></div>
@@ -650,7 +723,7 @@ function isoWeekStart(d) { const x = new Date(d+'T00:00:00Z'); const wd = (x.get
 R.countries = el => {
   const C = (B.countries||[]);
   const P = (B.port_particulars||[]);
-  el.innerHTML = `<h2>Countries & Ports</h2><p class="lede">Importer exposure profiles from the site's ${C.length} region pages, and reference particulars for ${P.length} ports scraped from its port pages. Profile figures are the site's reference values (not live); daily import value is recomputed by the site at the current Brent price. Click a country to filter globally (also filters the map and vessel flags).</p>
+  el.innerHTML = `<h2>Countries & Ports</h2>${intro(`Which importers depend most on Gulf oil, how long their reserves last, and the key ports around the Strait.`, `Importer exposure profiles from the site's ${C.length} region pages, and reference particulars for ${P.length} ports scraped from its port pages. Profile figures are the site's reference values (not live); daily import value is recomputed by the site at the current Brent price. Click a country to filter globally (also filters the map and vessel flags).`)}
   <div class="grid">
    <div class="card c6"><h3>Share of crude imports sourced from the Gulf</h3><p class="sub">% of crude imports · per region page</p><div id="cShare" class="chart"></div></div>
    <div class="card c6"><h3>Strategic reserve cover</h3><p class="sub">days of net imports</p><div id="cRes" class="chart"></div></div>
@@ -682,7 +755,7 @@ R.cross = el => {
   const dm = dailyMetrics();
   const keys = Object.keys(METRICS);
   ST.xa = ST.xa || 'transits_total'; ST.xb = ST.xb || 'strikes';
-  el.innerHTML = `<h2>Cross-Analysis</h2><p class="lede">All domains joined on the shared date dimension (UTC day). Pick any two daily metrics for the dual-axis timeline and scatter, or click a cell in the correlation matrix to load that pair. Correlations are Pearson on days where both series exist inside the global date range: they describe co-movement, not causation, and series with structural breaks (AIS basis changes, Tehran rate) can distort them.</p>
+  el.innerHTML = `<h2>Cross-Analysis</h2>${intro(`Whether any two measures move together: pick a pair, or click a cell in the correlation grid.`, `All domains joined on the shared date dimension (UTC day). Pick any two daily metrics for the dual-axis timeline and scatter, or click a cell in the correlation matrix to load that pair. Correlations are Pearson on days where both series exist inside the global date range: they describe co-movement, not causation, and series with structural breaks (AIS basis changes, Tehran rate) can distort them.`)}
   <div class="grid">
    <div class="card c12"><div class="row"><label>Left axis <select id="xa">${keys.map(k=>`<option value="${k}" ${k===ST.xa?'selected':''}>${METRICS[k][0]}</option>`).join('')}</select></label>
      <label>Right axis <select id="xb">${keys.map(k=>`<option value="${k}" ${k===ST.xb?'selected':''}>${METRICS[k][0]}</option>`).join('')}</select></label>
@@ -729,7 +802,7 @@ R.cross = el => {
 R.map = el => {
   const days = Object.keys(dailyMetrics()).sort().filter(d => d >= CLOSURE && inRange(d) && (T.status_daily.some(r=>r.date===d) || T.transits.some(r=>r.date===d)));
   ST.layers = ST.layers || {vessels:true, ports:true, particulars:true, strait:true, events:true};
-  el.innerHTML = `<h2>Geospatial Map</h2><p class="lede">Every coordinate here was scraped: live AIS vessel positions embedded in <a href="${SITE}/live" target="_blank" rel="noopener">/live</a> (one snapshot at scrape time), AIS port counts (/api/v1/ports), port particulars (/ports/*), the strait reference point (JSON-LD on /strait-of-hormuz) and the few events the source geolocated. The <b>time slider</b> replays the daily strait state: the strait marker's size tracks PortWatch transits as a % of the pre-crisis baseline, and the label shows stranded vessels and the day's headline count. Vessel positions are a single snapshot and do not move with the slider.</p>
+  el.innerHTML = `<h2>Geospatial Map</h2>${intro(`Where the ships are, and how the Strait has changed day by day. Press Play to replay it.`, `Every coordinate here was scraped: live AIS vessel positions embedded in <a href="${SITE}/live" target="_blank" rel="noopener">/live</a> (one snapshot at scrape time), AIS port counts (/api/v1/ports), port particulars (/ports/*), the strait reference point (JSON-LD on /strait-of-hormuz) and the few events the source geolocated. The <b>time slider</b> replays the daily strait state: the strait marker's size tracks PortWatch transits as a % of the pre-crisis baseline, and the label shows stranded vessels and the day's headline count. Vessel positions are a single snapshot and do not move with the slider.`)}
   <div class="card"><div class="row" role="group" aria-label="Map layers">${[['vessels','Vessel positions (snapshot)'],['ports','AIS port counts'],['particulars','Port particulars'],['strait','Strait state (time slider)'],['events','Geolocated events']].map(([k,l])=>`<label><input type="checkbox" data-layer="${k}" ${ST.layers[k]?'checked':''}> ${l}</label>`).join(' ')}</div>
    <div class="row"><button class="btn" id="extent" aria-label="Toggle map extent">⤢ ${ST.wide?'Gulf view':'Wide view (incl. Red Sea / Yanbu)'}</button><button class="btn" id="play" aria-label="Play or pause the time slider">▶ Play</button><input type="range" id="slider" min="0" max="${Math.max(0,days.length-1)}" value="${Math.max(0,days.length-1)}" style="flex:1" aria-label="Day"><b id="sliderLbl"></b></div>
    <div id="geo" class="chart" style="height:620px"></div>
@@ -786,7 +859,7 @@ const DATASETS = () => ({
 });
 R.explorer = el => {
   ST.ds = ST.ds && DATASETS()[ST.ds] ? ST.ds : 'Events';
-  el.innerHTML = `<h2>Data Explorer</h2><p class="lede">Every clean table behind the dashboard. Global filters apply (date range on dated tables; event type/severity on events; vessel type/country on vessels, ports and countries). Search matches any column; click a header to sort; the ${PUBLISHED?'copy button puts':'export downloads'} exactly the filtered, sorted view${PUBLISHED?' on your clipboard as CSV':''}.</p>
+  el.innerHTML = `<h2>Data Explorer</h2>${intro(`The exact rows behind every chart: search, sort and ${PUBLISHED ? 'copy' : 'export'} them.`, `Every clean table behind the dashboard. Global filters apply (date range on dated tables; event type/severity on events; vessel type/country on vessels, ports and countries). Search matches any column; click a header to sort; the ${PUBLISHED?'copy button puts':'export downloads'} exactly the filtered, sorted view${PUBLISHED?' on your clipboard as CSV':''}.`)}
    <div class="card"><div class="row"><label>Dataset <select id="dsSel">${Object.keys(DATASETS()).map(k=>`<option ${k===ST.ds?'selected':''}>${k}</option>`).join('')}</select></label>
    <input type="search" id="q" placeholder="Search…" aria-label="Search rows" value="${esc(ST.q||'')}"> <button class="btn" id="csv">${PUBLISHED?'⧉ Copy CSV (filtered view)':'⬇ Export CSV (filtered view)'}</button> <span id="cnt" class="muted"></span></div>
    <textarea id="csvBox" hidden readonly aria-label="CSV of the filtered view" style="width:100%;height:160px;font:12px ui-monospace,monospace;margin-bottom:8px"></textarea>
@@ -832,7 +905,7 @@ R.sources = el => {
     return kids ? `<li><details ${depth<1&&kids<15?'open':''}><summary>${lab} <span class="pill">${kids}</span></summary>${renderTree(v._c, depth+1)}</details></li>` : `<li>${lab}</li>`; }).join('') + '</ul>';
   const dq = B.dq;
   el.innerHTML = `<h2>Sources & Methodology</h2>
-  <p class="lede">Scraped ${esc(B.scraped_at_utc)} (site status as-of) · bundle built ${esc(B.generated_at_utc)} · ${fmt(ok.length)} successful fetches, ${fmt(blocked.length)} skipped/blocked, ${fmt(pages.length)} HTML pages parsed. Crawler identifies as <code>Claude-User</code> and follows that group in robots.txt; ~1 req/s with backoff. Paid <code>/api/premium/*</code> endpoints (x402/USDC) were not fetched.</p>
+  ${intro(`Where every number comes from, how it was checked, and what was flagged.`, `Scraped ${esc(B.scraped_at_utc)} (site status as-of) · bundle built ${esc(B.generated_at_utc)} · ${fmt(ok.length)} successful fetches, ${fmt(blocked.length)} skipped/blocked, ${fmt(pages.length)} HTML pages parsed. Crawler identifies as <code>Claude-User</code> and follows that group in robots.txt; ~1 req/s with backoff. Paid <code>/api/premium/*</code> endpoints (x402/USDC) were not fetched.`)}
   <div class="grid">
    ${B.refresh ? `<div class="card c12"><h3>Data freshness: automated daily refresh</h3>
      <p class="sub">Last run ${esc(B.refresh.run_at_utc)} as <code>${esc(B.refresh.user_agent)}</code>, following robots.txt rules for generic crawlers (which close /data/, /api/ and /status).
@@ -897,7 +970,12 @@ function liveBadge() {
   if (LIVE.status) b.innerHTML = `<span class="livebadge on" title="Headline figures fetched from straits.live while this page is open"><span class="pulse"></span>Live · updated ${esc(LIVE.at.slice(11,16))} UTC</span>`;
   else b.innerHTML = `<span class="livebadge" title="${esc(LIVE.error || 'connecting')}"><span class="pulse"></span>${LIVE.error ? 'Live feed unavailable · showing snapshot' : 'Connecting to live feed…'}</span>`;
   const v = (LIVE.status && LIVE.status.verdict) || B.verdict;
-  document.getElementById('verdictBadge').innerHTML = `<span class="status" title="Site verdict"><span class="dot" style="background:var(--critical)"></span>✕ Strait: ${esc(v.short)} (${esc(v.status)})</span>`;
+  document.getElementById('verdictBadge').innerHTML = verdictPill(v);
+}
+function verdictPill(v) {   // icon + word + colour, so the state never rests on colour alone
+  const st = String(v.status || '').toLowerCase();
+  const [col, ic] = st === 'open' ? ['--good', '✓'] : st === 'restricted' ? ['--warning', '!'] : ['--critical', '✕'];
+  return `<span class="vpill" title="Site verdict: ${esc(v.short)}"><span class="dot" style="background:var(${col})"></span>${ic} Strait ${esc(st || 'status unknown')}</span>`;
 }
 const AIS_MAP = () => 'https://www.vesselfinder.com/aismap?zoom=8&lat=26.45&lon=56.40&width=100%25&height=620&names=false&track=false'
   + '&fleet=false&fleet_name=false&fleet_hide_old_positions=false&clicktoact=false&store_pos=false&ra=' + encodeURIComponent(location.href);
@@ -906,7 +984,7 @@ R.live = el => {
   if (!el.dataset.built) {   // build once so the embedded map isn't reloaded by filter changes or the 5-minute refresh
     el.dataset.built = '1';
     el.innerHTML = `<h2>Live Ships</h2>
-    <p class="lede">Ships around the Strait of Hormuz right now. The map shows live AIS positions from VesselFinder’s free embeddable map; the panels show straits.live’s own live counts${LIVE_OK ? ', refreshed every 5 minutes while this tab is open' : ''}. The two use different receiver networks, so their counts can differ.</p>
+    ${intro(`Where the ships are right now, and what straits.live is reporting live.`, `Ships around the Strait of Hormuz right now. The map shows live AIS positions from VesselFinder’s free embeddable map; the panels show straits.live’s own live counts${LIVE_OK ? ', refreshed every 5 minutes while this tab is open' : ''}. The two use different receiver networks, so their counts can differ.`)}
     <div class="grid">
      <div class="card c8"><h3>Live AIS map</h3><p class="sub">Pan and zoom inside the map; click a ship for its name, type, speed and destination.</p>
        <div id="aisWrap"></div>
@@ -987,7 +1065,7 @@ function renderAll() { render(ST.page); }
 document.getElementById('hdrSub').textContent = B.refresh
   ? `Auto-refreshed ${B.refresh.run_at_utc.slice(0,16).replace('T',' ')} UTC from straits.live’s data mirror · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`
   : `Data scraped from straits.live · site as-of ${B.scraped_at_utc.slice(0,16).replace('T',' ')} UTC · coverage ${DMIN} → ${DMAX}`;
-document.getElementById('verdictBadge').innerHTML = `<span class="status" title="Site verdict"><span class="dot" style="background:var(--critical)"></span>✕ Strait: ${esc(B.verdict.short)} (${esc(B.verdict.status)})</span>`;
+document.getElementById('verdictBadge').innerHTML = verdictPill(B.verdict);
 syncFilters();
 liveBadge();
 go(ST.page);
