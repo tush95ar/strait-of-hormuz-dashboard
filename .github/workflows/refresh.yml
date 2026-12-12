@@ -55,7 +55,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir -p _site/data
-          cp index.html dashboard.html Strait_of_Hormuz_Dashboard_Walkthrough.pdf _site/
+          cp index.html dashboard.html og-image.png Strait_of_Hormuz_Dashboard_Walkthrough.pdf _site/
           cp data/clean/*.csv data/data_dictionary.csv data/qa_reconciliation.md _site/data/
           touch _site/.nojekyll
 
