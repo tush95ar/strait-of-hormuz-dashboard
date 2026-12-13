@@ -99,7 +99,7 @@
   "table": "fact_status_daily",
   "check": "implied closure date (as_of - days_since_closure), modal",
   "n": 0,
-  "detail": "2026-03-01; distribution={'2026-03-01': 161, '2026-02-28': 7}"
+  "detail": "2026-03-01; distribution={'2026-03-01': 162, '2026-02-28': 7}"
  },
  {
   "table": "fact_status_daily",
@@ -110,7 +110,7 @@
  {
   "table": "fact_status_daily",
   "check": "ships_basis_change",
-  "n": 2,
+  "n": 3,
   "detail": ""
  },
  {
@@ -134,31 +134,31 @@
  {
   "table": "fact_status_daily",
   "check": "insurance_missing_or_stale",
-  "n": 50,
+  "n": 51,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "mirror snapshots unioned",
-  "n": 173,
+  "n": 174,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "unique event rows after exact-key dedup",
-  "n": 6834,
+  "n": 6866,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "story groups (derived, same day+type+title overlap)",
-  "n": 4443,
+  "n": 4462,
   "detail": ""
  },
  {
   "table": "fact_events",
   "check": "rows not geolocated (lat/lng empty, as documented)",
-  "n": 6817,
+  "n": 6849,
   "detail": ""
  },
  {
@@ -200,25 +200,25 @@
  {
   "table": "snap_vessel_positions",
   "check": "vessel positions parsed from /live",
-  "n": 1248,
+  "n": 1425,
   "detail": ""
  },
  {
   "table": "snap_vessel_positions",
   "check": "vessels with no decodable flag (MID not in table / invalid MMSI)",
-  "n": 1248,
+  "n": 1425,
   "detail": ""
  },
  {
   "table": "snap_vessel_positions",
   "check": "vessel IDs anonymised by the source (no MMSI or name published; flags cannot be derived)",
-  "n": 1248,
+  "n": 1425,
   "detail": "the /live page replaced MMSIs with opaque tokens; not reversed"
  },
  {
   "table": "snap_vessel_positions",
   "check": "positions with stale fix (\u226560 min)",
-  "n": 274,
+  "n": 434,
   "detail": ""
  },
  {
