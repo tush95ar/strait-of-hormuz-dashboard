@@ -1,16 +1,16 @@
 metric,value,unit,as_of,source_url,provenance,note
-verdict,closed,,2026-12-15T14:32:10Z,https://straits.live/status,computed by site,Effectively no
-days_since_closure,289,days,2026-12-15T14:32:10Z,https://straits.live/data/status.csv,computed by site,
-transits_latest,2,vessels/day,2026-12-06,https://straits.live/api/v1/transits,IMF PortWatch,newest PortWatch day
-transits_ma7,2.71,vessels/day,2026-12-06,https://straits.live/api/v1/transits,computed by site,
+verdict,closed,,2026-12-16T14:28:07Z,https://straits.live/status,computed by site,Effectively no
+days_since_closure,290,days,2026-12-16T14:28:07Z,https://straits.live/data/status.csv,computed by site,
+transits_latest,1,vessels/day,2026-12-13,https://straits.live/api/v1/transits,IMF PortWatch,newest PortWatch day
+transits_ma7,3.71,vessels/day,2026-12-13,https://straits.live/api/v1/transits,computed by site,
 precrisis_baseline_median,85,vessels/day,2026-02-27,https://straits.live/status,computed by site,median 2025-02-28..2026-02-27
-brent,83.87,USD/bbl,2026-12-15T14:22:05Z,https://straits.live/status,market feed,front-month futures
-wti,76.69,USD/bbl,2026-12-15T14:22:05Z,https://straits.live/status,market feed,front-month futures
-crisis_pressure,88,0-100,2026-12-15T14:30:15Z,https://straits.live/api/index,computed by site,extreme
-escalation_forecast,54,0-100,2026-12-15T14:30:15Z,https://straits.live/api/index,computed by site,elevated
-ships_stranded,719,vessels,2026-12-15T14:32:10Z,https://straits.live/status,AIS-derived,includes ships at berth
-ships_stranded_offshore,23,vessels,2026-12-15T14:32:10Z,https://straits.live/status,AIS-derived,coverage thin
-ships_transiting_ais,114,vessels,2026-12-15T14:32:10Z,https://straits.live/status,AIS-derived,"concurrent presence, not crossings"
+brent,85.52,USD/bbl,2026-12-16T14:27:52Z,https://straits.live/status,market feed,front-month futures
+wti,78.05,USD/bbl,2026-12-16T14:27:52Z,https://straits.live/status,market feed,front-month futures
+crisis_pressure,88,0-100,2026-12-16T14:30:17Z,https://straits.live/api/index,computed by site,extreme
+escalation_forecast,53,0-100,2026-12-16T14:30:17Z,https://straits.live/api/index,computed by site,elevated
+ships_stranded,,vessels,2026-12-16T14:28:07Z,https://straits.live/status,AIS-derived,includes ships at berth
+ships_stranded_offshore,,vessels,2026-12-16T14:28:07Z,https://straits.live/status,AIS-derived,
+ships_transiting_ais,,vessels,2026-12-16T14:28:07Z,https://straits.live/status,AIS-derived,"concurrent presence, not crossings"
 ais_dark_tankers,28,vessels,2026-12-01T03:30:38Z,https://straits.live/api/v1/ais-gaps,AIS-derived,expected 35.1 at ambient rate; floor not count of evasions
 sanctioned_in_window,18,vessels,2026-12-01T03:42:46Z,https://straits.live/api/v1/sanctioned-vessels,OFAC SDN x AIS,
 vessels_live_ais,1185,vessels,2026-12-01T03:35:13Z,https://straits.live/api/v1/vessels,AIS,
@@ -21,7 +21,7 @@ jwc_circular,JWLA-035,,2026-09-16,https://straits.live/api/v1/jwc,Lloyd's JWC,Ar
 us_spr,267.07,million bbl,2026-12-04,https://straits.live/api/v1/spr,EIA,4-week change -12.46
 cushing_stocks,25.61,million bbl,2026-11-20,https://straits.live/api/v1/cushing,EIA,4-week change -1.36
 us_gas_avg,3.55,USD/gal,2026-12-01T03:00:36Z,https://straits.live/api/v1/gas,AAA via site (unweighted mean),
-tehran_usd_rate,286950,toman/USD (sell),2026-12-15T14:09:07Z,https://straits.live/api/v1/iran-rate,open market,basis direct
+tehran_usd_rate,288100,toman/USD (sell),2026-12-16T14:09:08Z,https://straits.live/api/v1/iran-rate,open market,basis direct
 world_oil_at_risk,25,% of world oil,2026-09-14,https://straits.live/api/v1/trade-impact,site estimate,STALE
 world_lng_at_risk,20,% of world LNG,2026-07-15,https://straits.live/api/v1/trade-impact,site estimate,STALE
 daily_economic_cost,4000000000,USD/day,2026-05-05,https://straits.live/api/v1/trade-impact,site estimate,STALE

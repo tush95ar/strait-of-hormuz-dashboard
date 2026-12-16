@@ -454,3 +454,8 @@ date,chokepoint_key,n_total,pct_of_precrisis_baseline_derived,source_url
 2026-12-06,hormuz,2,2.4,https://straits.live/api/v1/chokepoints?history=1
 2026-12-06,malacca,235,99.2,https://straits.live/api/v1/chokepoints?history=1
 2026-12-06,suez,49,125.6,https://straits.live/api/v1/chokepoints?history=1
+2026-12-13,bab-el-mandeb,24,70.6,https://straits.live/api/v1/chokepoints?history=1
+2026-12-13,cape,63,71.6,https://straits.live/api/v1/chokepoints?history=1
+2026-12-13,hormuz,1,1.2,https://straits.live/api/v1/chokepoints?history=1
+2026-12-13,malacca,240,101.3,https://straits.live/api/v1/chokepoints?history=1
+2026-12-13,suez,37,94.9,https://straits.live/api/v1/chokepoints?history=1
