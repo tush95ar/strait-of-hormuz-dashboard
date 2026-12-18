@@ -1,9 +1,9 @@
 index,component,raw,score,weight,contribution,health,as_of_utc,index_value,band,confidence
 crisisPressure,aisTransitDeviation,4.369747899159664,97.38,0.4,38.95,fresh,2026-12-13T00:00:00Z,88,extreme,8
-crisisPressure,brentOptionsDread,40.45,50.75,0.2667,13.53,fresh,2026-12-15T21:15:00Z,88,extreme,8
-crisisPressure,gdeltEventPressure,17.645379286384824,62.34,0.3333,20.78,fresh,2026-12-16T13:00:00Z,88,extreme,8
+crisisPressure,brentOptionsDread,40.3,50.5,0.2667,13.47,fresh,2026-12-17T21:15:00Z,88,extreme,8
+crisisPressure,gdeltEventPressure,15.49925545029443,59.55,0.3333,19.85,fresh,2026-12-18T13:48:32Z,88,extreme,8
 crisisPressure,insuranceMultiple,32,92.5,0,0,stale,2026-10-07T00:00:00Z,88,extreme,8
-escalationProbability,brentTermStructureSlope,7.9,76,0.2667,20.27,fresh,2026-12-16T13:46:16Z,53,elevated,12
-escalationProbability,kalshiForwardContracts,0.9401874332674439,94.02,0.2,18.8,fresh,2026-12-16T14:15:08Z,53,elevated,12
-escalationProbability,manifoldForwardContracts,0.17635601550512917,17.64,0,0,stale,2026-12-16T14:15:08Z,53,elevated,12
-escalationProbability,polymarketAggregate,0.25852438935449734,25.85,0.5333,13.79,fresh,2026-12-16T14:15:08Z,53,elevated,12
+escalationProbability,brentTermStructureSlope,9.04,83.6,0.2667,22.29,fresh,2026-12-18T13:42:26Z,56,elevated,12
+escalationProbability,kalshiForwardContracts,0.9325084053044844,93.25,0.2,18.65,fresh,2026-12-18T14:15:21Z,56,elevated,12
+escalationProbability,manifoldForwardContracts,0.14203201653896977,14.2,0,0,stale,2026-12-18T14:15:21Z,56,elevated,12
+escalationProbability,polymarketAggregate,0.27464955543893843,27.46,0.5333,14.65,fresh,2026-12-18T14:15:21Z,56,elevated,12

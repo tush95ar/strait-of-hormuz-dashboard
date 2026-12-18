@@ -652,4 +652,4 @@ date,n_total,n_tanker,n_cargo,dq_flag,ma7_derived,pct_of_precrisis_baseline_deri
 2026-12-10,1,0,1,,3.71,1.2,0.0,crisis,False,https://straits.live/data/transits.csv
 2026-12-11,1,0,1,,3.86,1.2,0.0,crisis,False,https://straits.live/data/transits.csv
 2026-12-12,2,1,1,,3.86,2.4,50.0,crisis,False,https://straits.live/data/transits.csv
-2026-12-13,1,0,1,,3.71,1.2,0.0,crisis,True,https://straits.live/data/transits.csv
+2026-12-13,1,0,1,,3.71,1.2,0.0,crisis,False,https://straits.live/data/transits.csv
